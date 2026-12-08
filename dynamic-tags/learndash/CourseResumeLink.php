@@ -5,13 +5,13 @@
  * @package hw-ele-woo-dynamic
  */
 
-namespace HelloWP\HWEleWooDynamic\WooTags\LearnDash;
+namespace DynamicElementorExtension\WooTags\LearnDash;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
+use DynamicElementorExtension\Modules\Tags\TextTag as Tag;
 
 class CourseResumeLink extends Tag {
 

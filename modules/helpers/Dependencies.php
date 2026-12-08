@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\Helpers;
+namespace DynamicElementorExtension\Modules\Helpers;
 
 /**
  * Class to check plugin dependencies.

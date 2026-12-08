@@ -5,11 +5,11 @@
  * @package hw-ele-woo-dynamic
  */
 
-namespace HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic;
+namespace DynamicElementorExtension\Modules\Widgets\Dynamic;
 
-use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
+use DynamicElementorExtension\Modules\Widgets\ToggleableWidget;
 use Elementor\Controls_Manager;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
+use DynamicElementorExtension\Modules\Widgets\QuerySource;
 use WP_Post;
 use WP_User;
 use WP_Term;

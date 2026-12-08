@@ -1,11 +1,11 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Tags;
+namespace DynamicElementorExtension\Modules\Tags;
 
 use Crocoblocks\Dynamic\Registry;
 use Crocoblocks\Dynamic\Token;
 use Crocoblocks\Dynamic\Token_Provider;
-use HelloWP\HWEleWooDynamic\TagManager;
-use HelloWP\HWEleWooDynamic\Modules\DynamicSettings;
+use DynamicElementorExtension\TagManager;
+use DynamicElementorExtension\Modules\DynamicSettings;
 
 final class CrocoProvider implements Token_Provider {
     /** Content filters can re-enter the same post-content token. */

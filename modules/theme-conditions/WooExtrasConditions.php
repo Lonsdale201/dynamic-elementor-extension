@@ -1,8 +1,8 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\ThemeConditions;
+namespace DynamicElementorExtension\Modules\ThemeConditions;
 
 use ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 class WooExtrasConditions extends Condition_Base {
 
@@ -58,22 +58,22 @@ class WooExtrasConditions extends Condition_Base {
         }
 
         // Register WooCommerce-related sub-conditions.
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsDigital());
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsDownloadable());
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsFeatured());
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\IsProductOutOfStock());
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsOnSale());
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsVariable());
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsExternal());
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsPurchasedUser());
-        $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsIndividuallySold());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsDigital());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsDownloadable());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsFeatured());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\IsProductOutOfStock());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsOnSale());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsVariable());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsExternal());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsPurchasedUser());
+        $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsIndividuallySold());
 
         // Register sub-condition for WooCommerce Subscriptions if the plugin is active.
         if ( class_exists( 'WC_Subscriptions' ) ) {
-            $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsSubscriptions());
+            $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsSubscriptions());
         }
         if ( Dependencies::is_product_bundles_active() ) {
-            $this->register_sub_condition(new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsBundle());
+            $this->register_sub_condition(new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsBundle());
         }
         
     }

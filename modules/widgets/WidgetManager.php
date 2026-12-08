@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Widgets;
+namespace DynamicElementorExtension\Modules\Widgets;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -7,14 +7,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 use Elementor\Widgets_Manager;
 use Elementor\Elements_Manager;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic\DynamicAddToCalendarWidget;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic\DynamicAddToCartWidget;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic\DynamicCalculationWidget;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic\DynamicCheckboxWidget;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic\DynamicOpeningHoursWidget;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic\MemberShipCardWidget;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic\DynamicTextEditorWidget;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Widgets\Dynamic\DynamicAddToCalendarWidget;
+use DynamicElementorExtension\Modules\Widgets\Dynamic\DynamicAddToCartWidget;
+use DynamicElementorExtension\Modules\Widgets\Dynamic\DynamicCalculationWidget;
+use DynamicElementorExtension\Modules\Widgets\Dynamic\DynamicCheckboxWidget;
+use DynamicElementorExtension\Modules\Widgets\Dynamic\DynamicOpeningHoursWidget;
+use DynamicElementorExtension\Modules\Widgets\Dynamic\MemberShipCardWidget;
+use DynamicElementorExtension\Modules\Widgets\Dynamic\DynamicTextEditorWidget;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 class WidgetManager {
     private const CACHE_PENDING = 'dynamic_extension_widget_cache_pending';

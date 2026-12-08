@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\GlobalTags;
+namespace DynamicElementorExtension\GlobalTags;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\DataTag as Data_Tag;
+use DynamicElementorExtension\Modules\Tags\DataTag as Data_Tag;
 
 class PostContent extends Data_Tag {
 

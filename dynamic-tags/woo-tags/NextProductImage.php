@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\WooTags;
+namespace DynamicElementorExtension\WooTags;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\DataTag as Data_Tag;
+use DynamicElementorExtension\Modules\Tags\DataTag as Data_Tag;
 
 class NextProductImage extends Data_Tag {
 
@@ -44,7 +44,7 @@ class NextProductImage extends Data_Tag {
 
         $next_product_id = $next_product_query->posts[0];
         $next_product = wc_get_product($next_product_id);
-        if (!$next_product || ($this->is_token() && !\HelloWP\HWEleWooDynamic\Modules\Tags\TokenContext::readable(get_post($next_product_id)))) {
+        if (!$next_product || ($this->is_token() && !\DynamicElementorExtension\Modules\Tags\TokenContext::readable(get_post($next_product_id)))) {
             return [];
         }
 

@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Tags;
+namespace DynamicElementorExtension\Modules\Tags;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

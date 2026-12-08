@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\Callbacks;
+namespace DynamicElementorExtension\Modules\Callbacks;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.

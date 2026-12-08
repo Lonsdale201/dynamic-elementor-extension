@@ -386,6 +386,7 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 ### 2.4.6 (in development)
 
+- The plugin now uses the PHP namespace `DynamicElementorExtension`. Update any custom PHP snippets that import plugin classes or refer to their fully qualified names, for example `DynamicElementorExtension\Modules\SettingsStore`. Elementor widget and tag IDs, CrocoBuilder tokens, WP-CLI commands and saved option keys keep their existing names.
 - Expanded WP-CLI coverage to all Dynamic Elements admin fields, including individual widgets, dynamic tag integrations and account content. Status now reports effective counts per builder.
 - Added independent Elementor and CrocoBuilder switches for dynamic tags. CrocoBuilder supports the existing tag selections, native image values and optional formatted HTML variants.
 - Added individual Elementor widget switches. Existing installations start with all widgets enabled.

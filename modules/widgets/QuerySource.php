@@ -5,7 +5,7 @@
  * @package hw-elementor-woo-dynamic
  */
 
-namespace HelloWP\HWEleWooDynamic\Modules\Widgets;
+namespace DynamicElementorExtension\Modules\Widgets;
 
 use WC_Memberships_Membership_Plan;
 use WP_Post;

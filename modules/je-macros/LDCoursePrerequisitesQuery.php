@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\JEMacros;
+namespace DynamicElementorExtension\Modules\JEMacros;
 
 class LDCoursePrerequisitesQuery extends \Jet_Engine_Base_Macros {
 

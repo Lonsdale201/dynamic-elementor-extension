@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\ThemeConditions;
+namespace DynamicElementorExtension\Modules\ThemeConditions;
 
 use ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base;
 

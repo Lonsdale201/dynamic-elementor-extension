@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\JEQuery;
+namespace DynamicElementorExtension\Modules\JEQuery;
 
 use WC_Order_Query;
 

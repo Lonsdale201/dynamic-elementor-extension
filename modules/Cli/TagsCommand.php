@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\Cli;
+namespace DynamicElementorExtension\Modules\Cli;
 
-use HelloWP\HWEleWooDynamic\Modules\DynamicSettings;
+use DynamicElementorExtension\Modules\DynamicSettings;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

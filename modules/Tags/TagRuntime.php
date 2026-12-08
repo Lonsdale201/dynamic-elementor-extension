@@ -1,7 +1,7 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Tags;
+namespace DynamicElementorExtension\Modules\Tags;
 
-use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
+use DynamicElementorExtension\Modules\Helpers\LDQuery;
 
 /** Each CrocoBuilder resolution gets its own instance, settings and explicit context. */
 trait TagRuntime {

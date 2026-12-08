@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Helpers;
+namespace DynamicElementorExtension\Modules\Helpers;
 
 use ReflectionClass;
 use WC_Form_Handler;

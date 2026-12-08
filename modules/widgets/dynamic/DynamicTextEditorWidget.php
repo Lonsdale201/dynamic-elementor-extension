@@ -1,10 +1,10 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic;
+namespace DynamicElementorExtension\Modules\Widgets\Dynamic;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
+use DynamicElementorExtension\Modules\Widgets\ToggleableWidget;
+use DynamicElementorExtension\Modules\Widgets\QuerySource;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\WooTags\Subscription;
+namespace DynamicElementorExtension\WooTags\Subscription;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
+use DynamicElementorExtension\Modules\Tags\TextTag as Tag;
 
 class MyAccountSubscriptionLink extends Tag {
 

@@ -1,9 +1,9 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\ThemeConditions;
+namespace DynamicElementorExtension\Modules\ThemeConditions;
 
 use ElementorPro\Modules\ThemeBuilder\Conditions\Condition_Base;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 class ProductIsDownloadable extends Condition_Base {
 

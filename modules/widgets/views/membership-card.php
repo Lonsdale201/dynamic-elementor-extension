@@ -6,7 +6,7 @@
  * @var \WC_Memberships_User_Membership[]  $cards
  */
 
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 use Elementor\Icons_Manager;
 
 echo '<div class="membership-cards-wrapper">';

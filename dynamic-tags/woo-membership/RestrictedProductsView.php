@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\WooTags\Membership;
+namespace DynamicElementorExtension\WooTags\Membership;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
+use DynamicElementorExtension\Modules\Tags\TextTag as Tag;
 use WC_Memberships;
 class RestrictedProductsView extends Tag {
 

@@ -1,8 +1,8 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Finder;
+namespace DynamicElementorExtension\Modules\Finder;
 
 use Elementor\Core\Common\Modules\Finder\Base_Category;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 class LearnDashMethods extends Base_Category {
     

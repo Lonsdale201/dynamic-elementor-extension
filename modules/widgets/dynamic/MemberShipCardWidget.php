@@ -1,17 +1,17 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic;
+namespace DynamicElementorExtension\Modules\Widgets\Dynamic;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
+use DynamicElementorExtension\Modules\Widgets\ToggleableWidget;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Typography;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Widgets\QuerySource;
 
 class MemberShipCardWidget extends ToggleableWidget {
 

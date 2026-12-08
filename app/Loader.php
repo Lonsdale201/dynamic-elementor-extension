@@ -1,12 +1,12 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic;
+namespace DynamicElementorExtension;
 
-use HelloWP\HWEleWooDynamic\Modules\EndPoints\InsertContent;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\CartAjaxRefresh;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\CartHelper;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\JetEngineListingGridSkeletonSettings;
+use DynamicElementorExtension\Modules\EndPoints\InsertContent;
+use DynamicElementorExtension\Modules\Helpers\CartAjaxRefresh;
+use DynamicElementorExtension\Modules\Helpers\CartHelper;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Widgets\JetEngineListingGridSkeletonSettings;
 use YahnisElsts\PluginUpdateChecker\v5p0\PucFactory;
 
 final class Loader

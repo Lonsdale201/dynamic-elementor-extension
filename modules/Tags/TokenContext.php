@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Tags;
+namespace DynamicElementorExtension\Modules\Tags;
 
 /** Resolve only typed objects from the active CrocoBuilder context, never a document-supplied user/order ID. */
 final class TokenContext {

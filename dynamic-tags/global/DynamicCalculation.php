@@ -1,8 +1,8 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\GlobalTags;
+namespace DynamicElementorExtension\GlobalTags;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
+use DynamicElementorExtension\Modules\Tags\TextTag as Tag;
+use DynamicElementorExtension\Modules\Widgets\QuerySource;
 
 class DynamicCalculation extends Tag {
 

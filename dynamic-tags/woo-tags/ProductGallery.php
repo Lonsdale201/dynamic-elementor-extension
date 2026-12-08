@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\WooTags;
+namespace DynamicElementorExtension\WooTags;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\DataTag as Data_Tag;
+use DynamicElementorExtension\Modules\Tags\DataTag as Data_Tag;
 
 class ProductGallery extends Data_Tag {
 

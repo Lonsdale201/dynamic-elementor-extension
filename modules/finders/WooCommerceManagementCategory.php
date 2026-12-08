@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Finder;
+namespace DynamicElementorExtension\Modules\Finder;
 
 use Elementor\Core\Common\Modules\Finder\Base_Category;
 

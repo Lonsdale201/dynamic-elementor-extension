@@ -1,6 +1,6 @@
 <?php
 use Elementor\Icons_Manager;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic\DynamicCheckboxWidget as CB;
+use DynamicElementorExtension\Modules\Widgets\Dynamic\DynamicCheckboxWidget as CB;
 
 /**
  * @var array $s     – widget settings (passed from the widget)

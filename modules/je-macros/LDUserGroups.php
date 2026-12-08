@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\JEMacros;
+namespace DynamicElementorExtension\Modules\JEMacros;
 
 class LDUserGroups extends \Jet_Engine_Base_Macros {
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\WooTags;
+namespace DynamicElementorExtension\WooTags;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
+use DynamicElementorExtension\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class PreviousProduct extends Tag {
@@ -61,7 +61,7 @@ class PreviousProduct extends Tag {
         }
         $previous_product_id = $previous_product_query->posts[0];
         $previous_product = wc_get_product($previous_product_id);
-        if (!$previous_product || ($this->is_token() && !\HelloWP\HWEleWooDynamic\Modules\Tags\TokenContext::readable(get_post($previous_product_id)))) {
+        if (!$previous_product || ($this->is_token() && !\DynamicElementorExtension\Modules\Tags\TokenContext::readable(get_post($previous_product_id)))) {
             echo ''; 
             return;
         }

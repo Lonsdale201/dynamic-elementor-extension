@@ -1,8 +1,8 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\DynamicVisibility;
+namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 class ProductTabEmpty extends Base {
 

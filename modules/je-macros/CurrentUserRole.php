@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\JEMacros;
+namespace DynamicElementorExtension\Modules\JEMacros;
 
 /**
  * CurrentUserRole Macro

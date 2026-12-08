@@ -1,7 +1,7 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\EndPoints;
+namespace DynamicElementorExtension\Modules\EndPoints;
 
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

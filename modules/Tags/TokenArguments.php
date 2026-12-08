@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Tags;
+namespace DynamicElementorExtension\Modules\Tags;
 
 /** Convert tag controls to CrocoBuilder authoring metadata and validate saved expression arguments separately. */
 final class TokenArguments {

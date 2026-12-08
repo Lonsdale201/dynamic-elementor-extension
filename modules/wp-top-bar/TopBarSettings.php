@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\WPTopBar;
+namespace DynamicElementorExtension\Modules\WPTopBar;
 
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly

@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\JEQuery;
+namespace DynamicElementorExtension\Modules\JEQuery;
 
 class WCOrderHposQueryEditor extends \Jet_Engine\Query_Builder\Query_Editor\Base_Query
 {

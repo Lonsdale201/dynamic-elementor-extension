@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Tags;
+namespace DynamicElementorExtension\Modules\Tags;
 
 /** Opt in only tags whose links, lists, tables, money, or content have a meaningful HTML representation. */
 final class FormattedToken {

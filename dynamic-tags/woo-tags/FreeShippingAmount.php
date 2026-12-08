@@ -1,9 +1,9 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\WooTags;
+namespace DynamicElementorExtension\WooTags;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\CartAjaxRefresh;
+use DynamicElementorExtension\Modules\Tags\TextTag as Tag;
+use DynamicElementorExtension\Modules\Helpers\CartAjaxRefresh;
 
 class FreeShippingAmount extends Tag {
 

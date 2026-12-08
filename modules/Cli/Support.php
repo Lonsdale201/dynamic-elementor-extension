@@ -1,9 +1,9 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\Cli;
+namespace DynamicElementorExtension\Modules\Cli;
 
-use HelloWP\HWEleWooDynamic\Modules\DynamicSettings;
-use HelloWP\HWEleWooDynamic\Modules\SettingsStore;
+use DynamicElementorExtension\Modules\DynamicSettings;
+use DynamicElementorExtension\Modules\SettingsStore;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -103,7 +103,7 @@ final class Support {
 
     public static function builder_available( string $name ): bool {
         if ( 'elementor' === $name ) {
-            return \HelloWP\HWEleWooDynamic\Loader::instance()->elementor_initialized();
+            return \DynamicElementorExtension\Loader::instance()->elementor_initialized();
         }
         return interface_exists( \Crocoblocks\Dynamic\Token_Provider::class ) && class_exists( \Crocoblocks\Dynamic\Registry::class );
     }

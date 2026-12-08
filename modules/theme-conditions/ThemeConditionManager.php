@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\ThemeConditions;
+namespace DynamicElementorExtension\Modules\ThemeConditions;
 
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 /**
  * Class ThemeConditionManager
@@ -49,12 +49,12 @@ class ThemeConditionManager {
         // Register under "general" condition group.
         $general_condition = $conditions_manager->get_condition( 'general' );
         if ( $general_condition ) {
-            $general_condition->register_sub_condition( new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\UserRoles() );
-            $general_condition->register_sub_condition( new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\UserStatus() );
+            $general_condition->register_sub_condition( new \DynamicElementorExtension\Modules\ThemeConditions\UserRoles() );
+            $general_condition->register_sub_condition( new \DynamicElementorExtension\Modules\ThemeConditions\UserStatus() );
 
             // WooCommerce Subscriptions check (optional).
             if ( function_exists( 'wcs_get_users_subscriptions' ) ) {
-                $general_condition->register_sub_condition( new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\NotHaveActiveSubs() );
+                $general_condition->register_sub_condition( new \DynamicElementorExtension\Modules\ThemeConditions\NotHaveActiveSubs() );
             }
         }
 
@@ -64,11 +64,11 @@ class ThemeConditionManager {
         if ( Dependencies::is_woocommerce_active() ) {
             $product_condition = $conditions_manager->get_condition( 'product' );
             if ( $product_condition ) {
-                $product_condition->register_sub_condition( new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\WooExtrasConditions() );
+                $product_condition->register_sub_condition( new \DynamicElementorExtension\Modules\ThemeConditions\WooExtrasConditions() );
 
                 // Check if "Name Your Price" plugin is active.
                 if ( Dependencies::is_name_your_price_active() ) {
-                    $product_condition->register_sub_condition( new \HelloWP\HWEleWooDynamic\Modules\ThemeConditions\ProductIsNameYourPrice() );
+                    $product_condition->register_sub_condition( new \DynamicElementorExtension\Modules\ThemeConditions\ProductIsNameYourPrice() );
                 }
             }
         }

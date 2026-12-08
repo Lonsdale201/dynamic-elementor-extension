@@ -1,8 +1,8 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\WooTags\LearnDash;
+namespace DynamicElementorExtension\WooTags\LearnDash;
 
-use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
+use DynamicElementorExtension\Modules\Tags\TextTag as Tag;
+use DynamicElementorExtension\Modules\Helpers\LDQuery;
 
 if (!defined('ABSPATH')) {
     exit; // Exit if accessed directly.

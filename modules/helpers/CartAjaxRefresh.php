@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\Helpers;
+namespace DynamicElementorExtension\Modules\Helpers;
 
 class CartAjaxRefresh {
 
@@ -62,7 +62,7 @@ class CartAjaxRefresh {
             $settings = self::sanitize_settings((array) ($item['settings'] ?? []));
             $value = self::render_value($tag, $settings);
             $results[] = 'yes' === ($settings['_dee_formatted'] ?? '')
-                ? \HelloWP\HWEleWooDynamic\Modules\Tags\FormattedToken::sanitize_html($value)
+                ? \DynamicElementorExtension\Modules\Tags\FormattedToken::sanitize_html($value)
                 : $value;
         }
 

@@ -7,99 +7,99 @@ namespace Composer\Autoload;
 class ComposerStaticInit0276a9163f92cbe8f2004c8d3b98c0d0
 {
     public static $prefixLengthsPsr4 = array (
-        'H' => 
+        'D' =>
         array (
-            'HelloWP\\HWEleWooDynamic\\WooTags\\Subscription\\' => 45,
-            'HelloWP\\HWEleWooDynamic\\WooTags\\Membership\\' => 43,
-            'HelloWP\\HWEleWooDynamic\\WooTags\\LearnDash\\' => 42,
-            'HelloWP\\HWEleWooDynamic\\WooTags\\' => 32,
-            'HelloWP\\HWEleWooDynamic\\Modules\\Widgets\\Dynamic\\' => 48,
-            'HelloWP\\HWEleWooDynamic\\Modules\\Widgets\\' => 40,
-            'HelloWP\\HWEleWooDynamic\\Modules\\WPTopBar\\' => 41,
-            'HelloWP\\HWEleWooDynamic\\Modules\\ThemeConditions\\' => 48,
-            'HelloWP\\HWEleWooDynamic\\Modules\\JEQuery\\' => 40,
-            'HelloWP\\HWEleWooDynamic\\Modules\\JEMacros\\' => 41,
-            'HelloWP\\HWEleWooDynamic\\Modules\\Helpers\\' => 40,
-            'HelloWP\\HWEleWooDynamic\\Modules\\Finder\\' => 39,
-            'HelloWP\\HWEleWooDynamic\\Modules\\EndPoints\\' => 42,
-            'HelloWP\\HWEleWooDynamic\\Modules\\DynamicVisibility\\' => 50,
-            'HelloWP\\HWEleWooDynamic\\Modules\\Callbacks\\' => 42,
-            'HelloWP\\HWEleWooDynamic\\Modules\\' => 32,
-            'HelloWP\\HWEleWooDynamic\\GlobalTags\\' => 35,
-            'HelloWP\\HWEleWooDynamic\\' => 24,
+            'DynamicElementorExtension\\WooTags\\Subscription\\' => 47,
+            'DynamicElementorExtension\\WooTags\\Membership\\' => 45,
+            'DynamicElementorExtension\\WooTags\\LearnDash\\' => 44,
+            'DynamicElementorExtension\\WooTags\\' => 34,
+            'DynamicElementorExtension\\Modules\\Widgets\\Dynamic\\' => 50,
+            'DynamicElementorExtension\\Modules\\Widgets\\' => 42,
+            'DynamicElementorExtension\\Modules\\WPTopBar\\' => 43,
+            'DynamicElementorExtension\\Modules\\ThemeConditions\\' => 50,
+            'DynamicElementorExtension\\Modules\\JEQuery\\' => 42,
+            'DynamicElementorExtension\\Modules\\JEMacros\\' => 43,
+            'DynamicElementorExtension\\Modules\\Helpers\\' => 42,
+            'DynamicElementorExtension\\Modules\\Finder\\' => 41,
+            'DynamicElementorExtension\\Modules\\EndPoints\\' => 44,
+            'DynamicElementorExtension\\Modules\\DynamicVisibility\\' => 52,
+            'DynamicElementorExtension\\Modules\\Callbacks\\' => 44,
+            'DynamicElementorExtension\\Modules\\' => 34,
+            'DynamicElementorExtension\\GlobalTags\\' => 37,
+            'DynamicElementorExtension\\' => 26,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'HelloWP\\HWEleWooDynamic\\WooTags\\Subscription\\' => 
+        'DynamicElementorExtension\\WooTags\\Subscription\\' =>
         array (
             0 => __DIR__ . '/../..' . '/dynamic-tags/woo-subscription',
         ),
-        'HelloWP\\HWEleWooDynamic\\WooTags\\Membership\\' => 
+        'DynamicElementorExtension\\WooTags\\Membership\\' =>
         array (
             0 => __DIR__ . '/../..' . '/dynamic-tags/woo-membership',
         ),
-        'HelloWP\\HWEleWooDynamic\\WooTags\\LearnDash\\' => 
+        'DynamicElementorExtension\\WooTags\\LearnDash\\' =>
         array (
             0 => __DIR__ . '/../..' . '/dynamic-tags/learndash',
         ),
-        'HelloWP\\HWEleWooDynamic\\WooTags\\' => 
+        'DynamicElementorExtension\\WooTags\\' =>
         array (
             0 => __DIR__ . '/../..' . '/dynamic-tags/woo-tags',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\Widgets\\Dynamic\\' => 
+        'DynamicElementorExtension\\Modules\\Widgets\\Dynamic\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/widgets/dynamic',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\Widgets\\' => 
+        'DynamicElementorExtension\\Modules\\Widgets\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/widgets',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\WPTopBar\\' => 
+        'DynamicElementorExtension\\Modules\\WPTopBar\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/wp-top-bar',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\ThemeConditions\\' => 
+        'DynamicElementorExtension\\Modules\\ThemeConditions\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/theme-conditions',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\JEQuery\\' => 
+        'DynamicElementorExtension\\Modules\\JEQuery\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/je-query',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\JEMacros\\' => 
+        'DynamicElementorExtension\\Modules\\JEMacros\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/je-macros',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\Helpers\\' => 
+        'DynamicElementorExtension\\Modules\\Helpers\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/helpers',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\Finder\\' => 
+        'DynamicElementorExtension\\Modules\\Finder\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/finders',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\EndPoints\\' => 
+        'DynamicElementorExtension\\Modules\\EndPoints\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/endpoints',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\DynamicVisibility\\' => 
+        'DynamicElementorExtension\\Modules\\DynamicVisibility\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/dynamic-visibility',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\Callbacks\\' => 
+        'DynamicElementorExtension\\Modules\\Callbacks\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules/callbacks',
         ),
-        'HelloWP\\HWEleWooDynamic\\Modules\\' => 
+        'DynamicElementorExtension\\Modules\\' =>
         array (
             0 => __DIR__ . '/../..' . '/modules',
         ),
-        'HelloWP\\HWEleWooDynamic\\GlobalTags\\' => 
+        'DynamicElementorExtension\\GlobalTags\\' =>
         array (
             0 => __DIR__ . '/../..' . '/dynamic-tags/global',
         ),
-        'HelloWP\\HWEleWooDynamic\\' => 
+        'DynamicElementorExtension\\' =>
         array (
             0 => __DIR__ . '/../..' . '/dynamic-tags',
         ),

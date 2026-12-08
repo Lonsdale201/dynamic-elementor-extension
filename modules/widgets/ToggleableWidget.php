@@ -1,8 +1,8 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Widgets;
+namespace DynamicElementorExtension\Modules\Widgets;
 
 use Elementor\Widget_Base;
-use HelloWP\HWEleWooDynamic\Modules\SettingsStore;
+use DynamicElementorExtension\Modules\SettingsStore;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

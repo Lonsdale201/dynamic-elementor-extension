@@ -1,6 +1,6 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules;
+namespace DynamicElementorExtension\Modules;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

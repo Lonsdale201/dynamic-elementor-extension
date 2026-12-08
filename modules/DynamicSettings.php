@@ -1,13 +1,13 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules;
+namespace DynamicElementorExtension\Modules;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\WidgetManager;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Widgets\WidgetManager;
 
 /**
  * Class DynamicSettings
@@ -204,7 +204,7 @@ class DynamicSettings {
      * Canonical tag catalog: [ section_id => [ tag_id => Label ] ].
      *
      * Single source of truth shared by the settings page AND the WP-CLI
-     * commands (HelloWP\HWEleWooDynamic\Modules\Cli\*), so the two never drift.
+     * commands (DynamicElementorExtension\Modules\Cli\*), so the two never drift.
      */
     public static function get_tags_config(): array {
         return [

@@ -1,13 +1,13 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\Cli;
+namespace DynamicElementorExtension\Modules\Cli;
 
-use HelloWP\HWEleWooDynamic\Modules\DynamicSettings;
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
-use HelloWP\HWEleWooDynamic\Modules\SettingsStore;
-use HelloWP\HWEleWooDynamic\Modules\Tags\FormattedToken;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\WidgetManager;
-use HelloWP\HWEleWooDynamic\TagManager;
+use DynamicElementorExtension\Modules\DynamicSettings;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\SettingsStore;
+use DynamicElementorExtension\Modules\Tags\FormattedToken;
+use DynamicElementorExtension\Modules\Widgets\WidgetManager;
+use DynamicElementorExtension\TagManager;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

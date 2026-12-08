@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\JEMacros;
+namespace DynamicElementorExtension\Modules\JEMacros;
 
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies; 
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 class MacroManager {
     private static $_instance = null;

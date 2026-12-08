@@ -1,8 +1,8 @@
 <?php
 
-namespace HelloWP\HWEleWooDynamic\Modules\DynamicVisibility;
+namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
-use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

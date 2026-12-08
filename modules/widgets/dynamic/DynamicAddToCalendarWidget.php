@@ -1,5 +1,5 @@
 <?php
-namespace HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic;
+namespace DynamicElementorExtension\Modules\Widgets\Dynamic;
 
 use DateTimeImmutable;
 use DateTimeZone;
@@ -8,7 +8,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
-use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
+use DynamicElementorExtension\Modules\Widgets\ToggleableWidget;
 
 class DynamicAddToCalendarWidget extends ToggleableWidget {
 
