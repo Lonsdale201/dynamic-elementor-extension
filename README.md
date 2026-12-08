@@ -396,6 +396,7 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 - **Enable CrocoBuilder** adds the plugin’s 24 JetEngine visibility conditions and 16 Elementor theme predicates to element visibility. The 16 theme predicates are also available as CrocoBuilder template placement rules. Optional integrations appear when their plugins are active. Existing JetEngine and Elementor condition IDs and saved rules are preserved.
 - The JetEngine purchased-product and active-subscription product selectors now also work with Elementor Free. Elementor Pro keeps its searchable product control.
+- The product tab visibility condition in JetEngine and CrocoBuilder now checks the WooCommerce Tab Manager layout for the current product, including inherited tabs and category restrictions.
 
 - Dynamic tags have independent **Enable Elementor** (on by default) and **Enable CrocoBuilder** (off by default) switches. Both use the existing tag selections. CrocoBuilder supports native image values and optional formatted HTML for links, lists, prices and live cart totals.
 - The existing JetEngine **Access Memberships** visibility condition can include **Free Trial** memberships. Existing rules keep their active-only setting until the new switch is enabled.

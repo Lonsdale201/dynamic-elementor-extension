@@ -63,16 +63,6 @@ final class CommerceVisibility {
             return '';
         }
 
-        // Tab Manager tab logic
-        if ( str_starts_with( $selected_tab, 'tm_' ) ) {
-            $tab_id = substr($selected_tab, 3);
-            $tab_post = ctype_digit($tab_id) && (int) $tab_id > 0 ? get_post((int) $tab_id) : null;
-            if ($tab_post && 'wc_product_tab' === $tab_post->post_type && 'publish' === $tab_post->post_status && !post_password_required($tab_post)) {
-                return $tab_post->post_content;
-            }
-            return '';
-        }
-
         // A tab template can itself contain an element with this same condition.
         static $rendering = [];
         $key = $product_id . ':' . $selected_tab;
@@ -88,6 +78,12 @@ final class CommerceVisibility {
             $GLOBALS['post'] = get_post($product_id);
             $GLOBALS['product'] = $current_product;
             $tabs = apply_filters('woocommerce_product_tabs', []);
+            if (!is_array($tabs)) {
+                return '';
+            }
+            if (str_starts_with($selected_tab, 'tm_')) {
+                return self::tab_manager_content(substr($selected_tab, 3), $tabs);
+            }
             $callback = $tabs[$selected_tab]['callback'] ?? null;
             if (!is_callable($callback)) {
                 return '';
@@ -103,6 +99,28 @@ final class CommerceVisibility {
             $GLOBALS['product'] = $old_product;
             unset($rendering[$key]);
         }
+    }
+
+    private static function tab_manager_content(string $stored_id, array $visible_tabs): string {
+        if (!ctype_digit($stored_id) || (int) $stored_id < 1 || !function_exists('wc_tab_manager')) {
+            return '';
+        }
+        $id = (int) apply_filters('wc_tab_manager_tab_id', (int) $stored_id);
+        if ($id < 1) {
+            return '';
+        }
+        foreach ($visible_tabs as $tab) {
+            $visible_id = $tab['id'] ?? null;
+            if ($visible_id !== $id && $visible_id !== (string) $id) {
+                continue;
+            }
+            // Tab Manager intentionally gives product tabs a password to protect the standalone post.
+            // Its filtered WooCommerce tab list controls whether this product displays the content.
+            $post = get_post($id);
+            return $post && 'wc_product_tab' === $post->post_type && 'publish' === $post->post_status
+                ? (string) $post->post_content : '';
+        }
+        return '';
     }
 
     public static function product_tab_empty(array $args, ?\WP_Post $post): bool {
@@ -121,7 +139,7 @@ final class CommerceVisibility {
         }
 
         $tab_content = self::get_tab_content( $tab_id, $product_id );
-        $has_content = ! empty( trim( $tab_content ) );
+        $has_content = '' !== trim( $tab_content );
 
         $type = $args['type'] ?? 'show';
         return ( 'hide' === $type ) ? ! $has_content : $has_content;
