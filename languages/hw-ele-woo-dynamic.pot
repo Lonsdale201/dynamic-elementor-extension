@@ -186,7 +186,7 @@ msgstr ""
 #: dynamic-tags/learndash/CourseAccessType.php:73
 #: dynamic-tags/learndash/StudentLimit.php:81
 #: dynamic-tags/learndash/StudentLimit.php:90
-#: modules/callbacks/UnitConverter.php:84
+#: modules/callbacks/UnitConverter.php:90
 msgid "Custom Format"
 msgstr ""
 
@@ -1715,156 +1715,156 @@ msgstr ""
 msgid "Hide if Product not Variable"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:27
+#: modules/callbacks/UnitConverter.php:33
 msgid "Millimeters (mm)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:28
+#: modules/callbacks/UnitConverter.php:34
 msgid "Centimeters (cm)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:29
+#: modules/callbacks/UnitConverter.php:35
 msgid "Meters (m)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:30
+#: modules/callbacks/UnitConverter.php:36
 msgid "Kilometers (km)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:31
+#: modules/callbacks/UnitConverter.php:37
 msgid "Inches (in)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:32
+#: modules/callbacks/UnitConverter.php:38
 msgid "Feet (ft)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:33
+#: modules/callbacks/UnitConverter.php:39
 msgid "Yards (yd)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:34
+#: modules/callbacks/UnitConverter.php:40
 msgid "Miles"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:35
+#: modules/callbacks/UnitConverter.php:41
 msgid "Milliliters (ml)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:36
+#: modules/callbacks/UnitConverter.php:42
 msgid "Deciliters (dl)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:37
+#: modules/callbacks/UnitConverter.php:43
 msgid "Liters (l)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:38
+#: modules/callbacks/UnitConverter.php:44
 msgid "Grams (g)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:39
+#: modules/callbacks/UnitConverter.php:45
 msgid "Dekagrams (dkg)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:40
+#: modules/callbacks/UnitConverter.php:46
 msgid "Kilograms (kg)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:41
+#: modules/callbacks/UnitConverter.php:47
 msgid "Pounds (lb)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:42
+#: modules/callbacks/UnitConverter.php:48
 msgid "Bytes"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:43
+#: modules/callbacks/UnitConverter.php:49
 msgid "Megabytes (MB)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:44
+#: modules/callbacks/UnitConverter.php:50
 msgid "Gigabytes (GB)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:45
+#: modules/callbacks/UnitConverter.php:51
 msgid "Watts (W)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:46
+#: modules/callbacks/UnitConverter.php:52
 msgid "Kilowatts (kW)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:47
+#: modules/callbacks/UnitConverter.php:53
 msgid "Megawatts (MW)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:48
+#: modules/callbacks/UnitConverter.php:54
 msgid "Gigawatts (GW)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:49
+#: modules/callbacks/UnitConverter.php:55
 msgid "Volts (V)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:50
+#: modules/callbacks/UnitConverter.php:56
 msgid "Kilometers per hour (km/h)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:51
+#: modules/callbacks/UnitConverter.php:57
 msgid "Miles per hour (mph)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:52
+#: modules/callbacks/UnitConverter.php:58
 msgid "Seconds (s)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:53
+#: modules/callbacks/UnitConverter.php:59
 msgid "Minutes (min)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:54
+#: modules/callbacks/UnitConverter.php:60
 msgid "Hours (h)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:55
+#: modules/callbacks/UnitConverter.php:61
 msgid "Days (d)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:56
+#: modules/callbacks/UnitConverter.php:62
 msgid "Celsius (°C)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:57
+#: modules/callbacks/UnitConverter.php:63
 msgid "Kelvin (K)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:58
+#: modules/callbacks/UnitConverter.php:64
 msgid "Fahrenheit (°F)"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:62
+#: modules/callbacks/UnitConverter.php:68
 msgid "Source Measurement Unit"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:73
+#: modules/callbacks/UnitConverter.php:79
 msgid "Target Measurement Unit"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:95
+#: modules/callbacks/UnitConverter.php:101
 msgid "Hide Unit"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:107
+#: modules/callbacks/UnitConverter.php:113
 msgid "Decimal Point"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:118
+#: modules/callbacks/UnitConverter.php:124
 #: modules/widgets/dynamic/DynamicCalculationWidget.php:101
 msgid "Thousand Separator"
 msgstr ""
 
-#: modules/callbacks/UnitConverter.php:129
+#: modules/callbacks/UnitConverter.php:135
 #: modules/widgets/dynamic/DynamicCalculationWidget.php:112
 msgid "Decimal Points"
 msgstr ""
@@ -3484,7 +3484,7 @@ msgid "Roadmap"
 msgstr ""
 
 #: templates/admin-resources.php:138
-#: templates/admin-resources.php:343
+#: templates/admin-resources.php:347
 msgid "Removed the WooCommerce dependency"
 msgstr ""
 
@@ -3561,271 +3561,271 @@ msgstr ""
 msgid "Version 2.4.6 (in development)"
 msgstr ""
 
-#: templates/admin-resources.php:229
+#: templates/admin-resources.php:233
 msgid "The Dynamic Elements menu now uses native WordPress controls and saves only the fields you change."
 msgstr ""
 
-#: templates/admin-resources.php:230
+#: templates/admin-resources.php:234
 msgid "Existing settings are retained, including settings for inactive integrations."
 msgstr ""
 
-#: templates/admin-resources.php:231
+#: templates/admin-resources.php:235
 msgid "Fixed duplicate Elementor widget registration during initialization."
 msgstr ""
 
-#: templates/admin-resources.php:235
+#: templates/admin-resources.php:239
 msgid "Version 2.4.5.3 - 2026.06.17"
 msgstr ""
 
-#: templates/admin-resources.php:237
+#: templates/admin-resources.php:241
 msgid "New: WP-CLI support — manage the plugin from the terminal via `wp dynamic-ext` (status diagnostics, enable / disable dynamic tags, export / import settings)."
 msgstr ""
 
-#: templates/admin-resources.php:238
+#: templates/admin-resources.php:242
 msgid "WC Order HPOS Query Builder: new Include / Exclude Brands filters, and a Shipping Methods filter in the General tab."
 msgstr ""
 
-#: templates/admin-resources.php:239
+#: templates/admin-resources.php:243
 msgid "Improved dynamic tag registration (migrated to Elementor’s modern dynamic_tags/register API)."
 msgstr ""
 
-#: templates/admin-resources.php:243
+#: templates/admin-resources.php:247
 msgid "Version 2.4.5.2 - 2026.04.10"
 msgstr ""
 
-#: templates/admin-resources.php:245
+#: templates/admin-resources.php:249
 msgid "Cart Values and Cart Tax Values dynamic tags now refresh via AJAX on cart events (no page reload needed)."
 msgstr ""
 
-#: templates/admin-resources.php:246
+#: templates/admin-resources.php:250
 msgid "New JetEngine Dynamic Visibility condition: Purchased Products (WooCommerce) — checks if the current user has purchased any of the selected products."
 msgstr ""
 
-#: templates/admin-resources.php:247
+#: templates/admin-resources.php:251
 msgid "New JetEngine Dynamic Visibility condition: Has Selected Subscription Active (Woo Subscriptions) — checks if the user has an active subscription for the selected products."
 msgstr ""
 
-#: templates/admin-resources.php:248
+#: templates/admin-resources.php:252
 msgid "Free Shipping Amount tag: new Advanced Mode with {freeamount} and {remainingamount} macros, and AJAX refresh support."
 msgstr ""
 
-#: templates/admin-resources.php:249
+#: templates/admin-resources.php:253
 msgid "WC Order HPOS Query Builder: added Include/Exclude Categories filters and macro support for all include/exclude fields."
 msgstr ""
 
-#: templates/admin-resources.php:253
+#: templates/admin-resources.php:257
 msgid "Version 2.4.5 - 2025.12.08"
 msgstr ""
 
-#: templates/admin-resources.php:255
+#: templates/admin-resources.php:259
 msgid "New Widget: Dynamic text editor"
 msgstr ""
 
-#: templates/admin-resources.php:256
+#: templates/admin-resources.php:260
 msgid "Fixed a bug that occurred when Elementor Pro was not installed, causing an infinite editor loading error."
 msgstr ""
 
-#: templates/admin-resources.php:260
+#: templates/admin-resources.php:264
 msgid "Version 2.4.4.2 - 2025.11.06"
 msgstr ""
 
-#: templates/admin-resources.php:262
+#: templates/admin-resources.php:266
 msgid "New Auto Apply skeleton loader for Lisitng grid"
 msgstr ""
 
-#: templates/admin-resources.php:263
+#: templates/admin-resources.php:267
 msgid "Now handle class additions more efficiently and have expanded the list of supported widgets with specific skeleton displays."
 msgstr ""
 
-#: templates/admin-resources.php:264
+#: templates/admin-resources.php:268
 msgid "FIxed how listing grid IDs are handled when using skeletons, and having multiple listing grids on the same page no longer causes issues."
 msgstr ""
 
-#: templates/admin-resources.php:265
+#: templates/admin-resources.php:269
 msgid "Advanced stock, and Stock Quantity extra dynamic tag received additions."
 msgstr ""
 
-#: templates/admin-resources.php:269
+#: templates/admin-resources.php:273
 msgid "Version 2.4.4.1 - 2025.11.05"
 msgstr ""
 
-#: templates/admin-resources.php:271
+#: templates/admin-resources.php:275
 msgid "Added new options for the Skeleton loader"
 msgstr ""
 
-#: templates/admin-resources.php:272
+#: templates/admin-resources.php:276
 msgid "Disabled the standard Lisitng grid opacity effect if skeleton systems are used with loadmore and infinitescroll"
 msgstr ""
 
-#: templates/admin-resources.php:276
+#: templates/admin-resources.php:280
 msgid "Version 2.4.4 - 2025.11.04"
 msgstr ""
 
-#: templates/admin-resources.php:278
+#: templates/admin-resources.php:282
 msgid "JetEngine Listing Grid: full skeleton loading mechanism implemented with support for JetSmartFilters, pagination, load more, and infinite scroll."
 msgstr ""
 
-#: templates/admin-resources.php:279
+#: templates/admin-resources.php:283
 msgid "Added a new Dynamic Tag: Post Content."
 msgstr ""
 
-#: templates/admin-resources.php:280
+#: templates/admin-resources.php:284
 msgid "Added a new Query Filter for JetEngine Query Builder (Woo HPOS): include or exclude products based on their presence in an order."
 msgstr ""
 
-#: templates/admin-resources.php:284
+#: templates/admin-resources.php:288
 msgid "Version 2.4.3 - 2025.10.28"
 msgstr ""
 
-#: templates/admin-resources.php:286
+#: templates/admin-resources.php:290
 msgid "JetEngine Query Builder: new WC Order HPOS Query Type with payment-method filtering and improved date handling."
 msgstr ""
 
-#: templates/admin-resources.php:287
+#: templates/admin-resources.php:291
 msgid "Added WooCommerce order dynamic tags for JetEngine listings: Order ID (linkable), Order Date, Order Status, Order Link, Total Price, Order Items Count, Ordered Items (enhanced variation output), Order Customer, Order Payment Method."
 msgstr ""
 
-#: templates/admin-resources.php:291
+#: templates/admin-resources.php:295
 msgid "Version 2.4.2.1 - 2025.10.10"
 msgstr ""
 
-#: templates/admin-resources.php:293
+#: templates/admin-resources.php:297
 msgid "Fixed the Author archive Elementor template condition issue."
 msgstr ""
 
-#: templates/admin-resources.php:297
+#: templates/admin-resources.php:301
 msgid "Version 2.4.2 - 2025.10.09"
 msgstr ""
 
-#: templates/admin-resources.php:299
+#: templates/admin-resources.php:303
 msgid "Added two new LearnDash JetEngine Dynamic Visibility conditions: Lessons Completed and Quizzes Completed."
 msgstr ""
 
-#: templates/admin-resources.php:300
+#: templates/admin-resources.php:304
 msgid "Fixed text-domain loading to support WordPress 6.7+ locale handling changes."
 msgstr ""
 
-#: templates/admin-resources.php:301
+#: templates/admin-resources.php:305
 msgid "Added a new global Elementor dynamic tag Author URL."
 msgstr ""
 
-#: templates/admin-resources.php:302
+#: templates/admin-resources.php:306
 msgid "Membership card widget now offers a “Linkable Card” option and uses localized WooCommerce Membership status labels."
 msgstr ""
 
-#: templates/admin-resources.php:303
+#: templates/admin-resources.php:307
 msgid "Introduced a new Dynamic Add to Calendar widget."
 msgstr ""
 
-#: templates/admin-resources.php:304
+#: templates/admin-resources.php:308
 msgid "Current User Role JetEngine macro now returns all roles assigned to the user."
 msgstr ""
 
-#: templates/admin-resources.php:305
+#: templates/admin-resources.php:309
 msgid "Added the Dynamic Opening Hours widget."
 msgstr ""
 
-#: templates/admin-resources.php:309
+#: templates/admin-resources.php:313
 msgid "Version 2.4.0 - 2025.06.08"
 msgstr ""
 
-#: templates/admin-resources.php:311
+#: templates/admin-resources.php:315
 msgid "Elementor widgets is here! Dynamic Checkbox, Dynamic Bulk Add to cart, Membership cards, Dynamic Calculations"
 msgstr ""
 
-#: templates/admin-resources.php:312
+#: templates/admin-resources.php:316
 msgid "New Dynamic tags"
 msgstr ""
 
-#: templates/admin-resources.php:313
+#: templates/admin-resources.php:317
 msgid "Improving existing dynamic tags"
 msgstr ""
 
-#: templates/admin-resources.php:314
+#: templates/admin-resources.php:318
 msgid "full changelog can be found on github"
 msgstr ""
 
-#: templates/admin-resources.php:318
+#: templates/admin-resources.php:322
 msgid "Version 2.3.3.1 - 2025.05.11"
 msgstr ""
 
-#: templates/admin-resources.php:320
+#: templates/admin-resources.php:324
 msgid "New update server implmentation, and fallback to the old server."
 msgstr ""
 
-#: templates/admin-resources.php:321
+#: templates/admin-resources.php:325
 msgid "Fixed the critical issue cause a missing file"
 msgstr ""
 
-#: templates/admin-resources.php:325
+#: templates/admin-resources.php:329
 msgid "Version 2.3.2 - 2025.03.21"
 msgstr ""
 
-#: templates/admin-resources.php:327
+#: templates/admin-resources.php:331
 msgid "Fixed the Course Resume and Course Resume Text problems, now they work correctly even if the course has not started yet"
 msgstr ""
 
-#: templates/admin-resources.php:328
+#: templates/admin-resources.php:332
 msgid "We have improved the Lessons Number dynamic tag (learndash), now it can be set to take into account topics and aggregate them with lessons"
 msgstr ""
 
-#: templates/admin-resources.php:329
+#: templates/admin-resources.php:333
 msgid "New JetEngine Macro: Current User Role"
 msgstr ""
 
-#: templates/admin-resources.php:330
+#: templates/admin-resources.php:334
 msgid "New JetEngine Dynamic Visibility for Learndash: Course Not started"
 msgstr ""
 
-#: templates/admin-resources.php:331
+#: templates/admin-resources.php:335
 msgid "New JetEngine Dynamic Visibility for global usage: User Registration Time Elapsed"
 msgstr ""
 
-#: templates/admin-resources.php:335
+#: templates/admin-resources.php:339
 msgid "Version 2.3.1 - 2025.02.14"
 msgstr ""
 
-#: templates/admin-resources.php:337
+#: templates/admin-resources.php:341
 msgid "Fixed the Advanced price dynamic tag WC_Tax::calc_tax issue"
 msgstr ""
 
-#: templates/admin-resources.php:341
+#: templates/admin-resources.php:345
 msgid "Version 2.3 - 2025.02.11"
 msgstr ""
 
-#: templates/admin-resources.php:344
+#: templates/admin-resources.php:348
 msgid "New Dynamic tag for WooCommerce: Advanced price"
 msgstr ""
 
-#: templates/admin-resources.php:345
+#: templates/admin-resources.php:349
 msgid "New Elementor Theme conditions for WooCommerce: Is Product Individually Sold"
 msgstr ""
 
-#: templates/admin-resources.php:346
+#: templates/admin-resources.php:350
 msgid "New Elementor Theme Conditions for WooCommerce: Is product Bundle (Product Bundles for WooCommerce plugin)"
 msgstr ""
 
-#: templates/admin-resources.php:347
+#: templates/admin-resources.php:351
 msgid "Spec badge improvements: Woo Subs, Woo Bundle, and Sale support for badges"
 msgstr ""
 
-#: templates/admin-resources.php:348
+#: templates/admin-resources.php:352
 msgid "New Dynamic Visibility - Memberpress - Access memberships"
 msgstr ""
 
-#: templates/admin-resources.php:349
+#: templates/admin-resources.php:353
 msgid "New JetEngine Callback - Convert Units for Dynamic field widget"
 msgstr ""
 
-#: templates/admin-resources.php:350
+#: templates/admin-resources.php:354
 msgid "Backend updates:"
 msgstr ""
 
-#: templates/admin-resources.php:351
+#: templates/admin-resources.php:355
 msgid "New badge if new functions available"
 msgstr ""
 
-#: templates/admin-resources.php:352
+#: templates/admin-resources.php:356
 msgid "New Settings design"
 msgstr ""
 
@@ -3887,7 +3887,7 @@ msgstr ""
 msgid "Include Free Trial memberships"
 msgstr ""
 
-#: templates/admin-resources.php:228
+#: templates/admin-resources.php:232
 msgid "Access Memberships can now include Free Trial memberships in JetEngine visibility rules."
 msgstr ""
 
@@ -3923,7 +3923,7 @@ msgstr ""
 msgid "Dynamic Text Editor"
 msgstr ""
 
-#: templates/admin-resources.php:227
+#: templates/admin-resources.php:231
 msgid "Manage individual Elementor widgets in the new Widgets tab. All widgets are enabled by default."
 msgstr ""
 
@@ -4025,6 +4025,22 @@ msgstr ""
 msgid "%s (HTML)"
 msgstr ""
 
-#: templates/admin-resources.php:226
+#: templates/admin-resources.php:230
 msgid "Enable CrocoBuilder in Dynamic Elements to use your selected dynamic tags in its token picker. Elementor and CrocoBuilder can be switched independently."
+msgstr ""
+
+#: templates/admin-resources.php:226
+msgid "Fixed blank Convert units results in JetEngine Dynamic Fields. Existing listings keep their callback and formatting settings."
+msgstr ""
+
+#: templates/admin-resources.php:227
+msgid "WP-CLI now covers all settings, including individual widgets and builder switches."
+msgstr ""
+
+#: templates/admin-resources.php:228
+msgid "Custom PHP snippets that reference plugin classes should use the DynamicElementorExtension namespace."
+msgstr ""
+
+#: templates/admin-resources.php:229
+msgid "The Resources tab now groups documentation and related projects."
 msgstr ""

@@ -12,8 +12,13 @@ class UnitConverter {
      * Registers the UnitConverter callback with JetEngine.
      */
     public static function register() {
+        // JetEngine calls the stored key as a global PHP function.
+        if ( ! function_exists( 'unit_converter' ) ) {
+            require_once __DIR__ . '/unit-converter-callback.php';
+        }
+
         add_filter( 'jet-engine/listings/allowed-callbacks', [ __CLASS__, 'add_measurement_callback' ] );
-        add_filter( 'jet-engine/listing/dynamic-field/callback-args', [ __CLASS__, 'add_measurement_callback_args' ], 10, 3 );
+        add_filter( 'jet-engine/listing/dynamic-field/callback-args', [ __CLASS__, 'add_measurement_callback_args' ], 10, 4 );
         add_filter( 'jet-engine/listings/allowed-callbacks-args', [ __CLASS__, 'add_measurement_callback_controls' ] );
     }
 
@@ -130,6 +135,7 @@ class UnitConverter {
             'type'        => 'number',
             'default'     => 0,
             'min'         => 0,
+            'max'         => self::MAX_DECIMALS,
             'condition'   => [
                 'dynamic_field_filter' => 'yes',
                 'filter_callback'      => [ 'unit_converter' ],
@@ -140,8 +146,12 @@ class UnitConverter {
         return $args;
     }
 
-    public static function add_measurement_callback_args( $args, $callback, $settings = [] ) {
+    public static function add_measurement_callback_args( $args, $callback, $settings = [], $widget = null ) {
         if ( 'unit_converter' === $callback ) {
+            if ( isset( $args[0] ) && ! empty( $settings['filter_callbacks'] ) ) {
+                $base = $widget instanceof \Jet_Engine_Render_Dynamic_Field ? $widget->get_settings() : [];
+                $args[0] = self::read_previous_conversion( $args[0], $settings, $base );
+            }
             $args[] = $settings['source_measurement_unit'] ?? 'cm';
             $args[] = $settings['target_measurement_unit'] ?? 'cm';
             $args[] = $settings['custom_format'] ?? false;
@@ -153,177 +163,117 @@ class UnitConverter {
         return $args;
     }
 
-    public static function unit_converter( $field_value = null, $source_unit = 'cm', $target_unit = 'cm', $custom_format = false, $hide_unit = false, $decimal_point = '.', $thousand_separator = ',', $decimal_points = 0 ) {
+    /** In a callback chain JetEngine passes the previous field's displayed text to the next row. */
+    private static function read_previous_conversion( $value, array $settings, array $base ) {
+        if ( ! is_string( $value ) || ! is_array( $settings['filter_callbacks'] ) ) {
+            return $value;
+        }
+        $previous = [];
+        foreach ( $settings['filter_callbacks'] as $row ) {
+            if ( ! is_array( $row ) ) {
+                return $value;
+            }
+            // JetEngine overlays the active repeater row, including its _id, on the field settings.
+            if ( array_replace( $settings, $row ) === $settings ) {
+                if ( 'unit_converter' !== ( $previous['filter_callback'] ?? '' ) ) {
+                    return $value;
+                }
+                $format = array_replace( $base, $previous );
+                if ( ! filter_var( $format['custom_format'] ?? false, FILTER_VALIDATE_BOOLEAN ) ) {
+                    return $value;
+                }
+                $group = $format['thousand_separator'] ?? ',';
+                $decimal = $format['decimal_point'] ?? '.';
+                if ( ! is_string( $group ) || ! is_string( $decimal ) || $group === $decimal ) {
+                    return $value;
+                }
+                $value = html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+                if ( '' !== $group ) {
+                    $value = str_replace( $group, '', $value );
+                }
+                return '' !== $decimal ? str_replace( $decimal, '.', $value ) : $value;
+            }
+            $previous = $row;
+        }
+        return $value;
+    }
 
-        // Store the original value for use in the macro
+    /** Number of base units in one unit. Data sizes use decimal MB and GB. */
+    private const UNIT_GROUPS = [
+        [ 'mm' => 0.001, 'cm' => 0.01, 'm' => 1, 'km' => 1000, 'in' => 0.0254, 'ft' => 0.3048, 'yd' => 0.9144, 'mile' => 1609.344 ],
+        [ 'ml' => 1, 'dl' => 100, 'l' => 1000 ],
+        [ 'g' => 1, 'dkg' => 10, 'kg' => 1000, 'lb' => 453.59237 ],
+        [ 'byte' => 1, 'mb' => 1000000, 'gb' => 1000000000 ],
+        [ 'w' => 1, 'kw' => 1000, 'mw' => 1000000, 'gw' => 1000000000 ],
+        [ 'v' => 1 ],
+        [ 'kmph' => 1, 'mph' => 1.609344 ],
+        [ 's' => 1, 'min' => 60, 'h' => 3600, 'd' => 86400 ],
+    ];
+
+    private const MAX_DECIMALS = 100;
+
+    public static function unit_converter( $field_value = null, $source_unit = 'cm', $target_unit = 'cm', $custom_format = false, $hide_unit = false, $decimal_point = '.', $thousand_separator = ',', $decimal_points = 0 ) {
         global $original_field_value;
         $original_field_value = $field_value;
-    
-        // Remove any non-numeric characters except for dots and commas
-        $field_value = preg_replace('/[^0-9.,]/', '', $field_value);
-    
-        if ( ! is_numeric( str_replace( array( ',', '.' ), '', $field_value ) ) ) {
-            return $field_value;
+
+        if ( ! is_scalar( $field_value ) || is_bool( $field_value ) ) {
+            return '';
         }
-    
-        // Replace commas with dots and convert to float
-        $field_value = floatval( str_replace( ',', '.', $field_value ) );
-    
-        // Define categories for units
-        $unit_categories = array(
-            'length' => array('mm', 'cm', 'm', 'km', 'in', 'ft', 'yd', 'mile'),
-            'volume' => array('ml', 'dl', 'l'),
-            'weight' => array('g', 'dkg', 'kg', 'lb'),
-            'data' => array('byte', 'mb', 'gb'),
-            'power' => array('w', 'kw', 'mw', 'gw'),
-            'speed' => array('kmph', 'mph'),
-            'time' => array('s', 'min', 'h', 'd'),
-            'temperature' => array('c', 'k', 'f')
-        );
-    
-        // Find the category of the source and target units
-        $source_category = null;
-        $target_category = null;
-        foreach ($unit_categories as $category => $units) {
-            if (in_array($source_unit, $units)) {
-                $source_category = $category;
+        // A field may include a unit, a currency prefix or a space-grouped amount.
+        $number = trim( (string) $field_value );
+        if ( ! is_numeric( $number ) ) {
+            $number = preg_replace( '/(?<=\d)[\x20\x{00a0}\x{202f}](?=\d{3}(?:\D|$))/u', '', $number );
+            if ( null === $number || ! preg_match( '/^[^\d.,+\-]*([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+)(?:[eE][+-]?\d+)?)\s*[^\d.,+\-]*$/uD', $number, $parts ) ) {
+                return '';
             }
-            if (in_array($target_unit, $units)) {
-                $target_category = $category;
-            }
+            $number = str_replace( ',', '.', $parts[1] );
         }
-    
-        // If the source and target units are not in the same category, return an error
-        if ($source_category !== $target_category) {
+        $value = (float) $number;
+        if ( ! is_string( $source_unit ) || ! is_string( $target_unit ) ) {
             return 'Invalid conversion';
         }
-    
-        // Conversion factors to base unit
-        $conversion_factors_to_base = array(
-            'mm'    => 0.001,
-            'cm'    => 0.01,
-            'm'     => 1,
-            'km'    => 1000,
-            'in'    => 0.0254,
-            'ft'    => 0.3048,
-            'yd'    => 0.9144,
-            'mile'  => 1609.34,
-            'ml'    => 0.000001,
-            'dl'    => 0.0001,
-            'l'     => 0.001,
-            'g'     => 0.001,
-            'dkg'   => 0.01,
-            'kg'    => 1,
-            'lb'    => 0.453592,
-            'byte'  => 0.000000001,
-            'mb'    => 0.000001,
-            'gb'    => 0.001,
-            'w'     => 1,
-            'kw'    => 1000,
-            'mw'    => 1000000,
-            'gw'    => 1000000000,
-            'v'     => 1,
-            'kmph'  => 0.277778,
-            'mph'   => 0.44704,
-            's'     => 1,
-            'min'   => 60,
-            'h'     => 3600,
-            'd'     => 86400,
-            'c'     => 1, // Handle temperature conversion separately
-            'k'     => 1,
-            'f'     => 1,
-        );
-    
-        // Conversion factors from base unit to target unit
-        $conversion_factors_from_base = array(
-            'mm'    => 1000,
-            'cm'    => 100,
-            'm'     => 1,
-            'km'    => 0.001,
-            'in'    => 39.3701,
-            'ft'    => 3.28084,
-            'yd'    => 1.09361,
-            'mile'  => 0.000621371,
-            'ml'    => 1000000,
-            'dl'    => 10000,
-            'l'     => 1000,
-            'g'     => 1000,
-            'dkg'   => 100,
-            'kg'    => 1,
-            'lb'    => 2.20462,
-            'byte'  => 1000000000,
-            'mb'    => 1000000,
-            'gb'    => 1000,
-            'w'     => 1,
-            'kw'    => 0.001,
-            'mw'    => 0.000001,
-            'gw'    => 0.000000001,
-            'v'     => 1,
-            'kmph'  => 3.6,
-            'mph'   => 2.23694,
-            's'     => 1,
-            'min'   => 0.0166667,
-            'h'     => 0.000277778,
-            'd'     => 0.0000115741,
-            'c'     => 1,
-            'k'     => 1,
-            'f'     => 1,
-        );
-    
-        // Handle temperature conversion separately
-        if ( in_array($source_unit, ['c', 'k', 'f']) || in_array($target_unit, ['c', 'k', 'f']) ) {
-            // Convert source to Kelvin
-            switch ($source_unit) {
-                case 'c':
-                    $value_in_base_unit = $field_value + 273.15;
-                    break;
-                case 'f':
-                    $value_in_base_unit = ($field_value - 32) / 1.8 + 273.15;
-                    break;
-                case 'k':
-                    $value_in_base_unit = $field_value;
-                    break;
-            }
-            // Convert from Kelvin to target
-            switch ($target_unit) {
-                case 'c':
-                    $converted_value = $value_in_base_unit - 273.15;
-                    break;
-                case 'f':
-                    $converted_value = ($value_in_base_unit - 273.15) * 1.8 + 32;
-                    break;
-                case 'k':
-                    $converted_value = $value_in_base_unit;
-                    break;
-            }
-        } else {
-            // Convert source value to base unit
-            if ( isset( $conversion_factors_to_base[ $source_unit ] ) ) {
-                $value_in_base_unit = $field_value * $conversion_factors_to_base[ $source_unit ];
-            } else {
-                // If the source unit is not recognized, return the original value
-                return $field_value . ' ' . $source_unit;
-            }
-    
-            // Convert value in base unit to target unit
-            if ( isset( $conversion_factors_from_base[ $target_unit ] ) ) {
-                $converted_value = $value_in_base_unit * $conversion_factors_from_base[ $target_unit ];
-            } else {
-                // If the target unit is not recognized, return the value in base unit
-                return $value_in_base_unit . ' ' . $source_unit;
+        $converted = self::convert( $value, $source_unit, $target_unit );
+        if ( null === $converted ) {
+            return 'Invalid conversion';
+        }
+        if ( ! is_finite( $converted ) ) {
+            return '';
+        }
+
+        if ( filter_var( $custom_format, FILTER_VALIDATE_BOOLEAN ) ) {
+            $precision = is_numeric( $decimal_points ) ? max( 0, min( self::MAX_DECIMALS, (int) $decimal_points ) ) : 0;
+            $converted = number_format( $converted, $precision, is_string( $decimal_point ) ? $decimal_point : '.', is_string( $thousand_separator ) ? $thousand_separator : ',' );
+            $converted = esc_html( $converted );
+            if ( filter_var( $hide_unit, FILTER_VALIDATE_BOOLEAN ) ) {
+                return $converted;
             }
         }
-    
-        // Apply custom formatting
-        if ( $custom_format ) {
-            $converted_value = number_format( $converted_value, $decimal_points, $decimal_point, $thousand_separator );
-        }
-    
-        if ( $custom_format && $hide_unit ) {
-            return $converted_value;
-        } else {
-            return $converted_value . ' ' . $target_unit;
-        }
+        return $converted . ' ' . $target_unit;
     }
-    
+
+    private static function convert( float $value, string $source, string $target ): ?float {
+        foreach ( self::UNIT_GROUPS as $factors ) {
+            if ( isset( $factors[ $source ], $factors[ $target ] ) ) {
+                return $value * ( $factors[ $source ] / $factors[ $target ] );
+            }
+        }
+
+        $temperatures = [ 'c', 'f', 'k' ];
+        if ( ! in_array( $source, $temperatures, true ) || ! in_array( $target, $temperatures, true ) ) {
+            return null;
+        }
+        if ( $source === $target ) {
+            return $value;
+        }
+        $celsius = match ( $source ) {
+            'f' => ( $value - 32 ) * 5 / 9,
+            'k' => $value - 273.15,
+            default => $value,
+        };
+        return match ( $target ) {
+            'f' => $celsius * 9 / 5 + 32,
+            'k' => $celsius + 273.15,
+            default => $celsius,
+        };
+    }
 }

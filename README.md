@@ -386,14 +386,21 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 ### 2.4.6 (in development)
 
-- The plugin now uses the PHP namespace `DynamicElementorExtension`. Update any custom PHP snippets that import plugin classes or refer to their fully qualified names, for example `DynamicElementorExtension\Modules\SettingsStore`. Elementor widget and tag IDs, CrocoBuilder tokens, WP-CLI commands and saved option keys keep their existing names.
-- Expanded WP-CLI coverage to all Dynamic Elements admin fields, including individual widgets, dynamic tag integrations and account content. Status now reports effective counts per builder.
-- Added independent Elementor and CrocoBuilder switches for dynamic tags. CrocoBuilder supports the existing tag selections, native image values and optional formatted HTML variants.
-- Added individual Elementor widget switches. Existing installations start with all widgets enabled.
-- Added an optional **Include Free Trial memberships** switch to the JetEngine **Access Memberships** condition. Existing conditions keep their active-only setting.
-- The Dynamic Elements menu now uses native WordPress React controls. Switch between integrations, review unsaved changes, and save or discard them.
-- Settings keep their existing storage format. Saving an edit preserves values belonging to inactive integrations and other untouched fields.
-- Fixed duplicate Elementor widget registration during initialization.
+**Admin and settings**
+
+- The Dynamic Elements admin now uses native WordPress React controls. Changes are saved per field, including when some integrations are inactive. The Resources tab groups documentation and related projects.
+- Each of the seven Elementor widgets can be switched on or off. All start enabled, including on upgrade. Re-enabling a widget restores its saved content. Fixed duplicate widget registration during initialization.
+
+**Builders and JetEngine**
+
+- Dynamic tags have independent **Enable Elementor** (on by default) and **Enable CrocoBuilder** (off by default) switches. Both use the existing tag selections. CrocoBuilder supports native image values and optional formatted HTML for links, lists, prices and live cart totals.
+- The existing JetEngine **Access Memberships** visibility condition can include **Free Trial** memberships. Existing rules keep their active-only setting until the new switch is enabled.
+- Fixed blank **Convert units** output in JetEngine Dynamic Fields. Existing listings keep the same callback ID. Conversion supports signed values, decimal MB/GB units and chaining formatted results. Custom precision accepts 0–100 decimal places.
+
+**Developers**
+
+- WP-CLI can list, read, change and reset individual admin fields. Dedicated widget and builder commands support bulk changes and dry runs. Status reports effective counts per builder.
+- The plugin PHP namespace is now `DynamicElementorExtension`. Update custom snippets that refer directly to a plugin class, for example `DynamicElementorExtension\Modules\SettingsStore`. Elementor widget and tag IDs, CrocoBuilder tokens, WP-CLI commands and saved option keys keep their existing names.
 
 ### 2.4.5.3 _2026-06-17_
 

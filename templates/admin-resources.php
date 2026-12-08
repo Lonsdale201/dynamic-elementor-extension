@@ -223,6 +223,10 @@ return [
             [
                 'label' => __( 'Version 2.4.6 (in development)', 'hw-ele-woo-dynamic' ),
                 'notes' => [
+                    __( 'Fixed blank Convert units results in JetEngine Dynamic Fields. Existing listings keep their callback and formatting settings.', 'hw-ele-woo-dynamic' ),
+                    __( 'WP-CLI now covers all settings, including individual widgets and builder switches.', 'hw-ele-woo-dynamic' ),
+                    __( 'Custom PHP snippets that reference plugin classes should use the DynamicElementorExtension namespace.', 'hw-ele-woo-dynamic' ),
+                    __( 'The Resources tab now groups documentation and related projects.', 'hw-ele-woo-dynamic' ),
                     __( 'Enable CrocoBuilder in Dynamic Elements to use your selected dynamic tags in its token picker. Elementor and CrocoBuilder can be switched independently.', 'hw-ele-woo-dynamic' ),
                     __( 'Manage individual Elementor widgets in the new Widgets tab. All widgets are enabled by default.', 'hw-ele-woo-dynamic' ),
                     __( 'Access Memberships can now include Free Trial memberships in JetEngine visibility rules.', 'hw-ele-woo-dynamic' ),
