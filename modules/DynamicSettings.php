@@ -98,75 +98,75 @@ class DynamicSettings {
     private function get_sections() {
         return [
             'global_tags' => [
-                'title'       => __( '[WordPress] Global dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Global dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __( 'Settings that apply globally across the site.', 'hw-ele-woo-dynamic' ),
             ],
             'woo_extras' => [
-                'title'       => __( '[WooCommerce] Single Product page / loop dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Single product page / loop dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'This section contains settings for single product pages and product loops.<br> Check the <a href="https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/woocommerce">wikipedia section</a> for tutorial',
                     'hw-ele-woo-dynamic'
                 ),
             ],
             'global' => [
-                'title'       => __( '[WooCommerce] Global dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Global dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __( 'Settings that apply globally across the site.', 'hw-ele-woo-dynamic' ),
             ],
             'cart_value' => [
-                'title'       => __( '[WooCommerce] Cart dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Cart dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __( 'Settings that apply globally across the site.', 'hw-ele-woo-dynamic' ),
             ],
             'customer_specific' => [
-                'title'       => __( '[WooCommerce] Customer Specific dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Customer-specific dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'Specific tags that return current logged-in user data. Check the <a href="https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/woocommerce#customer-tags">wikipedia section</a> for tutorial',
                     'hw-ele-woo-dynamic'
                 ),
             ],
             'customer_specific_orders_hpos' => [
-                'title'       => __( '[WooCommerce] Orders (HPOS)', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Orders (HPOS)', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'Enable order-related tags built for JetEngine listings that use the WC Order HPOS query type.',
                     'hw-ele-woo-dynamic'
                 ),
             ],
             'woo_membership' => [
-                'title'       => __( '[WooCommerce Membership] dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Memberships dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'Specific tags for WooCommerce Membership. Check the <a href="https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/membership">wikipedia section</a> for tutorial',
                     'hw-ele-woo-dynamic'
                 ),
             ],
             'woo_subscriptions' => [
-                'title'       => __( '[WooCommerce Subscriptions] dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Subscriptions dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'Specific tags for WooCommerce Subscriptions. Check the <a href="https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/subscriptions">wikipedia section</a> for tutorial',
                     'hw-ele-woo-dynamic'
                 ),
             ],
             'ld_extras_courses' => [
-                'title'       => __( '[Learndash] Course dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Course dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'Specific tags for the Learndash courses single page. Check the <a href="https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/learndash"> wikipedia section</a> for tutorial',
                     'hw-ele-woo-dynamic'
                 ),
             ],
             'ld_extras_global' => [
-                'title'       => __( '[Learndash] Global dynamic tags', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Global dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'Specific Global tags for Learndash. Check the <a href="https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/learndash"> wikipedia section</a> for tutorial',
                     'hw-ele-woo-dynamic'
                 ),
             ],
             'wp_bar_products_informations' => [
-                'title'       => __( 'Enable extra products informations in the admin toolbar', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Product information in the admin toolbar', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'In the WP admin top bar you can configure which product information is displayed when viewing the product page on the frontend',
                     'hw-ele-woo-dynamic'
                 ),
             ],
             'wp_bar_learndash_informations' => [
-                'title'       => __( 'Enable extra learndash informations in the admin toolbar', 'hw-ele-woo-dynamic' ),
+                'title'       => __( 'Admin toolbar information', 'hw-ele-woo-dynamic' ),
                 'description' => __(
                     'In the WP admin top bar you can configure which LearnDash information is displayed when viewing the course page on the frontend',
                     'hw-ele-woo-dynamic'

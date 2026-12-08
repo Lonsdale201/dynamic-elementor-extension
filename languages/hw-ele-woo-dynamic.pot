@@ -3119,8 +3119,8 @@ msgstr ""
 msgid "Loading settings…"
 msgstr ""
 
-#: modules/DynamicSettings.php:101
-msgid "[WordPress] Global dynamic tags"
+#: modules/DynamicSettings.php:101 modules/DynamicSettings.php:112 modules/DynamicSettings.php:155
+msgid "Global dynamic tags"
 msgstr ""
 
 #: modules/DynamicSettings.php:102
@@ -3130,23 +3130,19 @@ msgid "Settings that apply globally across the site."
 msgstr ""
 
 #: modules/DynamicSettings.php:105
-msgid "[WooCommerce] Single Product page / loop dynamic tags"
+msgid "Single product page / loop dynamic tags"
 msgstr ""
 
 #: modules/DynamicSettings.php:106
 msgid "This section contains settings for single product pages and product loops.<br> Check the <a href=\"https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/woocommerce\">wikipedia section</a> for tutorial"
 msgstr ""
 
-#: modules/DynamicSettings.php:112
-msgid "[WooCommerce] Global dynamic tags"
-msgstr ""
-
 #: modules/DynamicSettings.php:116
-msgid "[WooCommerce] Cart dynamic tags"
+msgid "Cart dynamic tags"
 msgstr ""
 
 #: modules/DynamicSettings.php:120
-msgid "[WooCommerce] Customer Specific dynamic tags"
+msgid "Customer-specific dynamic tags"
 msgstr ""
 
 #: modules/DynamicSettings.php:121
@@ -3154,7 +3150,7 @@ msgid "Specific tags that return current logged-in user data. Check the <a href=
 msgstr ""
 
 #: modules/DynamicSettings.php:127
-msgid "[WooCommerce] Orders (HPOS)"
+msgid "Orders (HPOS)"
 msgstr ""
 
 #: modules/DynamicSettings.php:128
@@ -3162,7 +3158,7 @@ msgid "Enable order-related tags built for JetEngine listings that use the WC Or
 msgstr ""
 
 #: modules/DynamicSettings.php:134
-msgid "[WooCommerce Membership] dynamic tags"
+msgid "Memberships dynamic tags"
 msgstr ""
 
 #: modules/DynamicSettings.php:135
@@ -3170,7 +3166,7 @@ msgid "Specific tags for WooCommerce Membership. Check the <a href=\"https://lon
 msgstr ""
 
 #: modules/DynamicSettings.php:141
-msgid "[WooCommerce Subscriptions] dynamic tags"
+msgid "Subscriptions dynamic tags"
 msgstr ""
 
 #: modules/DynamicSettings.php:142
@@ -3178,15 +3174,11 @@ msgid "Specific tags for WooCommerce Subscriptions. Check the <a href=\"https://
 msgstr ""
 
 #: modules/DynamicSettings.php:148
-msgid "[Learndash] Course dynamic tags"
+msgid "Course dynamic tags"
 msgstr ""
 
 #: modules/DynamicSettings.php:149
 msgid "Specific tags for the Learndash courses single page. Check the <a href=\"https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/learndash\"> wikipedia section</a> for tutorial"
-msgstr ""
-
-#: modules/DynamicSettings.php:155
-msgid "[Learndash] Global dynamic tags"
 msgstr ""
 
 #: modules/DynamicSettings.php:156
@@ -3194,7 +3186,7 @@ msgid "Specific Global tags for Learndash. Check the <a href=\"https://lonsdale2
 msgstr ""
 
 #: modules/DynamicSettings.php:162
-msgid "Enable extra products informations in the admin toolbar"
+msgid "Product information in the admin toolbar"
 msgstr ""
 
 #: modules/DynamicSettings.php:163
@@ -3202,7 +3194,7 @@ msgid "In the WP admin top bar you can configure which product information is di
 msgstr ""
 
 #: modules/DynamicSettings.php:169
-msgid "Enable extra learndash informations in the admin toolbar"
+msgid "Admin toolbar information"
 msgstr ""
 
 #: modules/DynamicSettings.php:170
