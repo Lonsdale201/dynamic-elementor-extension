@@ -4,6 +4,10 @@ namespace HelloWP\HWEleWooDynamic\Modules\Cli;
 
 use HelloWP\HWEleWooDynamic\Modules\DynamicSettings;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use HelloWP\HWEleWooDynamic\Modules\SettingsStore;
+use HelloWP\HWEleWooDynamic\Modules\Tags\FormattedToken;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\WidgetManager;
+use HelloWP\HWEleWooDynamic\TagManager;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -15,12 +19,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class RootCommand {
 
     /**
-     * Shows environment and plugin diagnostics: versions, dependency detection
-     * and how many dynamic tags are enabled / effective / available.
+     * Shows installed integrations, builder switches, tag counts and effective widgets.
      *
      * Read-only. Useful for support ("why doesn't my tag show up?") — it tells
      * you whether Elementor (Pro), the AJAX query control, and each integration
-     * are active, and how many of the enabled tags can actually render.
+     * are loaded, and how many selected tags and widgets are available to each builder.
      *
      * ## OPTIONS
      *
@@ -44,21 +47,20 @@ final class RootCommand {
      */
     public function status( array $args, array $assoc_args ): void {
         $catalog = DynamicSettings::get_flat_tag_catalog();
-        $enabled = Support::get_enabled_tags();
-
-        $enabled_count   = 0;
-        $effective_count = 0;
-        foreach ( $enabled as $full_id => $value ) {
-            if ( empty( $value ) ) {
-                continue; // matches TagManager's `if ( empty( $value ) ) continue;`
-            }
-            $enabled_count++;
-
-            $section = $catalog[ $full_id ]['section'] ?? null;
-            if ( null !== $section && DynamicSettings::is_section_available( $section ) ) {
-                $effective_count++;
-            }
-        }
+        $options = Support::get_settings();
+        $selected = array_intersect_key( array_filter( $options['enabled_tags'] ?? [] ), $catalog );
+        $toolbar = array_filter( $catalog, static fn( $field ) => str_starts_with( $field['section'], 'wp_bar_' ) );
+        $enabled_count = count( array_diff_key( $selected, $toolbar ) );
+        $eligible = TagManager::enabled_tag_classes();
+        $effective_count = count( $eligible );
+        $elementor = SettingsStore::builder_enabled( 'elementor', $options );
+        $croco = SettingsStore::builder_enabled( 'crocobuilder', $options );
+        $elementor_ready = Support::builder_available( 'elementor' );
+        $croco_ready = $croco && Support::builder_available( 'crocobuilder' );
+        $widgets = WidgetManager::get_catalog();
+        $enabled_widgets = array_diff_key( $widgets, array_filter( $options['disabled_widgets'] ?? [] ) );
+        $registered_widgets = $elementor_ready ? \Elementor\Plugin::$instance->widgets_manager->get_widget_types() : [];
+        $effective_widgets = array_intersect_key( $registered_widgets, $enabled_widgets );
 
         $rows = [
             [ 'setting' => 'Plugin version',                  'value' => defined( 'HW_ELE_DYNAMIC_VERSION' ) ? HW_ELE_DYNAMIC_VERSION : 'unknown' ],
@@ -72,7 +74,17 @@ final class RootCommand {
             [ 'setting' => 'JetEngine + Dynamic Visibility',  'value' => Dependencies::is_jetengine_active_and_visibility_enabled() ? 'active' : 'inactive' ],
             [ 'setting' => 'Tags enabled',                    'value' => (string) $enabled_count ],
             [ 'setting' => 'Tags effective (deps met)',       'value' => (string) $effective_count ],
-            [ 'setting' => 'Tags available (catalog)',        'value' => (string) count( $catalog ) ],
+            [ 'setting' => 'Tags available (catalog)',        'value' => (string) ( count( $catalog ) - count( $toolbar ) ) ],
+            [ 'setting' => 'Toolbar options enabled',         'value' => (string) count( array_intersect_key( $selected, $toolbar ) ) ],
+            [ 'setting' => 'Elementor tag switch',            'value' => $elementor ? 'on' : 'off' ],
+            [ 'setting' => 'CrocoBuilder',                    'value' => defined( 'CROCOBLOCKS_VERSION' ) ? CROCOBLOCKS_VERSION : 'not active' ],
+            [ 'setting' => 'CrocoBuilder tag switch',         'value' => $croco ? 'on' : 'off' ],
+            [ 'setting' => 'Elementor tags effective',        'value' => (string) ( $elementor && $elementor_ready ? $effective_count : 0 ) ],
+            [ 'setting' => 'CrocoBuilder tags effective',     'value' => (string) ( $croco_ready ? $effective_count : 0 ) ],
+            [ 'setting' => 'CrocoBuilder HTML variants',      'value' => (string) ( $croco_ready && defined( 'Crocoblocks\Dynamic\Token::OUTPUT_TRUSTED_HTML' ) ? count( array_intersect( array_keys( $eligible ), FormattedToken::TAGS ) ) : 0 ) ],
+            [ 'setting' => 'Widgets enabled',                 'value' => (string) count( $enabled_widgets ) ],
+            [ 'setting' => 'Widgets effective',               'value' => (string) count( array_filter( $effective_widgets, static fn( $widget ) => $widget->show_in_panel() ) ) ],
+            [ 'setting' => 'Widgets in catalog',              'value' => (string) count( $widgets ) ],
         ];
 
         $format = \WP_CLI\Utils\get_flag_value( $assoc_args, 'format', 'table' );

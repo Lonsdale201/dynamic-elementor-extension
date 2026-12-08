@@ -126,6 +126,12 @@ final class Loader
         }
     }
 
+    /** True after this plugin has initialized its compatible Elementor integration. */
+    public function elementor_initialized(): bool
+    {
+        return null !== $this->widgetManager;
+    }
+
     public function init_elementor_integration(): void
     {
         TagManager::get_instance();

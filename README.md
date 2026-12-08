@@ -352,19 +352,31 @@ The plugin registers a `wp dynamic-ext` command namespace, available only when W
 
 | Command | Description |
 | --- | --- |
-| `wp dynamic-ext status` | Environment diagnostics: Elementor / Elementor Pro versions, whether the AJAX query control is available, detected integrations (WooCommerce, Memberships, Subscriptions, LearnDash, JetEngine) and enabled / effective / available tag counts. Supports `--format=table\|csv\|json\|yaml`. |
+| `wp dynamic-ext widgets list [--enabled] [--available]` | Show the seven widget IDs, their saved switches and dependency availability. All start enabled. |
+| `wp dynamic-ext widgets enable` / `disable` | Toggle one or more widget IDs, or use `--all`. Supports `--dry-run`. Saved Elementor documents keep their widget settings. |
+| `wp dynamic-ext builders list [--enabled] [--available]` | Show the independent `elementor` and `crocobuilder` dynamic tag switches. |
+| `wp dynamic-ext builders enable` / `disable` | Toggle one or more builder IDs, or use `--all`. Supports `--dry-run`. Widget switches and shared tag selections are independent. |
+| `wp dynamic-ext settings list [--group=<group>]` | Discover all admin field keys with their labels, types, defaults and current values, including fields for inactive integrations. All three new list commands support table, CSV, JSON, YAML and count. |
+| `wp dynamic-ext settings get <key>` | Print text as stored or a switch as `true` / `false`. |
+| `wp dynamic-ext settings set <key> <value>` | Save one field using the same rules as the admin. Toggle values accept `yes/no`, `true/false` and `1/0`. Supports `--dry-run`. |
+| `wp dynamic-ext settings reset <key>` | Restore one field to its default. Supports `--dry-run`. |
+| `wp dynamic-ext status` | Show loaded integrations, Elementor and CrocoBuilder switches, effective tag and widget counts, and toolbar selections. Supports `--format=table\|csv\|json\|yaml`. |
 | `wp dynamic-ext tags list` | List the dynamic tags in the catalog with their enabled / available state. Flags: `--enabled`, `--available`, `--group=<section>`, `--format=table\|csv\|json\|yaml\|count`. |
-| `wp dynamic-ext tags enable <tag>... [--all]` | Enable one or more tags (same switches as the settings page). |
-| `wp dynamic-ext tags disable <tag>... [--all]` | Disable one or more tags. |
+| `wp dynamic-ext tags enable <tag>... [--all]` | Enable one or more tags (same switches as the settings page). Supports `--dry-run`. |
+| `wp dynamic-ext tags disable <tag>... [--all]` | Disable one or more tags. Supports `--dry-run`. |
 | `wp dynamic-ext settings export [--file=<path>]` | Export the plugin settings as JSON (stdout or a file). |
-| `wp dynamic-ext settings import <file> [--yes]` | Import settings from a JSON file (merges over current settings). |
+| `wp dynamic-ext settings import <file> [--yes] [--dry-run]` | Import a full export or apply a partial JSON object. Supplied tag and widget maps replace their respective maps. Omitted fields keep their current values, including builder and widget switches missing from older files. |
 
-Tag identifiers are the values shown in the `tag` column of `wp dynamic-ext tags list` (e.g. `woo_extras_product_attributes`).
+Tag identifiers are the values shown in the `tag` column of `wp dynamic-ext tags list` (e.g. `woo_extras_product_attributes`). For compatibility, this command also includes the eight existing toolbar switches. The status command counts those separately and reports effective tags per builder, CrocoBuilder HTML variants and effective widgets. Commands run with the shell operator's access to the selected WordPress site.
 
 ```bash
 wp dynamic-ext status
 wp dynamic-ext tags list --enabled --format=table
 wp dynamic-ext tags enable global_tags_global_post_content woo_extras_advanced-price
+wp dynamic-ext widgets disable dynamic-checkbox
+wp dynamic-ext builders enable crocobuilder
+wp dynamic-ext settings set orders_before_table '<p>Orders for your account</p>'
+wp dynamic-ext settings reset enable_crocobuilder --dry-run
 wp dynamic-ext settings export --file=dynamic-ext.json
 ```
 
@@ -374,6 +386,7 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 ### 2.4.6 (in development)
 
+- Expanded WP-CLI coverage to all Dynamic Elements admin fields, including individual widgets, dynamic tag integrations and account content. Status now reports effective counts per builder.
 - Added independent Elementor and CrocoBuilder switches for dynamic tags. CrocoBuilder supports the existing tag selections, native image values and optional formatted HTML variants.
 - Added individual Elementor widget switches. Existing installations start with all widgets enabled.
 - Added an optional **Include Free Trial memberships** switch to the JetEngine **Access Memberships** condition. Existing conditions keep their active-only setting.

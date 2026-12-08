@@ -398,7 +398,7 @@ class DynamicSettings {
         }
     }
 
-    private function get_fields() {
+    public static function get_fields( bool $include_inactive = false ): array {
         $fields = [
             'enable_elementor' => [ 'section' => 'builders', 'type' => 'toggle', 'label' => __( 'Enable Elementor', 'hw-ele-woo-dynamic' ) ],
             'enable_crocobuilder' => [ 'section' => 'builders', 'type' => 'toggle', 'label' => __( 'Enable CrocoBuilder', 'hw-ele-woo-dynamic' ) ],
@@ -412,7 +412,7 @@ class DynamicSettings {
             ];
         }
         foreach ( self::get_tags_config() as $section => $tags ) {
-            if ( ! self::is_section_available( $section ) ) {
+            if ( ! $include_inactive && ! self::is_section_available( $section ) ) {
                 continue;
             }
             foreach ( $tags as $tag => $label ) {
@@ -420,7 +420,7 @@ class DynamicSettings {
             }
         }
 
-        if ( Dependencies::is_woocommerce_active() ) {
+        if ( $include_inactive || Dependencies::is_woocommerce_active() ) {
             $labels = [
                 'dashboard_before_content' => __( 'Insert Before Dashboard Content', 'hw-ele-woo-dynamic' ),
                 'dashboard_after_content'  => __( 'Insert After Dashboard Content', 'hw-ele-woo-dynamic' ),
@@ -435,7 +435,7 @@ class DynamicSettings {
         return $fields;
     }
 
-    private function get_values( $options, $fields ) {
+    public static function get_values( array $options, array $fields ): array {
         $values = [];
         foreach ( $fields as $key => $field ) {
             if ( 'builders' === $field['section'] ) {
@@ -458,7 +458,7 @@ class DynamicSettings {
         if ( is_wp_error( $options ) ) {
             return $options;
         }
-        $fields = $this->get_fields();
+        $fields = self::get_fields();
         $sections = array_intersect_key( $this->get_sections(), array_flip( array_column( $fields, 'section' ) ) );
         foreach ( $sections as &$section ) {
             $section['description'] = wp_kses( $section['description'], [ 'a' => [ 'href' => true ], 'br' => [] ] );
@@ -467,7 +467,7 @@ class DynamicSettings {
         return [
             'sections'  => $sections,
             'fields'    => $fields,
-            'values'    => $this->get_values( $options, $fields ),
+            'values'    => self::get_values( $options, $fields ),
             'resources' => require HW_ELE_DYNAMIC_PATH . 'templates/admin-resources.php',
         ];
     }
@@ -481,14 +481,14 @@ class DynamicSettings {
         }
 
         $saved = SettingsStore::update( function ( $options ) use ( $changes ) {
-            return $this->apply_changes( $options, $changes );
+            return self::apply_changes( $options, $changes );
         } );
         return is_wp_error( $saved ) ? $saved : $this->read_screen();
     }
 
-    private function apply_changes( array $options, array $changes ) {
-        $fields = $this->get_fields();
-        $values = $this->get_values( $options, $fields );
+    public static function apply_changes( array $options, array $changes, bool $include_inactive = false ) {
+        $fields = self::get_fields( $include_inactive );
+        $values = self::get_values( $options, $fields );
         $next = $options;
         foreach ( $changes as $key => $change ) {
             if ( ! is_array( $change ) || ! isset( $fields[ $key ], $change['from'], $change['to'] ) ) {

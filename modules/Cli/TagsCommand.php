@@ -11,8 +11,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * `wp dynamic-ext tags ...` — list and toggle dynamic tags.
  *
- * These are the same on/off switches as the "Enable Dynamic Tags" checkboxes on
- * the Dynamic Elements settings page. A tag identifier is the `tag` column from
+ * These are the shared tag selections and legacy toolbar switches on the
+ * Dynamic Elements settings page. A tag identifier is the `tag` column from
  * `wp dynamic-ext tags list` (e.g. `woo_extras_product_attributes`).
  */
 final class TagsCommand {
@@ -56,8 +56,8 @@ final class TagsCommand {
         $catalog = DynamicSettings::get_flat_tag_catalog();
         $enabled = Support::get_enabled_tags();
 
-        $only_enabled   = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'enabled', false );
-        $only_available = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'available', false );
+        $only_enabled   = Support::flag( $assoc_args, 'enabled' );
+        $only_available = Support::flag( $assoc_args, 'available' );
         $group          = (string) \WP_CLI\Utils\get_flag_value( $assoc_args, 'group', '' );
 
         $items = [];
@@ -101,6 +101,9 @@ final class TagsCommand {
      * [--all]
      * : Enable every tag in the catalog.
      *
+     * [--dry-run]
+     * : Report the changes without writing.
+     *
      * ## EXAMPLES
      *
      *     wp dynamic-ext tags enable woo_extras_product_attributes global_tags_global_post_content
@@ -123,6 +126,9 @@ final class TagsCommand {
      * [--all]
      * : Disable every tag in the catalog.
      *
+     * [--dry-run]
+     * : Report the changes without writing.
+     *
      * ## EXAMPLES
      *
      *     wp dynamic-ext tags disable woo_extras_spec_badge
@@ -144,7 +150,8 @@ final class TagsCommand {
      */
     private function toggle( array $args, array $assoc_args, bool $enable ): void {
         $catalog = DynamicSettings::get_flat_tag_catalog();
-        $all     = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'all', false );
+        $all     = Support::flag( $assoc_args, 'all' );
+        $dry_run = Support::flag( $assoc_args, 'dry-run' );
 
         if ( $all ) {
             $targets = array_keys( $catalog );
@@ -158,7 +165,7 @@ final class TagsCommand {
         $noop    = 0;
         $unknown = 0;
 
-        Support::update_settings( static function ( $settings ) use ( $targets, $catalog, $enable, &$changed, &$noop, &$unknown ) {
+        $edit = static function ( $settings ) use ( $targets, $catalog, $enable, &$changed, &$noop, &$unknown ) {
             foreach ( $targets as $full_id ) {
                 if ( ! isset( $catalog[ $full_id ] ) ) {
                     \WP_CLI::warning( "Unknown tag: {$full_id} (skipped)" );
@@ -189,11 +196,16 @@ final class TagsCommand {
                 }
             }
             return $settings;
-        } );
+        };
+        if ( $dry_run ) {
+            $edit( Support::get_settings() );
+        } else {
+            Support::update_settings( $edit );
+        }
 
         \WP_CLI::success( sprintf(
             '%s: %d changed, %d already %s, %d unknown.',
-            $enable ? 'enable' : 'disable',
+            ( $dry_run ? 'Dry run ' : '' ) . ( $enable ? 'enable' : 'disable' ),
             $changed,
             $noop,
             $enable ? 'enabled' : 'disabled',

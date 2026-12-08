@@ -9,8 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Registers the plugin's WP-CLI commands.
  *
- * Call only when WP-CLI is running (guarded in the Loader). Command classes are
- * passed as class strings so WP-CLI lazy-instantiates them on dispatch.
+ * The loader calls this only under WP-CLI.
  */
 final class CliManager {
 
@@ -18,5 +17,7 @@ final class CliManager {
         \WP_CLI::add_command( 'dynamic-ext', RootCommand::class );
         \WP_CLI::add_command( 'dynamic-ext tags', TagsCommand::class );
         \WP_CLI::add_command( 'dynamic-ext settings', SettingsCommand::class );
+        \WP_CLI::add_command( 'dynamic-ext widgets', new SwitchesCommand( 'widgets' ) );
+        \WP_CLI::add_command( 'dynamic-ext builders', new SwitchesCommand( 'builders' ) );
     }
 }
