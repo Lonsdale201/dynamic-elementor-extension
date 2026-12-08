@@ -7,7 +7,7 @@ use DynamicElementorExtension\Modules\Helpers\CartAjaxRefresh;
 use DynamicElementorExtension\Modules\Helpers\CartHelper;
 use DynamicElementorExtension\Modules\Helpers\Dependencies;
 use DynamicElementorExtension\Modules\Widgets\JetEngineListingGridSkeletonSettings;
-use YahnisElsts\PluginUpdateChecker\v5p0\PucFactory;
+use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 
 final class Loader
 {
@@ -101,11 +101,28 @@ final class Loader
 
     public function init_updater(): void
     {
-        PucFactory::buildUpdateChecker(
+        if (!class_exists(PucFactory::class)) {
+            return;
+        }
+        $checker = PucFactory::buildUpdateChecker(
             'https://pluginupdater.hellodevs.dev/plugins/hw-elementor-woo-dynamic.json',
             HW_ELE_DYNAMIC_FILE,
             'hw-elementor-woo-dynamic'
         );
+        $checker->addHttpRequestArgFilter(static function (array $args): array {
+            $args['redirection'] = 0;
+            $args['limit_response_size'] = 512 * KB_IN_BYTES;
+            return $args;
+        });
+        $checker->addFilter('request_update_result', static function ($update) {
+            if (!$update || 'https' !== wp_parse_url($update->download_url, PHP_URL_SCHEME)
+                || 'pluginupdater.hellodevs.dev' !== wp_parse_url($update->download_url, PHP_URL_HOST)) {
+                return null;
+            }
+            $update->translations = [];
+            return $update;
+        });
+        remove_filter('site_transient_update_plugins', [$checker, 'injectTranslationUpdates']);
     }
 
     public function add_plugin_action_links(array $links): array

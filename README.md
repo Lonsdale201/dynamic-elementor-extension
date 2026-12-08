@@ -1,6 +1,6 @@
 # Dynamic Elementor extension
 
-Stable tag: 2.4.5.3
+Stable tag: 2.4.6
 
 This plugin adds dynamic tags for WordPress, WooCommerce, WooCommerce Memberships, WooCommerce Subscriptions and LearnDash. Version 2.4.6 also provides selected tags, element visibility conditions and template placement rules to CrocoBuilder.
 In addition to tags, it extends JetEngine's dynamic visibility conditions and introduces several new macros. It also registers new Elementor theme conditions, mostly focused on WooCommerce product specifics, with some more general conditions included as well. As a bonus, it enhances the Elementor Finder with new quick-access features.
@@ -386,7 +386,7 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 ## CHANGELOG
 
-### 2.4.6 (in development)
+### 2.4.6 _2026-12-08_
 
 **Admin and settings**
 
@@ -407,6 +407,7 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 **Developers**
 
+- The bundled Plugin Update Checker is now version 5.7. The existing update channel accepts packages hosted on the plugin’s HTTPS update server.
 - WP-CLI can list, read, change and reset individual admin fields. Dedicated widget and builder commands support bulk changes and dry runs. Status reports effective counts per builder.
 - The plugin PHP namespace is now `DynamicElementorExtension`. Update custom snippets that refer directly to a plugin class, for example `DynamicElementorExtension\Modules\SettingsStore`. Elementor widget and tag IDs, CrocoBuilder tokens, WP-CLI commands and saved option keys keep their existing names.
 

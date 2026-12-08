@@ -3605,7 +3605,7 @@ msgid "Changelog"
 msgstr ""
 
 #: templates/admin-resources.php:224
-msgid "Version 2.4.6 (in development)"
+msgid "Version 2.4.6"
 msgstr ""
 
 #: templates/admin-resources.php:233

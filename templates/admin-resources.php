@@ -221,7 +221,7 @@ return [
         'title' => __( 'Changelog', 'hw-ele-woo-dynamic' ),
         'items' => [
             [
-                'label' => __( 'Version 2.4.6 (in development)', 'hw-ele-woo-dynamic' ),
+                'label' => __( 'Version 2.4.6', 'hw-ele-woo-dynamic' ),
                 'notes' => [
                     __( 'Fixed blank Convert units results in JetEngine Dynamic Fields. Existing listings keep their callback and formatting settings.', 'hw-ele-woo-dynamic' ),
                     __( 'WP-CLI now covers all settings, including individual widgets and builder switches.', 'hw-ele-woo-dynamic' ),
