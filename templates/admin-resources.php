@@ -186,6 +186,9 @@ return [
                     [ 'text' => __( 'Better Route', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/better-route' ],
                     [ 'text' => __( 'GitHub', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/better-route' ],
                     [ 'text' => __( 'Documentation', 'hw-ele-woo-dynamic' ), 'url' => 'https://lonsdale201.github.io/better-docs/docs/better-route/getting-started/installation/' ],
+                    [ 'text' => 'XERJ', 'url' => 'https://hub.xerj.org/contributors/Lonsdale201' ],
+                    [ 'text' => 'Context7', 'url' => 'https://context7.com/lonsdale201/better-route' ],
+                    [ 'text' => 'Packagist', 'url' => 'https://packagist.org/packages/better-route/better-route' ],
                 ],
             ],
             [
