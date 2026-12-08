@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\GlobalTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
 
 class DynamicCalculation extends Tag {
@@ -13,24 +11,24 @@ class DynamicCalculation extends Tag {
 	public function get_name()        { return 'dynamic-calculation-global'; }
 	public function get_title()       { return __( 'Dynamic Calculation', 'hw-ele-woo-dynamic' ); }
 	public function get_group()       { return 'global-tags'; }
-	public function get_categories()  { return [ Module::TEXT_CATEGORY ]; }
+	public function get_categories()  { return [ 'text' ]; }
 
 	/* ========== CONTROLS ========= */
 
 	protected function register_controls() {
 
 		// ­— képlet típusa
-		$this->add_control( 'formula_type', [
+		$this->tag_control( 'formula_type', [
 			'label'   => __( 'Calculation formula', 'hw-ele-woo-dynamic' ),
-			'type'    => Controls_Manager::SELECT,
+			'type'    => 'select',
 			'options' => [ 'math' => __( 'Math calc', 'hw-ele-woo-dynamic' ) ],
 			'default' => 'math',
 		] );
 
 		// ­— lekérdezési forrás
-		$this->add_control( 'query_source', [
+		$this->tag_control( 'query_source', [
 			'label'   => __( 'Query source', 'hw-ele-woo-dynamic' ),
-			'type'    => Controls_Manager::SELECT,
+			'type'    => 'select',
 			'options' => [
 				'listing_grid' => __( 'Listing Grid', 'hw-ele-woo-dynamic' ),
 				'current_post' => __( 'Current Post', 'hw-ele-woo-dynamic' ),
@@ -41,9 +39,9 @@ class DynamicCalculation extends Tag {
 		] );
 
 		// ­— maga a képlet
-		$this->add_control( 'calculation_formula', [
+		$this->tag_control( 'calculation_formula', [
 			'label'       => __( 'Calculation Formula', 'hw-ele-woo-dynamic' ),
-			'type'        => Controls_Manager::TEXTAREA,
+			'type'        => 'textarea',
 			'rows'        => 4,
 			'description' => __( 'Use %meta_key% placeholders. Example: (%price1%+%price2%)/%qty%', 'hw-ele-woo-dynamic' ),
 			'placeholder' => '(%value1% + %value2%) * 1.23',
@@ -54,7 +52,7 @@ class DynamicCalculation extends Tag {
 
 	public function render() {
 
-		$settings = $this->get_settings_for_display();
+		$settings = $this->tag_display_settings();
 		$formula  = trim( $settings['calculation_formula'] ?? '' );
 		if ( $formula === '' ) {
 			return;
@@ -65,7 +63,12 @@ class DynamicCalculation extends Tag {
 		$expr = $formula;
 
 	foreach ( $m[1] as $meta_key ) {
-        $raw = QuerySource::get_meta( $meta_key, $settings['query_source'] );
+        $raw = $this->is_token()
+            ? $this->token_meta( $meta_key, $settings['query_source'] )
+            : QuerySource::get_meta( $meta_key, $settings['query_source'] );
+        if ( $this->is_token() && ! is_scalar( $raw ) ) {
+            return;
+        }
         $sanitized = filter_var( (string) $raw, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION | FILTER_FLAG_ALLOW_THOUSAND );
         $val       = $sanitized !== '' ? (float) $sanitized : 0.0;
         $expr      = str_replace( "%{$meta_key}%", (string) $val, $expr );

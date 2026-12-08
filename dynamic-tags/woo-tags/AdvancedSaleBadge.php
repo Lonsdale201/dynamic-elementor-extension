@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class AdvancedSaleBadge extends Tag {
@@ -22,15 +20,15 @@ class AdvancedSaleBadge extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'sale_text',
             [
                 'label' => esc_html__('Sale Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => 'Sale!',
                 'placeholder' => 'Sale!',
                 'description' => esc_html__('Use {sale_number} to display the amount saved. Use {sale_percentage} to display the sale percentage.', 'hw-ele-woo-dynamic'),
@@ -38,11 +36,11 @@ class AdvancedSaleBadge extends Tag {
         );
 
         if (class_exists('WC_Memberships')) {
-            $this->add_control(
+            $this->tag_control(
                 'membership_sale_text',
                 [
                     'label' => esc_html__('Membership Sale Text', 'hw-ele-woo-dynamic'),
-                    'type' => Controls_Manager::TEXTAREA,
+                    'type' => 'textarea',
                     'default' => 'Exclusive Sale for Members: {sale_percentage}% off!',
                     'placeholder' => 'Exclusive Sale for Members: {sale_percentage}% off!',
                     'description' => esc_html__('Use {sale_number} to display the amount saved. Use {sale_percentage} to display the sale percentage. This text is used when the product is discounted exclusively for members.', 'hw-ele-woo-dynamic'),
@@ -50,21 +48,21 @@ class AdvancedSaleBadge extends Tag {
             );
         }
 
-        $this->add_control(
+        $this->tag_control(
             'free_text',
             [
                 'label' => esc_html__('Free Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => esc_html__('Free!', 'hw-ele-woo-dynamic'),
                 'description' => esc_html__('Text to display when the product is free.', 'hw-ele-woo-dynamic'),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'format_currency',
             [
                 'label' => esc_html__('Currency and Format', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -75,8 +73,8 @@ class AdvancedSaleBadge extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings_for_display();
-        $product = wc_get_product(get_the_ID());
+        $settings = $this->tag_display_settings();
+        $product = $this->tag_product();
         $user_id = get_current_user_id();
         
         if (!$product) {

@@ -60,7 +60,10 @@ class CartAjaxRefresh {
             }
 
             $settings = self::sanitize_settings((array) ($item['settings'] ?? []));
-            $results[] = self::render_value($tag, $settings);
+            $value = self::render_value($tag, $settings);
+            $results[] = 'yes' === ($settings['_dee_formatted'] ?? '')
+                ? \HelloWP\HWEleWooDynamic\Modules\Tags\FormattedToken::sanitize_html($value)
+                : $value;
         }
 
         wp_send_json_success($results);
@@ -83,9 +86,11 @@ class CartAjaxRefresh {
 
             $key = sanitize_key($key);
 
-            $clean[$key] = ('template' === $key)
-                ? wp_kses_post($value)
-                : sanitize_text_field($value);
+            $clean[$key] = match ($key) {
+                'template' => wp_kses_post($value),
+                'delimiter' => wp_check_invalid_utf8(strip_tags($value)),
+                default => sanitize_text_field($value),
+            };
         }
 
         return $clean;
@@ -105,7 +110,7 @@ class CartAjaxRefresh {
                 case 'return_items':
                     $names = [];
                     foreach ($cart->get_cart() as $values) {
-                        $names[] = esc_html($values['data']->get_name());
+                        $names[] = $values['data']->get_name();
                     }
                     return esc_html(implode($settings['delimiter'] ?? ', ', $names));
 

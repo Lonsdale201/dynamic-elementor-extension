@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Customer;
 
 class LastOrder extends Tag {
@@ -22,15 +20,15 @@ class LastOrder extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'order_data',
             [
                 'label' => esc_html__('Order Data', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'id' => esc_html__('Order ID', 'hw-ele-woo-dynamic'),
                     'status' => esc_html__('Order Status', 'hw-ele-woo-dynamic'),
@@ -46,11 +44,11 @@ class LastOrder extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'linkable',
             [
                 'label' => esc_html__('Linkable', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -63,7 +61,7 @@ class LastOrder extends Tag {
     }
 
     public function render() {
-        $settings = $settings = $this->get_settings_for_display();
+        $settings = $settings = $this->tag_display_settings();
         $user_id = get_current_user_id();
     
         if (!$user_id) {

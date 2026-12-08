@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 use WP_Query;
 
@@ -23,15 +21,15 @@ class AdvancedProductCategory extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'query_type',
             [
                 'label'   => esc_html__('Query', 'hw-ele-woo-dynamic'),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     'all'           => esc_html__('All', 'hw-ele-woo-dynamic'),
                     'current_query' => esc_html__('Current Query', 'hw-ele-woo-dynamic'),
@@ -40,11 +38,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'output_format',
             [
                 'label'   => esc_html__('Output Format', 'hw-ele-woo-dynamic'),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     'inline' => esc_html__('Inline', 'hw-ele-woo-dynamic'),
                     'list'   => esc_html__('List', 'hw-ele-woo-dynamic'),
@@ -53,11 +51,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'enable_multi_leveling',
             [
                 'label'     => esc_html__('Enable Multi Leveling', 'hw-ele-woo-dynamic'),
-                'type'      => Controls_Manager::SWITCHER,
+                'type'      => 'switcher',
                 'label_on'  => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -68,11 +66,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'back_to_prev_text',
             [
                 'label'       => esc_html__('Back to prev', 'hw-ele-woo-dynamic'),
-                'type'        => Controls_Manager::TEXT,
+                'type'        => 'text',
                 'default'     => esc_html__('Back to previous {prev_cat}', 'hw-ele-woo-dynamic'),
                 'description' => esc_html__('Use the {prev_cat} to display the previous level term name', 'hw-ele-woo-dynamic'),
                 'condition'   => [
@@ -81,11 +79,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'always_show_back_to_prev',
             [
                 'label'        => esc_html__('Always Show Back to Prev', 'hw-ele-woo-dynamic'),
-                'type'         => Controls_Manager::SWITCHER,
+                'type'         => 'switcher',
                 'label_on'     => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off'    => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -96,11 +94,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'shop_page_back_text',
             [
                 'label'     => esc_html__('Shop Page Back Text', 'hw-ele-woo-dynamic'),
-                'type'      => Controls_Manager::TEXT,
+                'type'      => 'text',
                 'default'   => esc_html__('Return to Shop', 'hw-ele-woo-dynamic'),
                 'condition' => [
                     'always_show_back_to_prev' => 'yes',
@@ -108,11 +106,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'linkable',
             [
                 'label'        => esc_html__('Linkable', 'hw-ele-woo-dynamic'),
-                'type'         => Controls_Manager::SWITCHER,
+                'type'         => 'switcher',
                 'label_on'     => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off'    => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -120,11 +118,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'show_counter',
             [
                 'label'        => esc_html__('Show Counter', 'hw-ele-woo-dynamic'),
-                'type'         => Controls_Manager::SWITCHER,
+                'type'         => 'switcher',
                 'label_on'     => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off'    => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -132,11 +130,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'hide_empty',
             [
                 'label'        => esc_html__('Hide Empty', 'hw-ele-woo-dynamic'),
-                'type'         => Controls_Manager::SWITCHER,
+                'type'         => 'switcher',
                 'label_on'     => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off'    => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -144,11 +142,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'hide_uncategorized',
             [
                 'label'        => esc_html__('Hide Uncategorized', 'hw-ele-woo-dynamic'),
-                'type'         => Controls_Manager::SWITCHER,
+                'type'         => 'switcher',
                 'label_on'     => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off'    => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -156,11 +154,11 @@ class AdvancedProductCategory extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'delimiter',
             [
                 'label'     => esc_html__('Delimiter', 'hw-ele-woo-dynamic'),
-                'type'      => Controls_Manager::TEXT,
+                'type'      => 'text',
                 'default'   => ', ',
                 'condition' => [
                     'output_format' => 'inline',
@@ -170,7 +168,7 @@ class AdvancedProductCategory extends Tag {
     }
 
     public function render() {
-        $settings               = $this->get_settings_for_display();
+        $settings               = $this->tag_display_settings();
         $query_type             = sanitize_text_field( $settings['query_type'] );
         $categories             = $this->get_categories_based_on_query( $query_type, $settings );
         $output_format          = sanitize_text_field( $settings['output_format'] );
@@ -184,8 +182,8 @@ class AdvancedProductCategory extends Tag {
 
         $prev_link_html = '';
 
-        if ( 'current_query' === $query_type && is_product_category() ) {
-            $queried_object = get_queried_object();
+        if ( 'current_query' === $query_type && $this->tag_is_product_category() ) {
+            $queried_object = $this->tag_queried_object();
             $parent_id      = $queried_object->parent;
 
             if ( $parent_id && ( 'yes' === $always_show_back_to_prev || ! empty( $categories ) ) ) {
@@ -272,8 +270,8 @@ class AdvancedProductCategory extends Tag {
             'order'      => 'ASC',
         ];
 
-        if ( $query_type === 'current_query' && is_product_category() ) {
-            $queried_object = get_queried_object();
+        if ( $query_type === 'current_query' && $this->tag_is_product_category() ) {
+            $queried_object = $this->tag_queried_object();
             $args['parent'] = $queried_object->term_id;
         }
 

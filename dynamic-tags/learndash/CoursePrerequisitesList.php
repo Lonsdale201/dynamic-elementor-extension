@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Controls_Manager;
-use Elementor\Modules\DynamicTags\Module;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 /**
  * CoursePrerequisitesList Elementor Dynamic Tag
@@ -49,7 +47,7 @@ class CoursePrerequisitesList extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -60,11 +58,11 @@ class CoursePrerequisitesList extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'list_format',
             [
                 'label' => __( 'List Format', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'list' => __( 'List', 'hw-ele-woo-dynamic' ),
                     'inline' => __( 'Inline', 'hw-ele-woo-dynamic' ),
@@ -73,11 +71,11 @@ class CoursePrerequisitesList extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'linkable',
             [
                 'label' => __( 'Linkable', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'default' => '',
                 'label_on' => __( 'Yes', 'hw-ele-woo-dynamic' ),
                 'label_off' => __( 'No', 'hw-ele-woo-dynamic' ),
@@ -95,7 +93,7 @@ class CoursePrerequisitesList extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         if ( 'sfwd-courses' !== get_post_type( $post ) ) {
             return;
@@ -103,7 +101,7 @@ class CoursePrerequisitesList extends Tag {
 
         $course_id = $post->ID;
         $prerequisites = learndash_get_course_prerequisite( $course_id );
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
 
         if ( is_array( $prerequisites ) && ! empty( $prerequisites ) ) {
             if ( 'inline' === $settings['list_format'] ) {

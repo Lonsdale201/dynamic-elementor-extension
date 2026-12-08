@@ -2,8 +2,6 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Controls_Manager;
-use Elementor\Modules\DynamicTags\Module;
 
 class OrderCustomer extends AbstractOrderTag
 {
@@ -19,16 +17,16 @@ class OrderCustomer extends AbstractOrderTag
 
     public function get_categories()
     {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls()
     {
-        $this->add_control(
+        $this->tag_control(
             'customer_field',
             [
                 'label' => esc_html__('Customer Detail', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'default' => 'name',
                 'options' => [
                     'name'  => esc_html__('Name', 'hw-ele-woo-dynamic'),
@@ -47,7 +45,7 @@ class OrderCustomer extends AbstractOrderTag
             return;
         }
 
-        $settings = $this->get_settings_for_display();
+        $settings = $this->tag_display_settings();
         $field = $settings['customer_field'] ?? 'name';
 
         if ('email' === $field) {

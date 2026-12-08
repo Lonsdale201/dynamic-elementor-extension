@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class FeaturedBadge extends Tag {
@@ -22,15 +20,15 @@ class FeaturedBadge extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'enable_custom_text',
             [
                 'label' => esc_html__('Enable Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -38,11 +36,11 @@ class FeaturedBadge extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'custom_text',
             [
                 'label' => esc_html__('Custom Text for Featured Product', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => esc_html__('Featured', 'hw-ele-woo-dynamic'),
                 'condition' => [
                     'enable_custom_text' => 'yes',
@@ -52,8 +50,8 @@ class FeaturedBadge extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings();
-        $product = wc_get_product(get_the_ID());
+        $settings = $this->tag_settings();
+        $product = $this->tag_product();
 
         if (!$product || !$product->is_featured()) {
             return;

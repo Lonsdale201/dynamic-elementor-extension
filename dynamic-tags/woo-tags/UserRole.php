@@ -2,8 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WP_User;
 
 class UserRole extends Tag {
@@ -21,7 +20,7 @@ class UserRole extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     public function render() {

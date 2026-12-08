@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 /**
@@ -52,7 +50,7 @@ class CourseMaterials extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -63,11 +61,11 @@ class CourseMaterials extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label' => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => LDQuery::get_visibility_options(),
                 'default' => 'everyone',
             ]
@@ -82,7 +80,7 @@ class CourseMaterials extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         // Exit if the post type is not a course.
         if ('sfwd-courses' !== get_post_type($post)) {
@@ -94,7 +92,7 @@ class CourseMaterials extends Tag {
         $user_id = get_current_user_id();
 
         // Retrieve user-defined settings.
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $visibility = $settings['visibility'];
 
         // Check user access based on visibility setting.

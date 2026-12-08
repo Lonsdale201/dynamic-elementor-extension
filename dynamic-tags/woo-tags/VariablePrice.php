@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class VariablePrice extends Tag {
@@ -22,15 +20,15 @@ class VariablePrice extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'price_output',
             [
                 'label' => __('Price Output', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'default' => 'both',
                 'options' => [
                     'min' => __('Minimum Price', 'hw-ele-woo-dynamic'),
@@ -40,11 +38,11 @@ class VariablePrice extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'separator',
             [
                 'label' => __('Price Range Separator', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => ' - ',
                 'condition' => [
                     'price_output' => 'both',
@@ -52,11 +50,11 @@ class VariablePrice extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'hide_if_not_variable',
             [
                 'label' => __('Hide if Product not Variable', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'default' => '',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
@@ -66,7 +64,7 @@ class VariablePrice extends Tag {
     }
 
     public function render() {
-        $product = wc_get_product(get_the_ID());
+        $product = $this->tag_product();
 
         if (!$product) {
             return;
@@ -75,8 +73,8 @@ class VariablePrice extends Tag {
         if ($product->is_type('variable')) {
             $min_price = $product->get_variation_price('min', true);
             $max_price = $product->get_variation_price('max', true);
-            $price_output = $this->get_settings('price_output');
-            $separator = $this->get_settings('separator');
+            $price_output = $this->tag_settings('price_output');
+            $separator = $this->tag_settings('separator');
 
             if ('min' === $price_output) {
                 echo wp_kses_post(wc_price($min_price));
@@ -87,7 +85,7 @@ class VariablePrice extends Tag {
             }
 
         } else {
-            if ('yes' === $this->get_settings('hide_if_not_variable')) {
+            if ('yes' === $this->tag_settings('hide_if_not_variable')) {
                 return;
             }
 

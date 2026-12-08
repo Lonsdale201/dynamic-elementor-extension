@@ -2,8 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 class CustomerLogout extends Tag {
 
@@ -20,7 +19,7 @@ class CustomerLogout extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::URL_CATEGORY ];
+        return [ 'url' ];
     }
 
     public function render() {

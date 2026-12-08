@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 /**
@@ -50,7 +48,7 @@ class CourseStartDate extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY, Module::DATETIME_CATEGORY ];
+        return [ 'text', 'datetime' ];
     }
 
     /**
@@ -63,33 +61,33 @@ class CourseStartDate extends Tag {
      */
     protected function register_controls() {
         // Visibility control for limiting display based on user status
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label' => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => LDQuery::get_visibility_options(),
                 'default' => 'everyone',
             ]
         );
 
         // Date format control to allow custom formatting or default
-        $this->add_control(
+        $this->tag_control(
             'date_format',
             [
                 'label' => __( 'Date Format', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => get_option( 'date_format' ),
                 'description' => __( 'Specify the date format. Defaults to WordPress settings if left empty.', 'hw-ele-woo-dynamic' ),
             ]
         );
 
         // Message displayed when no start date is available
-        $this->add_control(
+        $this->tag_control(
             'no_start_date_text',
             [
                 'label' => __( 'No Start Date Text', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __( 'No start date available', 'hw-ele-woo-dynamic' ),
             ]
         );
@@ -105,7 +103,7 @@ class CourseStartDate extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         // Check if the post type is "sfwd-courses" (LearnDash course)
         if ( 'sfwd-courses' !== get_post_type( $post ) ) {
@@ -117,7 +115,7 @@ class CourseStartDate extends Tag {
         $user_id = get_current_user_id();
 
         // Retrieve settings from Elementor controls
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $visibility = $settings['visibility'];
 
         // Visibility check based on user enrollment

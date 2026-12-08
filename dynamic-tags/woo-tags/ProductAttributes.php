@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class ProductAttributes extends Tag {
@@ -22,14 +20,14 @@ class ProductAttributes extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls() {
         // Display type
-        $this->add_control('display_type', [
+        $this->tag_control('display_type', [
             'label'   => esc_html__('Display Type', 'hw-ele-woo-dynamic'),
-            'type'    => Controls_Manager::SELECT,
+            'type'    => 'select',
             'default' => 'label/value',
             'options' => [
                 'value'       => esc_html__('Value', 'hw-ele-woo-dynamic'),
@@ -39,9 +37,9 @@ class ProductAttributes extends Tag {
         ]);
 
         // Label separator
-        $this->add_control('label_separator', [
+        $this->tag_control('label_separator', [
             'label'     => esc_html__('Label Separator', 'hw-ele-woo-dynamic'),
-            'type'      => Controls_Manager::TEXT,
+            'type'      => 'text',
             'default'   => ': ',
             'condition' => [
                 'display_type' => 'label/value',
@@ -50,9 +48,9 @@ class ProductAttributes extends Tag {
         ]);
 
         // Linkable?
-        $this->add_control('linkable', [
+        $this->tag_control('linkable', [
             'label'        => esc_html__('Linkable', 'hw-ele-woo-dynamic'),
-            'type'         => Controls_Manager::SWITCHER,
+            'type'         => 'switcher',
             'label_on'     => esc_html__('Yes', 'hw-ele-woo-dynamic'),
             'label_off'    => esc_html__('No',  'hw-ele-woo-dynamic'),
             'return_value' => 'yes',
@@ -64,9 +62,9 @@ class ProductAttributes extends Tag {
         foreach ($taxes as $tax) {
             $options[$tax->attribute_name] = $tax->attribute_label;
         }
-        $this->add_control('attribute_name', [
+        $this->tag_control('attribute_name', [
             'label'       => esc_html__('Attributes', 'hw-ele-woo-dynamic'),
-            'type'        => Controls_Manager::SELECT2,
+            'type'        => 'select2',
             'multiple'    => true,
             'options'     => $options,
             'default'     => ['all'],
@@ -74,9 +72,9 @@ class ProductAttributes extends Tag {
         ]);
 
         // Output style
-        $this->add_control('output_style', [
+        $this->tag_control('output_style', [
             'label'   => esc_html__('Output Style', 'hw-ele-woo-dynamic'),
-            'type'    => Controls_Manager::SELECT,
+            'type'    => 'select',
             'default' => 'delimiter',
             'options' => [
                 'ul'        => esc_html__('UL',    'hw-ele-woo-dynamic'),
@@ -87,37 +85,37 @@ class ProductAttributes extends Tag {
         ]);
 
         // Delimiter
-        $this->add_control('delimiter', [
+        $this->tag_control('delimiter', [
             'label'     => esc_html__('Delimiter', 'hw-ele-woo-dynamic'),
-            'type'      => Controls_Manager::TEXT,
+            'type'      => 'text',
             'default'   => ', ',
             'condition' => ['output_style' => 'delimiter'],
         ]);
 
         // Table headers
-        $this->add_control('table_header_1', [
+        $this->tag_control('table_header_1', [
             'label'     => esc_html__('Table Header 1', 'hw-ele-woo-dynamic'),
-            'type'      => Controls_Manager::TEXT,
+            'type'      => 'text',
             'default'   => esc_html__('Attribute', 'hw-ele-woo-dynamic'),
             'condition' => ['output_style' => 'table'],
         ]);
-        $this->add_control('table_header_2', [
+        $this->tag_control('table_header_2', [
             'label'     => esc_html__('Table Header 2', 'hw-ele-woo-dynamic'),
-            'type'      => Controls_Manager::TEXT,
+            'type'      => 'text',
             'default'   => esc_html__('Value', 'hw-ele-woo-dynamic'),
             'condition' => ['output_style' => 'table'],
         ]);
     }
 
     public function render() {
-        $s        = $this->get_settings_for_display();
+        $s        = $this->tag_display_settings();
         $dt       = $s['display_type'];
         $sep      = $s['label_separator'];
         $sel      = (array) $s['attribute_name'];
         $os       = $s['output_style'];
         $del      = $s['delimiter'];
         $linkable = ('yes' === $s['linkable']);
-        $product  = wc_get_product(get_the_ID());
+        $product  = $this->tag_product();
         if (! $product) {
             return;
         }

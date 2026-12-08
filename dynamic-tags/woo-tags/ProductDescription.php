@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class ProductDescription extends Tag {
@@ -22,15 +20,15 @@ class ProductDescription extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'read_more_switcher',
             [
                 'label' => __('Read More', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'default' => '',
                 'label_off' => __('Off', 'hw-ele-woo-dynamic'),
                 'label_on' => __('On', 'hw-ele-woo-dynamic'),
@@ -38,11 +36,11 @@ class ProductDescription extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'trim_length',
             [
                 'label' => __('Character Length', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::NUMBER,
+                'type' => 'number',
                 'default' => 100,
                 'condition' => [
                     'read_more_switcher' => 'yes',
@@ -50,11 +48,11 @@ class ProductDescription extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'read_more_text',
             [
                 'label' => __('Read More Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('Read More', 'hw-ele-woo-dynamic'),
                 'condition' => [
                     'read_more_switcher' => 'yes',
@@ -62,11 +60,11 @@ class ProductDescription extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'read_more_anchor',
             [
                 'label' => __('Anchor ID', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => '#read-more',
                 'condition' => [
                     'read_more_switcher' => 'yes',
@@ -76,7 +74,7 @@ class ProductDescription extends Tag {
     }
 
     public function render() {
-        $product = wc_get_product(get_the_ID());
+        $product = $this->tag_product();
 
         if (!$product) {
             return;
@@ -88,7 +86,7 @@ class ProductDescription extends Tag {
             return;
         }
 
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
 
         if ('yes' === $settings['read_more_switcher']) {
             $trim_length = !empty($settings['trim_length']) ? $settings['trim_length'] : 100;

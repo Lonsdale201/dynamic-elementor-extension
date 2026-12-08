@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 /**
@@ -50,7 +48,7 @@ class CoursePrice extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -62,29 +60,29 @@ class CoursePrice extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'free_text',
             [
                 'label' => __( 'Free Text', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __( 'Free', 'hw-ele-woo-dynamic' ),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'enrolled_text',
             [
                 'label' => __( 'Enrolled Text', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __( 'You have this course', 'hw-ele-woo-dynamic' ),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'price_type_visibility',
             [
                 'label' => __( 'Price Type Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'default' => 'show_all',
                 'options' => [
                     'show_all' => __( 'Show All Types', 'hw-ele-woo-dynamic' ),
@@ -93,11 +91,11 @@ class CoursePrice extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label' => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => LDQuery::get_visibility_options(),
                 'default' => 'everyone',
             ]
@@ -113,11 +111,11 @@ class CoursePrice extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         $course_id = $post->ID;
         $user_id = get_current_user_id();
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $visibility = $settings['visibility'];
 
         // Check if user access meets the visibility setting

@@ -2,7 +2,6 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Modules\DynamicTags\Module;
 
 class OrderLink extends AbstractOrderTag
 {
@@ -18,7 +17,7 @@ class OrderLink extends AbstractOrderTag
 
     public function get_categories()
     {
-        return [Module::URL_CATEGORY];
+        return ['url'];
     }
 
     public function render()

@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class PreviousProduct extends Tag {
@@ -22,15 +20,15 @@ class PreviousProduct extends Tag {
     }
 
     public function get_categories() {
-        return [Module::URL_CATEGORY, Module::TEXT_CATEGORY];
+        return ['url', 'text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'display_type',
             [
                 'label' => __('Display Type', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'title' => __('Product Title', 'hw-ele-woo-dynamic'),
                     'link' => __('Product Link', 'hw-ele-woo-dynamic'),
@@ -42,7 +40,7 @@ class PreviousProduct extends Tag {
     }
 
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         $args = [
             'post_type' => 'product',
@@ -63,12 +61,12 @@ class PreviousProduct extends Tag {
         }
         $previous_product_id = $previous_product_query->posts[0];
         $previous_product = wc_get_product($previous_product_id);
-        if (!$previous_product) {
+        if (!$previous_product || ($this->is_token() && !\HelloWP\HWEleWooDynamic\Modules\Tags\TokenContext::readable(get_post($previous_product_id)))) {
             echo ''; 
             return;
         }
 
-        $display_type = $this->get_settings('display_type');
+        $display_type = $this->tag_settings('display_type');
         switch ($display_type) {
             case 'link':
                 echo esc_url(get_permalink($previous_product_id));

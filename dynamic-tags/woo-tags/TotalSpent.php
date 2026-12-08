@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Customer;
 
 class TotalSpent extends Tag {
@@ -22,15 +20,15 @@ class TotalSpent extends Tag {
     }
 
     public function get_categories() {
-        return [Module::NUMBER_CATEGORY, Module::TEXT_CATEGORY];
+        return ['number', 'text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'formatted_output',
             [
                 'label' => __('Formatted Output', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -50,7 +48,7 @@ class TotalSpent extends Tag {
         $customer = new WC_Customer($user_id);
         $total_spent = $customer->get_total_spent();
 
-        if ('yes' === $this->get_settings('formatted_output')) {
+        if ('yes' === $this->tag_settings('formatted_output')) {
             echo esc_html(wc_price($total_spent));
         } else {
             echo esc_html($total_spent);

@@ -2,8 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags\Subscription;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 class MyAccountSubscriptionLink extends Tag {
 
@@ -20,7 +19,7 @@ class MyAccountSubscriptionLink extends Tag {
     }
 
     public function get_categories() {
-        return [Module::URL_CATEGORY];
+        return ['url'];
     }
 
     public function render() {

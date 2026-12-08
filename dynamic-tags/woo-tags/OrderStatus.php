@@ -2,7 +2,6 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Modules\DynamicTags\Module;
 
 class OrderStatus extends AbstractOrderTag
 {
@@ -18,7 +17,7 @@ class OrderStatus extends AbstractOrderTag
 
     public function get_categories()
     {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     public function render()

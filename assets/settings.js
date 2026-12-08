@@ -9,7 +9,7 @@
 
     function integration( section ) {
         if ( section === 'widgets' ) return 'widgets';
-        if ( section === 'global_tags' ) return 'wordpress';
+        if ( section === 'builders' || section === 'global_tags' ) return 'wordpress';
         if ( section.startsWith( 'ld_' ) || section === 'wp_bar_learndash_informations' ) return 'learndash';
         return 'woocommerce';
     }

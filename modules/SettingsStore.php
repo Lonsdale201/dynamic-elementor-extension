@@ -10,6 +10,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class SettingsStore {
     public const OPTION = 'dynamic_extension_settings';
 
+    public const BUILDERS = [ 'elementor' => true, 'crocobuilder' => false ];
+
+    public static function builder_enabled( string $name, ?array $options = null ): bool {
+        $options ??= (array) get_option( self::OPTION, [] );
+        return (bool) ( $options[ 'enable_' . $name ] ?? self::BUILDERS[ $name ] );
+    }
+
     public static function read() {
         $options = get_option( self::OPTION, [] );
         if ( ! is_array( $options )
@@ -47,7 +54,8 @@ final class SettingsStore {
             if ( $next !== $original && ! update_option( self::OPTION, $next ) && get_option( self::OPTION ) !== $next ) {
                 return new \WP_Error( 'dee_save_failed', __( 'WordPress could not save the settings.', 'hw-ele-woo-dynamic' ), [ 'status' => 500 ] );
             }
-            if ( ( $original['disabled_widgets'] ?? [] ) != ( $next['disabled_widgets'] ?? [] ) ) {
+            if ( self::builder_enabled( 'elementor', $original ) !== self::builder_enabled( 'elementor', $next )
+                || ( $original['disabled_widgets'] ?? [] ) != ( $next['disabled_widgets'] ?? [] ) ) {
                 Widgets\WidgetManager::clear_widget_cache();
             }
             return true;

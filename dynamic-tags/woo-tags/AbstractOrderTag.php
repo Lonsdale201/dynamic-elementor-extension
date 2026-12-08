@@ -2,7 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Order;
 
 abstract class AbstractOrderTag extends Tag
@@ -18,6 +18,9 @@ abstract class AbstractOrderTag extends Tag
      */
     protected function get_current_order(): ?WC_Order
     {
+        if ($this->is_token()) {
+            return $this->token_context['order'] ?? null;
+        }
         if (! function_exists('wc_get_order')) {
             return null;
         }
@@ -42,7 +45,7 @@ abstract class AbstractOrderTag extends Tag
             }
         }
 
-        $maybe_global = wc_get_order(get_the_ID());
+        $maybe_global = wc_get_order($this->tag_post_id());
         if ($maybe_global instanceof WC_Order) {
             return $maybe_global;
         }

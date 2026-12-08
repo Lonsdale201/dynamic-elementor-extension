@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Data_Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\DataTag as Data_Tag;
 
 class PreviousProductImage extends Data_Tag {
 
@@ -21,11 +19,11 @@ class PreviousProductImage extends Data_Tag {
     }
 
     public function get_categories() {
-        return [ Module::IMAGE_CATEGORY ];
+        return [ 'image' ];
     }
 
     public function get_value(array $options = []) {
-        global $post;
+        $post = $this->tag_post();
 
         $args = [
             'post_type' => 'product',
@@ -46,7 +44,7 @@ class PreviousProductImage extends Data_Tag {
 
         $previous_product_id = $previous_product_query->posts[0];
         $previous_product = wc_get_product($previous_product_id);
-        if (!$previous_product) {
+        if (!$previous_product || ($this->is_token() && !\HelloWP\HWEleWooDynamic\Modules\Tags\TokenContext::readable(get_post($previous_product_id)))) {
             return [];
         }
 

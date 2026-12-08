@@ -5,8 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 /**
  * UserGroupsCount Elementor Dynamic Tag
@@ -28,7 +27,7 @@ class UserGroupsCount extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY, Module::NUMBER_CATEGORY ];
+        return [ 'text', 'number' ];
     }
 
     /**

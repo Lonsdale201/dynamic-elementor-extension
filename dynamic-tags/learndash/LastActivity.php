@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 /**
@@ -50,7 +48,7 @@ class LastActivity extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -62,11 +60,11 @@ class LastActivity extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'date_format',
             [
                 'label' => __( 'Format', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'default' => __( 'Default', 'hw-ele-woo-dynamic' ),
                     'custom'  => __( 'Custom', 'hw-ele-woo-dynamic' ),
@@ -75,11 +73,11 @@ class LastActivity extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'custom_date_format',
             [
                 'label'       => __( 'Custom Date Format', 'hw-ele-woo-dynamic' ),
-                'type'        => Controls_Manager::TEXT,
+                'type'        => 'text',
                 'condition'   => [
                     'date_format' => 'custom',
                 ],
@@ -96,7 +94,7 @@ class LastActivity extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         // Check if post type is LearnDash course; exit if not
         if ( 'sfwd-courses' !== get_post_type( $post ) ) {
@@ -114,7 +112,7 @@ class LastActivity extends Tag {
         }
 
         // Retrieve settings for date format options
-        $settings           = $this->get_settings();
+        $settings           = $this->tag_settings();
         $date_format_option = $settings['date_format'];
         $custom_date_format = $settings['custom_date_format'];
 

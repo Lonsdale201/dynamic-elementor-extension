@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 class PurchasedProducts extends Tag {
 
@@ -21,15 +19,15 @@ class PurchasedProducts extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'output_type',
             [
                 'label' => __('Output Type', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'ids' => __('Return IDs', 'hw-ele-woo-dynamic'),
                     'titles' => __('Return Titles', 'hw-ele-woo-dynamic'),
@@ -38,11 +36,11 @@ class PurchasedProducts extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'linkable',
             [
                 'label' => __('Linkable', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -53,11 +51,11 @@ class PurchasedProducts extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'link_target',
             [
                 'label' => __('Link Target', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'product_page' => __('Product Page', 'hw-ele-woo-dynamic'),
                     'order_page' => __('Order Page', 'hw-ele-woo-dynamic'),
@@ -71,9 +69,9 @@ class PurchasedProducts extends Tag {
     }
 
     public function render() {
-        $output_type = $this->get_settings('output_type');
-        $linkable = $this->get_settings('linkable') === 'yes';
-        $link_target = $this->get_settings('link_target');
+        $output_type = $this->tag_settings('output_type');
+        $linkable = $this->tag_settings('linkable') === 'yes';
+        $link_target = $this->tag_settings('link_target');
         $user_id = get_current_user_id();
     
         if (!$user_id) {

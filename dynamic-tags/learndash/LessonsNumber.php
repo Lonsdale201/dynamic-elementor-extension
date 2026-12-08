@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\WooTags\LearnDash;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 if (!defined('ABSPATH')) {
@@ -50,7 +48,7 @@ class LessonsNumber extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -62,21 +60,21 @@ class LessonsNumber extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label'   => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => LDQuery::get_visibility_options(),
                 'default' => 'everyone',
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'include_topics',
             [
                 'label'        => __( 'Include Topics', 'hw-ele-woo-dynamic' ),
-                'type'         => Controls_Manager::SWITCHER,
+                'type'         => 'switcher',
                 'description'  => __( 'If enabled, topics count will be added to the lesson count.', 'hw-ele-woo-dynamic' ),
                 'label_on'     => __( 'Yes', 'hw-ele-woo-dynamic' ),
                 'label_off'    => __( 'No', 'hw-ele-woo-dynamic' ),
@@ -85,11 +83,11 @@ class LessonsNumber extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'formatting',
             [
                 'label'   => __( 'Formatting', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     'plain'            => __( 'Plain Number', 'hw-ele-woo-dynamic' ),
                     'formatted'        => __( 'Formatted Number (Completed/Total)', 'hw-ele-woo-dynamic' ),
@@ -111,14 +109,14 @@ class LessonsNumber extends Tag {
      * @return void
      */
     public function render() {
-        $course_id = LDQuery::get_course_id();
+        $course_id = $this->tag_course_id();
 
         if ( ! $course_id ) {
             echo '';
             return;
         }
 
-        $settings         = $this->get_settings();
+        $settings         = $this->tag_settings();
         $visibility       = $settings['visibility'];
         $formatting       = $settings['formatting'];
         $include_topics   = $settings['include_topics'];

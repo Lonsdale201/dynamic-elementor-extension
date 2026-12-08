@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 /**
@@ -50,7 +48,7 @@ class StudentLimit extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -61,21 +59,21 @@ class StudentLimit extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label' => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => LDQuery::get_visibility_options(),
                 'default' => 'everyone',
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'format',
             [
                 'label' => __( 'Returned Count', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'plain' => __( 'Plain Count', 'hw-ele-woo-dynamic' ),
                     'custom' => __( 'Custom Format', 'hw-ele-woo-dynamic' ),
@@ -84,11 +82,11 @@ class StudentLimit extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'custom_format',
             [
                 'label' => __( 'Custom Format', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => 'Limit: %current_seat%, Remaining: %remaining_seat%',
                 'condition' => [
                     'format' => 'custom',
@@ -106,7 +104,7 @@ class StudentLimit extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         // Check if post type is 'sfwd-courses' (LearnDash course)
         if ('sfwd-courses' !== get_post_type($post)) {
@@ -115,7 +113,7 @@ class StudentLimit extends Tag {
         }
 
         $course_id = $post->ID;
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $visibility = $settings['visibility'];
 
         // Check visibility setting and user access

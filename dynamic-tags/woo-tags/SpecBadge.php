@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class SpecBadge extends Tag {
@@ -22,15 +20,15 @@ class SpecBadge extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'enable_custom_text',
             [
                 'label' => __('Enable Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -54,11 +52,11 @@ class SpecBadge extends Tag {
             $exclude_options['bundle'] = __('Exclude Bundles', 'hw-ele-woo-dynamic');
         }
     
-        $this->add_control(
+        $this->tag_control(
             'exclude_features',
             [
                 'label' => __('Exclude Features', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT2,
+                'type' => 'select2',
                 'multiple' => true,
                 'options' => $exclude_options,
                 'label_block' => true,
@@ -66,11 +64,11 @@ class SpecBadge extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'featured_custom_text',
             [
                 'label' => __('Featured Product Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('Featured', 'woocommerce'),
                 'condition' => [
                     'enable_custom_text' => 'yes',
@@ -78,11 +76,11 @@ class SpecBadge extends Tag {
             ]
         );
     
-        $this->add_control(
+        $this->tag_control(
             'digital_custom_text',
             [
                 'label' => __('Digital Product Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('Digital', 'hw-ele-woo-dynamic'),
                 'condition' => [
                     'enable_custom_text' => 'yes',
@@ -90,11 +88,11 @@ class SpecBadge extends Tag {
             ]
         );
     
-        $this->add_control(
+        $this->tag_control(
             'virtual_custom_text',
             [
                 'label' => __('Virtual Product Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('Virtual', 'hw-ele-woo-dynamic'),
                 'condition' => [
                     'enable_custom_text' => 'yes',
@@ -102,11 +100,11 @@ class SpecBadge extends Tag {
             ]
         );
     
-        $this->add_control(
+        $this->tag_control(
             'sold_individually_custom_text',
             [
                 'label' => __('Sold Individually Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('Sold Individually', 'woocommerce'),
                 'condition' => [
                     'enable_custom_text' => 'yes',
@@ -114,11 +112,11 @@ class SpecBadge extends Tag {
             ]
         );
     
-        $this->add_control(
+        $this->tag_control(
             'external_custom_text',
             [
                 'label' => __('External Product Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('External', 'hw-ele-woo-dynamic'),
                 'condition' => [
                     'enable_custom_text' => 'yes',
@@ -126,11 +124,11 @@ class SpecBadge extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'sale_custom_text',
             [
                 'label' => __('Sale Product Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('Sale', 'hw-ele-woo-dynamic'),
                 'condition' => [
                     'enable_custom_text' => 'yes',
@@ -139,11 +137,11 @@ class SpecBadge extends Tag {
         );        
     
         if (self::is_subscriptions_active()) {
-            $this->add_control(
+            $this->tag_control(
                 'subscription_custom_text',
                 [
                     'label' => __('Subscription Product Custom Text', 'hw-ele-woo-dynamic'),
-                    'type' => Controls_Manager::TEXT,
+                    'type' => 'text',
                     'default' => __('Subscription', 'hw-ele-woo-dynamic'),
                     'condition' => [
                         'enable_custom_text' => 'yes',
@@ -153,11 +151,11 @@ class SpecBadge extends Tag {
         }
     
         if (self::is_product_bundles_active()) {
-            $this->add_control(
+            $this->tag_control(
                 'bundle_custom_text',
                 [
                     'label' => __('Bundle Product Custom Text', 'hw-ele-woo-dynamic'),
-                    'type' => Controls_Manager::TEXT,
+                    'type' => 'text',
                     'default' => __('Bundle', 'hw-ele-woo-dynamic'),
                     'condition' => [
                         'enable_custom_text' => 'yes',
@@ -168,8 +166,8 @@ class SpecBadge extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings();
-        $product = wc_get_product(get_the_ID());
+        $settings = $this->tag_settings();
+        $product = $this->tag_product();
     
         if (!$product) {
             return;

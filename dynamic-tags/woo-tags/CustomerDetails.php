@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Customer;
 
 class CustomerDetails extends Tag {
@@ -22,15 +20,15 @@ class CustomerDetails extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'detail_type',
             [
                 'label' => esc_html__('Detail Type', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'billing' => esc_html__('Billing Details', 'hw-ele-woo-dynamic'),
                     'shipping' => esc_html__('Shipping Details', 'hw-ele-woo-dynamic'),
@@ -39,11 +37,11 @@ class CustomerDetails extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'billing_detail',
             [
                 'label' => esc_html__('Billing Detail', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'billing_full_name' => esc_html__('Full Name', 'hw-ele-woo-dynamic'),
                     'billing_first_name' => esc_html__('First Name', 'hw-ele-woo-dynamic'),
@@ -61,11 +59,11 @@ class CustomerDetails extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'shipping_detail',
             [
                 'label' => esc_html__('Shipping Detail', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'shipping_full_name' => esc_html__('Full Name', 'hw-ele-woo-dynamic'),
                     'shipping_first_name' => esc_html__('First Name', 'hw-ele-woo-dynamic'),
@@ -82,11 +80,11 @@ class CustomerDetails extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'name_output_format',
             [
                 'label' => esc_html__('Fullname Output', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'first_and_last' => esc_html__('First Name Last Name', 'hw-ele-woo-dynamic'),
                     'last_and_first' => esc_html__('Last Name First Name', 'hw-ele-woo-dynamic'),
@@ -99,11 +97,11 @@ class CustomerDetails extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'name_output_format_shipping',
             [
                 'label' => esc_html__('Fullname Output', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'first_and_last' => esc_html__('First Name Last Name', 'hw-ele-woo-dynamic'),
                     'last_and_first' => esc_html__('Last Name First Name', 'hw-ele-woo-dynamic'),
@@ -118,7 +116,7 @@ class CustomerDetails extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings_for_display();
+        $settings = $this->tag_display_settings();
         $user_id = get_current_user_id();
 
 

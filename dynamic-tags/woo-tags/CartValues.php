@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Cart;
 
 class CartValues extends Tag {
@@ -22,16 +20,16 @@ class CartValues extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
 
-        $this->add_control(
+        $this->tag_control(
             'cart_value_type',
             [
                 'label' => esc_html__('Cart Value', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'return_items' => esc_html__('Return items', 'hw-ele-woo-dynamic'),
                     'cart_total' => esc_html__('Cart total', 'hw-ele-woo-dynamic'),
@@ -41,11 +39,11 @@ class CartValues extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'delimiter',
             [
                 'label' => esc_html__('Delimiter', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => ', ',
                 'condition' => [
                     'cart_value_type' => 'return_items',
@@ -53,11 +51,11 @@ class CartValues extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'show_price_symbol',
             [
                 'label' => esc_html__('Show Price Symbol', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -68,11 +66,11 @@ class CartValues extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'include_tax',
             [
                 'label' => esc_html__('Include Tax', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -83,11 +81,11 @@ class CartValues extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'hide_if_cart_empty',
             [
                 'label' => esc_html__('Hide if Cart Empty', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -105,7 +103,7 @@ class CartValues extends Tag {
             wc_load_cart();
         }
 
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $cart = WC()->cart;
 
         $refresh_data = wp_json_encode([
@@ -114,9 +112,11 @@ class CartValues extends Tag {
             'show_price_symbol'  => $settings['show_price_symbol'] ?? 'no',
             'include_tax'        => $settings['include_tax'] ?? 'no',
             'hide_if_cart_empty' => $settings['hide_if_cart_empty'] ?? 'no',
-        ]);
+        ], JSON_HEX_AMP);
 
-        echo '<span class="hw-cart-dynamic" data-tag="cart-values" data-settings="' . esc_attr($refresh_data) . '">';
+        if (!$this->is_token()) {
+            echo '<span class="hw-cart-dynamic" data-tag="cart-values" data-settings="' . esc_attr($refresh_data) . '">';
+        }
 
         if ( ! ('yes' === $settings['hide_if_cart_empty'] && $cart->is_empty()) ) {
             $cart_value_type = $settings['cart_value_type'];
@@ -134,7 +134,9 @@ class CartValues extends Tag {
             }
         }
 
-        echo '</span>';
+        if (!$this->is_token()) {
+            echo '</span>';
+        }
     }
 
     private function render_cart_items($delimiter) {
@@ -151,10 +153,10 @@ class CartValues extends Tag {
     private function render_cart_total() {
         $cart = WC()->cart;
         
-        $include_tax = 'yes' === $this->get_settings('include_tax');
+        $include_tax = 'yes' === $this->tag_settings('include_tax');
         $cart_contents_total = $include_tax ? $cart->get_cart_contents_total() + $cart->get_cart_contents_tax() : $cart->get_cart_contents_total();
         
-        $show_price_symbol = $this->get_settings('show_price_symbol');
+        $show_price_symbol = $this->tag_settings('show_price_symbol');
     
         if ('yes' === $show_price_symbol) {
             echo wp_kses_post(wc_price($cart_contents_total));

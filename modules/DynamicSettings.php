@@ -98,6 +98,10 @@ class DynamicSettings {
      */
     private function get_sections() {
         return [
+            'builders' => [
+                'title' => __( 'Dynamic tag integrations', 'hw-ele-woo-dynamic' ),
+                'description' => __( 'Choose which builders receive your enabled dynamic tags.', 'hw-ele-woo-dynamic' ),
+            ],
             'widgets' => [
                 'title'       => __( 'Elementor widgets', 'hw-ele-woo-dynamic' ),
                 'description' => __( 'Turn off a widget to hide it from the widget panel and on pages that use it. Turn it back on to display its saved content again.', 'hw-ele-woo-dynamic' ),
@@ -395,7 +399,10 @@ class DynamicSettings {
     }
 
     private function get_fields() {
-        $fields = [];
+        $fields = [
+            'enable_elementor' => [ 'section' => 'builders', 'type' => 'toggle', 'label' => __( 'Enable Elementor', 'hw-ele-woo-dynamic' ) ],
+            'enable_crocobuilder' => [ 'section' => 'builders', 'type' => 'toggle', 'label' => __( 'Enable CrocoBuilder', 'hw-ele-woo-dynamic' ) ],
+        ];
         foreach ( WidgetManager::get_catalog() as $name => $widget ) {
             $fields[ $name ] = [
                 'section' => 'widgets',
@@ -431,6 +438,10 @@ class DynamicSettings {
     private function get_values( $options, $fields ) {
         $values = [];
         foreach ( $fields as $key => $field ) {
+            if ( 'builders' === $field['section'] ) {
+                $values[ $key ] = SettingsStore::builder_enabled( substr( $key, 7 ), $options );
+                continue;
+            }
             if ( 'widgets' === $field['section'] ) {
                 $values[ $key ] = empty( $options['disabled_widgets'][ $key ] );
                 continue;
@@ -497,6 +508,8 @@ class DynamicSettings {
             }
             if ( ! $toggle ) {
                 $next[ $key ] = wp_kses_post( $value );
+            } elseif ( 'builders' === $fields[ $key ]['section'] ) {
+                $next[ $key ] = $value;
             } elseif ( 'widgets' === $fields[ $key ]['section'] ) {
                 if ( $value ) {
                     unset( $next['disabled_widgets'][ $key ] );

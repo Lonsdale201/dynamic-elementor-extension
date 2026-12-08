@@ -3,6 +3,7 @@
 namespace HelloWP\HWEleWooDynamic\Modules\Cli;
 
 use HelloWP\HWEleWooDynamic\Modules\DynamicSettings;
+use HelloWP\HWEleWooDynamic\Modules\SettingsStore;
 use HelloWP\HWEleWooDynamic\Modules\Widgets\WidgetManager;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,6 +34,9 @@ final class SettingsCommand {
     public function export( array $args, array $assoc_args ): void {
         $settings = Support::get_settings();
         $settings['disabled_widgets'] ??= [];
+        foreach ( array_keys( SettingsStore::BUILDERS ) as $builder ) {
+            $settings[ 'enable_' . $builder ] = SettingsStore::builder_enabled( $builder, $settings );
+        }
 
         $json = wp_json_encode( $settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
         if ( false === $json ) {
@@ -104,6 +108,15 @@ final class SettingsCommand {
             }
         }
 
+        foreach ( array_keys( SettingsStore::BUILDERS ) as $builder ) {
+            $key = 'enable_' . $builder;
+            if ( array_key_exists( $key, $data ) ) {
+                if ( ! is_bool( $data[ $key ] ) ) {
+                    \WP_CLI::error( 'Expected a boolean builder switch.' );
+                }
+                $sanitized[ $key ] = $data[ $key ];
+            }
+        }
         $text_fields = 0;
         if ( array_key_exists( 'disabled_widgets', $data ) ) {
             if ( ! is_array( $data['disabled_widgets'] ) ) {

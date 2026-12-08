@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\WooTags\LearnDash;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 if (!defined('ABSPATH')) {
@@ -50,7 +48,7 @@ class QuizNumbers extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -62,11 +60,11 @@ class QuizNumbers extends Tag {
      */
     protected function register_controls() {
         // Visibility control setting, using visibility options defined in LDQuery
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label' => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => LDQuery::get_visibility_options(),
                 'default' => 'everyone',
             ]
@@ -83,7 +81,7 @@ class QuizNumbers extends Tag {
      */
     public function render() {
         // Get the course ID from the current page/post context
-        $course_id = LDQuery::get_course_id();
+        $course_id = $this->tag_course_id();
 
         // Exit if not on a course page or course ID is invalid
         if (!$course_id) {
@@ -91,7 +89,7 @@ class QuizNumbers extends Tag {
         }
 
         // Retrieve visibility setting from the tag controls
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $visibility = $settings['visibility'];
 
         // Check access based on the visibility setting:

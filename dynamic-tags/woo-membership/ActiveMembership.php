@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\WooTags\Membership;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Memberships_User_Membership;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -33,15 +31,15 @@ class ActiveMembership extends Tag {
     }
 
     public function get_categories(): array {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls(): void {
-        $this->add_control(
+        $this->tag_control(
             'linkable',
             [
                 'label'        => __( 'Linkable (only Name)', 'hw-ele-woo-dynamic' ),
-                'type'         => Controls_Manager::SWITCHER,
+                'type'         => 'switcher',
                 'label_on'     => __( 'Yes', 'hw-ele-woo-dynamic' ),
                 'label_off'    => __( 'No',  'hw-ele-woo-dynamic' ),
                 'return_value' => 'yes',
@@ -50,11 +48,11 @@ class ActiveMembership extends Tag {
         );
 
         // Return Value
-        $this->add_control(
+        $this->tag_control(
             'return_value',
             [
                 'label'   => __( 'Return Value', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     'name' => __( 'Name',        'hw-ele-woo-dynamic' ),
                     'slug' => __( 'Slug',        'hw-ele-woo-dynamic' ),
@@ -65,11 +63,11 @@ class ActiveMembership extends Tag {
         );
 
         // Output Format
-        $this->add_control(
+        $this->tag_control(
             'output_format',
             [
                 'label'   => __( 'Output Format', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     'plain' => __( 'Plain', 'hw-ele-woo-dynamic' ),
                     'li'    => __( 'List',  'hw-ele-woo-dynamic' ),
@@ -79,11 +77,11 @@ class ActiveMembership extends Tag {
         );
 
         // Delimiter for plain
-        $this->add_control(
+        $this->tag_control(
             'plain_delimiter',
             [
                 'label'       => __( 'Plain Delimiter', 'hw-ele-woo-dynamic' ),
-                'type'        => Controls_Manager::TEXT,
+                'type'        => 'text',
                 'default'     => ', ',
                 'condition'   => [
                     'output_format' => 'plain',
@@ -107,7 +105,7 @@ class ActiveMembership extends Tag {
             return;
         }
 
-        $settings     = $this->get_settings_for_display();
+        $settings     = $this->tag_display_settings();
         $return_value = $settings['return_value'];
         $linkable     = ( 'yes' === $settings['linkable'] && 'name' === $return_value );
         $delimiter    = $settings['plain_delimiter'] ?? ', ';

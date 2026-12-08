@@ -51,8 +51,9 @@ class TagManager {
      * @param Manager $dynamic_tags The Elementor Dynamic Tags Manager.
      */
     public function register_tags( Manager $dynamic_tags ) {
-        $options      = get_option( 'dynamic_extension_settings' );
-        $enabled_tags = $options['enabled_tags'] ?? [];
+        if ( ! Modules\SettingsStore::builder_enabled( 'elementor' ) ) {
+            return;
+        }
 
 
         $dynamic_tags->register_group( 'global-tags', [
@@ -82,56 +83,26 @@ class TagManager {
             ] );
         }
 
-        foreach ( $enabled_tags as $tag_key => $value ) {
-            if ( empty( $value ) ) {
-                continue;
-            }
-
-            // Additional conditional checks for plugin dependencies.
-            if (
-                // Subscriptions-based tags require Subscriptions active.
-                ( strpos( $tag_key, 'woo_subscriptions' ) !== false && ! Dependencies::is_subscriptions_active() ) ||
-                // Membership-based tags require Memberships active.
-                ( strpos( $tag_key, 'woo_membership' ) !== false && ! Dependencies::is_memberships_active() ) ||
-                // LearnDash-based tags require LearnDash active.
-                ( ( strpos( $tag_key, 'ld_extras_courses' ) !== false || strpos( $tag_key, 'ld_extras_global' ) !== false ) && ! Dependencies::is_learndash_active() ) ||
-                // General Woo-based tags require WooCommerce active.
-                ( $this->is_woo_tag( $tag_key ) && ! Dependencies::is_woocommerce_active() )
-            ) {
-                continue;
-            }
-
-            $tag_class = $this->map_tag_class( $tag_key );
-            if ( ! $tag_class || ! class_exists( $tag_class ) ) {
-                continue;
-            }
-
-            $dynamic_tags->register( new $tag_class() );
+        foreach ( self::enabled_tag_classes() as $class ) {
+            $dynamic_tags->register( new $class() );
         }
     }
 
-    /**
-     * Checks if a given tag key is a general WooCommerce tag (e.g., "woo_extras_*",
-     * "cart_value_*", "customer_specific_*", etc.).
-     *
-     * @param string $tag_key
-     * @return bool
-     */
-    private function is_woo_tag( $tag_key ) {
-        $woo_prefixes = [
-            'woo_extras_',
-            'cart_value_',
-            'customer_specific_',
-            'global_advanced_product_category',
-            'global_free_shipping_amount',
-        ];
-
-        foreach ( $woo_prefixes as $prefix ) {
-            if ( strpos( $tag_key, $prefix ) !== false ) {
-                return true;
+    /** Only selectable dynamic tags, using the existing persisted keys and plugin dependencies. */
+    public static function enabled_tag_classes(): array {
+        $options = get_option( Modules\SettingsStore::OPTION, [] );
+        $catalog = Modules\DynamicSettings::get_flat_tag_catalog();
+        $classes = [];
+        foreach ( (array) ( $options['enabled_tags'] ?? [] ) as $key => $enabled ) {
+            if ( ! $enabled || ! isset( $catalog[ $key ] ) || ! Modules\DynamicSettings::is_section_available( $catalog[ $key ]['section'] ) ) {
+                continue;
+            }
+            $class = self::map_tag_class( $key );
+            if ( $class && class_exists( $class ) ) {
+                $classes[ $key ] = $class;
             }
         }
-        return false;
+        return $classes;
     }
 
     /**
@@ -140,7 +111,7 @@ class TagManager {
      * @param string $tag_key
      * @return string|null
      */
-    private function map_tag_class( $tag_key ) {
+    private static function map_tag_class( $tag_key ) {
         $map = [
 
             // Global tags

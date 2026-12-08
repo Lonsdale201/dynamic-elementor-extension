@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class ProductWidth extends Tag {
@@ -11,7 +9,7 @@ class ProductWidth extends Tag {
     public function get_name()       { return 'product-width'; }
     public function get_title()      { return __('Product Width', 'hw-ele-woo-dynamic'); }
     public function get_group()      { return 'woo-extras'; }
-    public function get_categories() { return [ Module::TEXT_CATEGORY ]; }
+    public function get_categories() { return [ 'text' ]; }
 
     protected function register_controls() {
         $units = [
@@ -22,23 +20,23 @@ class ProductWidth extends Tag {
             'in' => 'in',
             'yd' => 'yd',
         ];
-        $this->add_control('convert_from', [
+        $this->tag_control('convert_from', [
             'label'   => esc_html__('Convert From', 'hw-ele-woo-dynamic'),
-            'type'    => Controls_Manager::SELECT,
+            'type'    => 'select',
             'options' => $units,
             'default' => '',
         ]);
-        $this->add_control('convert_to', [
+        $this->tag_control('convert_to', [
             'label'   => esc_html__('Convert To', 'hw-ele-woo-dynamic'),
-            'type'    => Controls_Manager::SELECT,
+            'type'    => 'select',
             'options' => $units,
             'default' => '',
         ]);
     }
 
     public function render() {
-        $settings = $this->get_settings();
-        $product  = wc_get_product(get_the_ID());
+        $settings = $this->tag_settings();
+        $product  = $this->tag_product();
         if (!$product) {
             return;
         }

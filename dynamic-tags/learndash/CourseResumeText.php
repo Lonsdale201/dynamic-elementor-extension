@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 /**
  * CourseResumeText Elementor Dynamic Tag
@@ -49,7 +47,7 @@ class CourseResumeText extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -60,38 +58,38 @@ class CourseResumeText extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'in_progress_text',
             [
                 'label'   => __( 'In Progress Text', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::TEXT,
+                'type'    => 'text',
                 'default' => 'Continue Learning',
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'not_started_text',
             [
                 'label'   => __( 'Not Started Text', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::TEXT,
+                'type'    => 'text',
                 'default' => 'Start Course',
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'completed_text',
             [
                 'label'   => __( 'Completed Text', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::TEXT,
+                'type'    => 'text',
                 'default' => 'Read More',
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'user_not_have_course_text',
             [
                 'label'   => __( 'Not Owned Text', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::TEXT,
+                'type'    => 'text',
                 'default' => 'Get Started',
             ]
         );
@@ -109,7 +107,7 @@ class CourseResumeText extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         if ( 'sfwd-courses' !== get_post_type( $post ) ) {
             echo ''; 
@@ -132,18 +130,18 @@ class CourseResumeText extends Tag {
                 $total_steps     = (int) $progress['total'];
 
                 if ( $completed_steps === $total_steps && $total_steps !== 0 ) {
-                    echo esc_html( $this->get_settings( 'completed_text' ) );
+                    echo esc_html( $this->tag_settings( 'completed_text' ) );
                 } elseif ( $completed_steps > 0 ) {
-                    echo esc_html( $this->get_settings( 'in_progress_text' ) );
+                    echo esc_html( $this->tag_settings( 'in_progress_text' ) );
                 } else {
-                    echo esc_html( $this->get_settings( 'not_started_text' ) );
+                    echo esc_html( $this->tag_settings( 'not_started_text' ) );
                 }
             } else {
-                echo esc_html( $this->get_settings( 'in_progress_text' ) );
+                echo esc_html( $this->tag_settings( 'in_progress_text' ) );
             }
 
         } else {
-            echo esc_html( $this->get_settings( 'user_not_have_course_text' ) );
+            echo esc_html( $this->tag_settings( 'user_not_have_course_text' ) );
         }
     }
 }

@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags\Subscription;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 
 class ActiveSubscriptionData extends Tag {
@@ -22,15 +20,15 @@ class ActiveSubscriptionData extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'data_type',
             [
                 'label' => __('Data Type', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'status' => __('Status', 'hw-ele-woo-dynamic'),
                     'next_payment_date' => __('Next Payment Date', 'hw-ele-woo-dynamic'),
@@ -40,11 +38,11 @@ class ActiveSubscriptionData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'date_format',
             [
                 'label' => __('Date Format', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => '',
                 'description' => __('Custom date format (e.g., Y-m-d). Leave blank to use the site\'s default format.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -53,11 +51,11 @@ class ActiveSubscriptionData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'custom_text',
             [
                 'label' => __('Custom Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -68,11 +66,11 @@ class ActiveSubscriptionData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'custom_textarea',
             [
                 'label' => __('Custom Text for Trial', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => 'Your trial ends in {remaining_days} days.',
                 'condition' => [
                     'custom_text' => 'yes',
@@ -83,7 +81,7 @@ class ActiveSubscriptionData extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings_for_display();
+        $settings = $this->tag_display_settings();
         $user_id = get_current_user_id();
     
         if (!$user_id) {
@@ -117,12 +115,12 @@ class ActiveSubscriptionData extends Tag {
             return; 
         }
         
-        if ($date_type === 'trial_end' && $this->get_settings_for_display('custom_text') === 'yes') {
+        if ($date_type === 'trial_end' && $this->tag_display_settings('custom_text') === 'yes') {
             $today = new \DateTime();
             $end_date = new \DateTime($date);
             $interval = $today->diff($end_date);
             $days_remaining = $interval->format('%a');
-            $custom_text = $this->get_settings_for_display('custom_textarea');
+            $custom_text = $this->tag_display_settings('custom_textarea');
             $output = str_replace('{remaining_days}', esc_html($days_remaining), esc_html($custom_text));
             echo wp_kses_post($output);
         } else {

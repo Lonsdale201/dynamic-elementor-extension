@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; 
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 /**
@@ -50,7 +48,7 @@ class AccessExpires extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -61,20 +59,20 @@ class AccessExpires extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'no_expiry_text',
             [
                 'label'   => __( 'No Expiry Text', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::TEXT,
+                'type'    => 'text',
                 'default' => __( 'Lifetime', 'hw-ele-woo-dynamic' ),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'output_format',
             [
                 'label'   => __( 'Output Format', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     'plain_date'  => __( 'Plain Date', 'hw-ele-woo-dynamic' ),
                     'custom_text' => __( 'Custom Text', 'hw-ele-woo-dynamic' ),
@@ -83,11 +81,11 @@ class AccessExpires extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'custom_text_template',
             [
                 'label'       => __( 'Custom Text Template', 'hw-ele-woo-dynamic' ),
-                'type'        => Controls_Manager::TEXTAREA,
+                'type'        => 'textarea',
                 'default'     => __( 'Expires on %expiry_date%, %expiry_day% days left', 'hw-ele-woo-dynamic' ),
                 'condition'   => [
                     'output_format' => 'custom_text',
@@ -106,7 +104,7 @@ class AccessExpires extends Tag {
      */
     public function render() {
         $user_id = get_current_user_id();
-        $course_id = get_the_ID();
+        $course_id = $this->tag_post_id();
 
         // Check if the post is a course and the user has access; if not, render nothing.
         if ( 'sfwd-courses' !== get_post_type( $course_id ) || ! $user_id || ! LDQuery::user_has_access( $course_id ) ) {
@@ -115,7 +113,7 @@ class AccessExpires extends Tag {
         }
 
         $expiry = ld_course_access_expires_on( $course_id, $user_id );
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
 
         // If expiration is set to 0 or not defined, display the no expiry text.
         if ( $expiry === 0 ) {

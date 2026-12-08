@@ -223,6 +223,7 @@ return [
             [
                 'label' => __( 'Version 2.4.6 (in development)', 'hw-ele-woo-dynamic' ),
                 'notes' => [
+                    __( 'Enable CrocoBuilder in Dynamic Elements to use your selected dynamic tags in its token picker. Elementor and CrocoBuilder can be switched independently.', 'hw-ele-woo-dynamic' ),
                     __( 'Manage individual Elementor widgets in the new Widgets tab. All widgets are enabled by default.', 'hw-ele-woo-dynamic' ),
                     __( 'Access Memberships can now include Free Trial memberships in JetEngine visibility rules.', 'hw-ele-woo-dynamic' ),
                     __( 'The Dynamic Elements menu now uses native WordPress controls and saves only the fields you change.', 'hw-ele-woo-dynamic' ),

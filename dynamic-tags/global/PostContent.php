@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\GlobalTags;
 
-use Elementor\Controls_Manager;
-use Elementor\Core\DynamicTags\Data_Tag;
-use Elementor\Modules\DynamicTags\Module as TagsModule;
+use HelloWP\HWEleWooDynamic\Modules\Tags\DataTag as Data_Tag;
 
 class PostContent extends Data_Tag {
 
@@ -21,15 +19,15 @@ class PostContent extends Data_Tag {
 	}
 
 	public function get_categories() {
-		return [ TagsModule::TEXT_CATEGORY ];
+		return [ 'text' ];
 	}
 
 	protected function register_controls() {
-		$this->add_control(
+		$this->tag_control(
 			'filter_raw',
 			[
 				'label'        => esc_html__( 'Filter raw content', 'hw-elementor-woo-dynamic' ),
-				'type'         => Controls_Manager::SWITCHER,
+				'type'         => 'switcher',
 				'label_on'     => esc_html__( 'Yes', 'hw-elementor-woo-dynamic' ),
 				'label_off'    => esc_html__( 'No', 'hw-elementor-woo-dynamic' ),
 				'return_value' => 'yes',
@@ -38,11 +36,11 @@ class PostContent extends Data_Tag {
 		);
 
 
-		$this->add_control(
+		$this->tag_control(
 			'trim_output',
 			[
 				'label'        => esc_html__( 'Trim output', 'hw-elementor-woo-dynamic' ),
-				'type'         => Controls_Manager::SWITCHER,
+				'type'         => 'switcher',
 				'label_on'     => esc_html__( 'Yes', 'hw-elementor-woo-dynamic' ),
 				'label_off'    => esc_html__( 'No', 'hw-elementor-woo-dynamic' ),
 				'return_value' => 'yes',
@@ -50,11 +48,11 @@ class PostContent extends Data_Tag {
 			]
 		);
 
-		$this->add_control(
+		$this->tag_control(
 			'trim_length',
 			[
 				'label'     => esc_html__( 'Trim length (characters)', 'hw-elementor-woo-dynamic' ),
-				'type'      => Controls_Manager::NUMBER,
+				'type'      => 'number',
 				'condition' => [ 'trim_output' => 'yes' ],
 				'placeholder' => 150,
 				'default'   => 150,
@@ -62,11 +60,11 @@ class PostContent extends Data_Tag {
 			]
 		);
 
-		$this->add_control(
+		$this->tag_control(
 			'trim_suffix',
 			[
 				'label'     => esc_html__( 'Load more text', 'hw-elementor-woo-dynamic' ),
-				'type'      => Controls_Manager::TEXT,
+				'type'      => 'text',
 				'condition' => [ 'trim_output' => 'yes' ],
 				'default'   => '...',
 			]
@@ -74,9 +72,9 @@ class PostContent extends Data_Tag {
 	}
 
 	public function get_value( array $options = [] ) {
-		$post_id = get_the_ID();
+		$post_id = $this->tag_post_id();
 		if ( ! $post_id ) {
-			global $post;
+			$post = $this->tag_post();
 			if ( isset( $post->ID ) ) {
 				$post_id = (int) $post->ID;
 			}
@@ -91,17 +89,20 @@ class PostContent extends Data_Tag {
 			return '';
 		}
 
-		$content = apply_filters( 'the_content', $post->post_content );
+		// In CrocoBuilder the explicit loop post may differ from the main query, including in previews.
+		// Format its stored content without re-entering the builder or executing embedded shortcodes.
+		$content = $this->is_token() ? wpautop( strip_shortcodes( $post->post_content ) )
+			: apply_filters( 'the_content', $post->post_content );
 
-		$filter_raw = 'yes' === $this->get_settings( 'filter_raw' );
+		$filter_raw = 'yes' === $this->tag_settings( 'filter_raw' );
 		if ( $filter_raw ) {
 			$content = wp_strip_all_tags( $content );
 		}
 
-		$trim_requested = 'yes' === $this->get_settings( 'trim_output' );
+		$trim_requested = 'yes' === $this->tag_settings( 'trim_output' );
 		if ( $trim_requested ) {
-			$length = (int) $this->get_settings( 'trim_length' );
-			$suffix = (string) $this->get_settings( 'trim_suffix' );
+			$length = (int) $this->tag_settings( 'trim_length' );
+			$suffix = (string) $this->tag_settings( 'trim_suffix' );
 			$suffix = $suffix !== '' ? $suffix : '...';
 
 			$plain_text = $filter_raw ? $content : wp_strip_all_tags( $content );

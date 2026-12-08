@@ -5,8 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 /**
  * TopicsCounter Elementor Dynamic Tag
@@ -48,7 +47,7 @@ class TopicsCounter extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -72,7 +71,7 @@ class TopicsCounter extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         // Check if the post type is a LearnDash course; otherwise, do not display any output
         if ( 'sfwd-courses' !== get_post_type( $post ) ) {

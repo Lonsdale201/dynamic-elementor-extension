@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class AdvancedStock extends Tag {
@@ -22,35 +20,35 @@ class AdvancedStock extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'stock_text',
             [
                 'label' => esc_html__('Stock Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => 'Only {remainingstock} left in stock!',
                 'description' => esc_html__('Use {remainingstock} to display the remaining stock quantity.', 'hw-ele-woo-dynamic'),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'stock_threshold',
             [
                 'label' => esc_html__('Stock Threshold', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::NUMBER,
+                'type' => 'number',
                 'default' => 10,
                 'description' => esc_html__('Display text when stock quantity is below this threshold.', 'hw-ele-woo-dynamic'),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'outofstock_text',
             [
                 'label' => esc_html__('Text if Out of Stock', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => '',
                 'description' => esc_html__('Shown instead of the stock text when quantity is zero or product is out of stock.', 'hw-ele-woo-dynamic'),
             ]
@@ -58,8 +56,8 @@ class AdvancedStock extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings();
-        $product = wc_get_product(get_the_ID());
+        $settings = $this->tag_settings();
+        $product = $this->tag_product();
 
         if (!$product || !$product->managing_stock() || $product->backorders_allowed()) {
             return;

@@ -2,8 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\GlobalTags;
 
-use Elementor\Core\DynamicTags\Data_Tag;
-use Elementor\Modules\DynamicTags\Module as TagsModule;
+use HelloWP\HWEleWooDynamic\Modules\Tags\DataTag as Data_Tag;
 
 class AuthorUrl extends Data_Tag {
 
@@ -20,7 +19,7 @@ class AuthorUrl extends Data_Tag {
 	}
 
 	public function get_categories() {
-		return [ TagsModule::URL_CATEGORY ];
+		return [ 'url' ];
 	}
 
 	protected function register_controls() {
@@ -29,13 +28,13 @@ class AuthorUrl extends Data_Tag {
 	public function get_value( array $options = [] ) {
 		$user_id = 0;
 
-		$queried = get_queried_object();
+		$queried = $this->tag_queried_object();
 		if ( $queried instanceof \WP_User ) {
 			$user_id = (int) $queried->ID;
 		}
 
-		if ( ! $user_id && get_the_ID() ) {
-			$user_id = (int) get_post_field( 'post_author', get_the_ID() );
+		if ( ! $user_id && $this->tag_post_id() ) {
+			$user_id = (int) get_post_field( 'post_author', $this->tag_post_id() );
 		}
 
 		if ( ! $user_id ) {

@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 /**
  * CourseAccessType Elementor Dynamic Tag
@@ -51,7 +49,7 @@ class CourseAccessType extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -63,11 +61,11 @@ class CourseAccessType extends Tag {
      */
     protected function register_controls() {
         // Control for choosing the format type between default or custom.
-        $this->add_control(
+        $this->tag_control(
             'format_type',
             [
                 'label' => __( 'Format Type', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'default' => __( 'Learndash Default', 'hw-ele-woo-dynamic' ),
                     'custom' => __( 'Custom Format', 'hw-ele-woo-dynamic' ),
@@ -84,11 +82,11 @@ class CourseAccessType extends Tag {
         $this->add_text_control_for_course_access_type('closed', __( 'Closed', 'hw-ele-woo-dynamic' ));
 
         // Control for user enrolled custom text.
-        $this->add_control(
+        $this->tag_control(
             'custom_text_enrolled',
             [
                 'label' => __( 'If User Enrolled', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'condition' => [
                     'format_type' => 'custom',
                 ],
@@ -106,11 +104,11 @@ class CourseAccessType extends Tag {
      * @return void
      */
     private function add_text_control_for_course_access_type($type, $label) {
-        $this->add_control(
+        $this->tag_control(
             "custom_text_{$type}",
             [
                 'label' => $label,
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'condition' => [
                     'format_type' => 'custom',
                 ],
@@ -126,7 +124,7 @@ class CourseAccessType extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         // Exit if the post type is not a course.
         if ('sfwd-courses' !== get_post_type($post)) {
@@ -137,7 +135,7 @@ class CourseAccessType extends Tag {
         $course_id = $post->ID;
 
         // Retrieve user-defined settings.
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $format_type = $settings['format_type'];
 
         // Check if the user is enrolled in the course.

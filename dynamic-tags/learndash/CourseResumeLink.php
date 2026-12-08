@@ -11,23 +11,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 class CourseResumeLink extends Tag {
 
 	public function get_name()  { return 'course-resume'; }
 	public function get_title() { return __( 'Course Resume URL', 'hw-ele-woo-dynamic' ); }
 	public function get_group() { return 'ld_extras_courses'; }
-	public function get_categories() { return [ Module::URL_CATEGORY ]; }
+	public function get_categories() { return [ 'url' ]; }
 
 	protected function register_controls() {
 
-		$this->add_control(
+		$this->tag_control(
 			'not_started_behaviour',
 			[
 				'label'   => __( 'Not-started behaviour', 'hw-ele-woo-dynamic' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
+				'type'    => 'select',
 				'options' => [
 					'course_page' => __( 'Default – open course page', 'hw-ele-woo-dynamic' ),
 					'first_lesson'=> __( 'Open first lesson (if enrolled)', 'hw-ele-woo-dynamic' ),
@@ -39,7 +38,7 @@ class CourseResumeLink extends Tag {
 	}
 
 public function render() {
-    global $post;
+    $post = $this->tag_post();
 
     if ( 'sfwd-courses' !== get_post_type( $post ) ) {
         echo '';
@@ -48,7 +47,7 @@ public function render() {
 
     $course_id  = $post->ID;
     $user_id    = get_current_user_id();
-    $behaviour  = $this->get_settings( 'not_started_behaviour' ) ?: 'course_page';
+    $behaviour  = $this->tag_settings( 'not_started_behaviour' ) ?: 'course_page';
 
     if ( $user_id && sfwd_lms_has_access( $course_id, $user_id ) ) {
         $progress = learndash_course_progress( [

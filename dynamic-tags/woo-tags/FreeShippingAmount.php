@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\CartAjaxRefresh;
 
 class FreeShippingAmount extends Tag {
@@ -22,15 +20,15 @@ class FreeShippingAmount extends Tag {
     }
 
     public function get_categories() {
-        return [Module::NUMBER_CATEGORY, Module::TEXT_CATEGORY];
+        return ['number', 'text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'advanced_mode',
             [
                 'label'        => esc_html__('Advanced Mode', 'hw-ele-woo-dynamic'),
-                'type'         => Controls_Manager::SWITCHER,
+                'type'         => 'switcher',
                 'label_on'     => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off'    => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -38,11 +36,11 @@ class FreeShippingAmount extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'template',
             [
                 'label'       => esc_html__('Template', 'hw-ele-woo-dynamic'),
-                'type'        => Controls_Manager::TEXTAREA,
+                'type'        => 'textarea',
                 'default'     => '{freeamount}',
                 'description' => esc_html__('Macros: {freeamount} = free shipping threshold, {remainingamount} = amount still needed (AJAX refreshed).', 'hw-ele-woo-dynamic'),
                 'condition'   => [
@@ -59,7 +57,7 @@ class FreeShippingAmount extends Tag {
             return;
         }
 
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
 
         if ('yes' !== ($settings['advanced_mode'] ?? '')) {
             echo wp_kses_post(wc_price($min_amount));
@@ -67,6 +65,9 @@ class FreeShippingAmount extends Tag {
         }
 
         if (null === WC()->cart) {
+            if ($this->is_token()) {
+                return;
+            }
             wc_load_cart();
         }
 
@@ -83,10 +84,14 @@ class FreeShippingAmount extends Tag {
         $refresh_data = wp_json_encode([
             'advanced_mode' => 'yes',
             'template'      => $template,
-        ]);
+        ], JSON_HEX_AMP);
 
-        echo '<span class="hw-cart-dynamic" data-tag="free-shipping-amount" data-settings="' . esc_attr($refresh_data) . '">';
+        if (!$this->is_token()) {
+            echo '<span class="hw-cart-dynamic" data-tag="free-shipping-amount" data-settings="' . esc_attr($refresh_data) . '">';
+        }
         echo wp_kses_post($output);
-        echo '</span>';
+        if (!$this->is_token()) {
+            echo '</span>';
+        }
     }
 }

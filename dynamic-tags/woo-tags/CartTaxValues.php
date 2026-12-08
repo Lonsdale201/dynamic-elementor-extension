@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Cart;
 
 class CartTaxValues extends Tag {
@@ -22,15 +20,15 @@ class CartTaxValues extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'show_price_symbol',
             [
                 'label' => esc_html__('Show Price Symbol', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -48,13 +46,15 @@ class CartTaxValues extends Tag {
             wc_load_cart();
         }
 
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
 
         $refresh_data = wp_json_encode([
             'show_price_symbol' => $settings['show_price_symbol'] ?? 'no',
         ]);
 
-        echo '<span class="hw-cart-dynamic" data-tag="cart-tax-values" data-settings="' . esc_attr($refresh_data) . '">';
+        if (!$this->is_token()) {
+            echo '<span class="hw-cart-dynamic" data-tag="cart-tax-values" data-settings="' . esc_attr($refresh_data) . '">';
+        }
 
         $cart = WC()->cart;
         $cart_tax_total = floatval($cart->get_taxes_total());
@@ -67,6 +67,8 @@ class CartTaxValues extends Tag {
             echo wp_kses_post( number_format( $cart_tax_total, wc_get_price_decimals(), wc_get_price_decimal_separator(), wc_get_price_thousand_separator() ) );
         }
 
-        echo '</span>';
+        if (!$this->is_token()) {
+            echo '</span>';
+        }
     }
 }

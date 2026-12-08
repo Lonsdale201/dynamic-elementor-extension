@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Order_Query;
 
 class CompletedOrder extends Tag {
@@ -22,7 +20,7 @@ class CompletedOrder extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY, Module::NUMBER_CATEGORY];
+        return ['text', 'number'];
     }
 
     public function render() {

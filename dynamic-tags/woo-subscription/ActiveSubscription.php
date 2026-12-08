@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags\Subscription;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Subscriptions_Manager;
 
 class ActiveSubscription extends Tag {
@@ -22,15 +20,15 @@ class ActiveSubscription extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'linkable',
             [
                 'label' => __('Linkable', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -62,7 +60,7 @@ class ActiveSubscription extends Tag {
                     $product = $item->get_product();
                     if ($product) {
                         $product_name = $product->get_name();
-                        $linkable = $this->get_settings_for_display('linkable') === 'yes';
+                        $linkable = $this->tag_display_settings('linkable') === 'yes';
 
                         $output[] = $linkable ? "<a href='" . esc_url($subscription_url) . "'>" . esc_html($product_name) . "</a>" : esc_html($product_name);
                         break; 

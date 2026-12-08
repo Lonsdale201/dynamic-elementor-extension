@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class SaleTime extends Tag {
@@ -22,14 +20,14 @@ class SaleTime extends Tag {
     }
 
     public function get_categories() {
-        return [Module::DATETIME_CATEGORY];
+        return ['datetime'];
     }
 
     protected function register_controls() {
     }
 
     public function render() {
-        $product = wc_get_product(get_the_ID());
+        $product = $this->tag_product();
 
         if (!$product) {
             return;

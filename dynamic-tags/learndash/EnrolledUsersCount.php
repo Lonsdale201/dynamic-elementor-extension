@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\WooTags\LearnDash;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 if (!defined('ABSPATH')) {
@@ -51,8 +49,8 @@ class EnrolledUsersCount extends Tag {
      */
     public function get_categories() {
         return [
-            Module::TEXT_CATEGORY,
-            Module::NUMBER_CATEGORY
+            'text',
+            'number'
         ];
     }
 
@@ -65,11 +63,11 @@ class EnrolledUsersCount extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label' => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => LDQuery::get_visibility_options(),
                 'default' => 'everyone',
             ]
@@ -86,7 +84,7 @@ class EnrolledUsersCount extends Tag {
      */
     public function render() {
         // Retrieve the current course ID from the post context
-        $course_id = LDQuery::get_course_id();
+        $course_id = $this->tag_course_id();
 
         // If no course ID is found, exit early
         if (!$course_id) {
@@ -95,7 +93,7 @@ class EnrolledUsersCount extends Tag {
         }
 
         // Retrieve settings for visibility and determine access permissions
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $visibility = $settings['visibility'];
 
         // If visibility is set to enrolled-only, check if the user has access to the course

@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 /**
@@ -50,7 +48,7 @@ class CourseStatus extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
@@ -63,11 +61,11 @@ class CourseStatus extends Tag {
      */
     protected function register_controls() {
         // Custom text switcher control
-        $this->add_control(
+        $this->tag_control(
             'use_custom_text',
             [
                 'label' => __( 'Custom Text', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __( 'Yes', 'hw-ele-woo-dynamic' ),
                 'label_off' => __( 'No', 'hw-ele-woo-dynamic' ),
                 'return_value' => 'yes',
@@ -76,11 +74,11 @@ class CourseStatus extends Tag {
         );
 
         // Custom text for "Not Enrolled" status
-        $this->add_control(
+        $this->tag_control(
             'custom_text_not_enrolled',
             [
                 'label' => __( 'Not Enrolled', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __( 'Not Enrolled', 'learndash' ),
                 'condition' => [
                     'use_custom_text' => 'yes',
@@ -89,11 +87,11 @@ class CourseStatus extends Tag {
         );
 
         // Custom text for "In Progress" status
-        $this->add_control(
+        $this->tag_control(
             'custom_text_in_progress',
             [
                 'label' => __( 'In Progress', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __( 'In Progress', 'learndash' ),
                 'condition' => [
                     'use_custom_text' => 'yes',
@@ -102,11 +100,11 @@ class CourseStatus extends Tag {
         );
 
         // Custom text for "Completed" status
-        $this->add_control(
+        $this->tag_control(
             'custom_text_completed',
             [
                 'label' => __( 'Completed', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __( 'Completed', 'learndash' ),
                 'condition' => [
                     'use_custom_text' => 'yes',
@@ -132,7 +130,7 @@ class CourseStatus extends Tag {
             return;
         }
 
-        global $post;
+        $post = $this->tag_post();
         // Return early if the post type is not a LearnDash course
         if ( 'sfwd-courses' !== get_post_type( $post ) ) {
             echo '';
@@ -143,7 +141,7 @@ class CourseStatus extends Tag {
         $user_id = $current_user->ID;
 
         // Retrieve settings for custom text
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $use_custom_text = $settings['use_custom_text'] === 'yes';
 
         // Define default status texts

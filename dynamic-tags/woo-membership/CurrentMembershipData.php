@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags\Membership;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Memberships_User_Membership;
 use WC_Memberships;
 
@@ -23,15 +21,15 @@ class CurrentMembershipData extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY, Module::URL_CATEGORY];
+        return ['text', 'url'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'data_type',
             [
                 'label' => __('Data Type', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'plan_name' => __('Plan Name', 'hw-ele-woo-dynamic'),
                     'status' => __('Status', 'hw-ele-woo-dynamic'),
@@ -45,11 +43,11 @@ class CurrentMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'date_format',
             [
                 'label' => __('Date Format', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => '',
                 'description' => __('Enter the date format (e.g., Y-m-d). Leave blank to use the site\'s default format.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -58,11 +56,11 @@ class CurrentMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'remaining_time_text',
             [
                 'label' => __('Remaining Time Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => 'Your membership expires in {remaining_time} days.',
                 'description' => __('Use {remaining_time} where you want to display the remaining days.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -71,11 +69,11 @@ class CurrentMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'no_expiry_text',
             [
                 'label' => __('No Expiry Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('Never expires', 'hw-ele-woo-dynamic'),
                 'description' => __('Text to display when there is no expiry date.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -84,11 +82,11 @@ class CurrentMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'expired_text',
             [
                 'label' => __('Expired Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => 'Expired',
                 'description' => __('Text to display when the membership has expired.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -99,9 +97,9 @@ class CurrentMembershipData extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings_for_display();
+        $settings = $this->tag_display_settings();
         $user_id = get_current_user_id();
-        $user_membership_id = get_the_ID();
+        $user_membership_id = $this->tag_post_id();
         $date_format = $settings['data_type'] === 'member_since' || $settings['data_type'] === 'next_bill_on' || $settings['data_type'] === 'expires' ? ($settings['date_format'] ?: get_option('date_format')) : '';
 
         $membership = new WC_Memberships_User_Membership($user_membership_id);

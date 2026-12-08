@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags\Membership;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 class ActiveMembershipData extends Tag {
 
@@ -22,8 +20,8 @@ class ActiveMembershipData extends Tag {
 
     public function get_categories() {
         return [
-            Module::TEXT_CATEGORY,
-            Module::URL_CATEGORY
+            'text',
+            'url'
         ];
     }
 
@@ -34,22 +32,22 @@ class ActiveMembershipData extends Tag {
             $options[$plan->get_slug()] = $plan->get_name();
         }
 
-        $this->add_control(
+        $this->tag_control(
             'selected_membership',
             [
                 'label' => __('Select Membership', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT2,
+                'type' => 'select2',
                 'options' => $options,
                 'default' => [],
                 'label_block' => true,
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'data_type',
             [
                 'label' => __('Data Type', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'plan_name' => __('Plan Name', 'hw-ele-woo-dynamic'),
                     'status' => __('Status', 'hw-ele-woo-dynamic'),
@@ -64,11 +62,11 @@ class ActiveMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'date_format',
             [
                 'label' => __('Date Format', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => '',
                 'description' => __('Enter the date format (e.g., Y-m-d). Leave blank to use the site\'s default format.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -77,11 +75,11 @@ class ActiveMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'no_expiry_text',
             [
                 'label' => __('No Expiry Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => __('Never expires', 'hw-ele-woo-dynamic'),
                 'description' => __('Text to display when there is no expiry date.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -90,11 +88,11 @@ class ActiveMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'notes_display',
             [
                 'label' => __('Notes Display', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'all' => __('Show All', 'hw-ele-woo-dynamic'),
                     'latest' => __('Show Latest', 'hw-ele-woo-dynamic'),
@@ -107,11 +105,11 @@ class ActiveMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'remaining_time_text',
             [
                 'label' => __('Remaining Time Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => 'Your membership expires in {remaining_time} days.',
                 'description' => __('Use {remaining_time} where you want to display the remaining days. If the membership has expired, "Expired" will be shown.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -120,11 +118,11 @@ class ActiveMembershipData extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'expired_text',
             [
                 'label' => __('Expired Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => 'Expired',
                 'description' => __('Text to display when the membership has expired.', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -140,11 +138,11 @@ class ActiveMembershipData extends Tag {
             return;
         }
 
-        $selected_membership_slug = $this->get_settings_for_display('selected_membership');
-        $data_type = $this->get_settings_for_display('data_type');
+        $selected_membership_slug = $this->tag_display_settings('selected_membership');
+        $data_type = $this->tag_display_settings('data_type');
         $user_memberships = wc_memberships_get_user_memberships($user_id);
-        $date_format = $this->get_settings_for_display('date_format') ?: get_option('date_format');
-        $notes_display = $this->get_settings_for_display('notes_display');
+        $date_format = $this->tag_display_settings('date_format') ?: get_option('date_format');
+        $notes_display = $this->tag_display_settings('notes_display');
 
         foreach ($user_memberships as $membership) {
             $plan = $membership->get_plan();
@@ -171,7 +169,7 @@ class ActiveMembershipData extends Tag {
                         if ($expiry_date) {
                             echo '<time datetime="' . esc_attr(date('Y-m-d', $expiry_date)) . '" title="' . esc_attr(date_i18n(wc_date_format(), $expiry_date)) . '">' . esc_html(date_i18n($date_format, $expiry_date)) . '</time>';
                         } elseif (!$has_subscription) {
-                            echo esc_html($this->get_settings_for_display('no_expiry_text'));
+                            echo esc_html($this->tag_display_settings('no_expiry_text'));
                         }
                         break;
                     case 'next_bill_on':
@@ -189,11 +187,11 @@ class ActiveMembershipData extends Tag {
                         $current_time = current_time('timestamp');
                         if ($expiry_date && $expiry_date > $current_time) {
                             $remaining = ceil(($expiry_date - $current_time) / DAY_IN_SECONDS);
-                            echo esc_html(str_replace('{remaining_time}', $remaining, $this->get_settings_for_display('remaining_time_text')));
+                            echo esc_html(str_replace('{remaining_time}', $remaining, $this->tag_display_settings('remaining_time_text')));
                         } elseif ($expiry_date && $expiry_date <= $current_time) {
-                            echo esc_html($this->get_settings_for_display('expired_text'));
+                            echo esc_html($this->tag_display_settings('expired_text'));
                         } else {
-                            echo esc_html($this->get_settings_for_display('no_expiry_text'));
+                            echo esc_html($this->tag_display_settings('no_expiry_text'));
                         }
                         break;
                     case 'notes':

@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
 
 class ProductTabs extends Tag {
@@ -21,7 +19,7 @@ class ProductTabs extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
@@ -33,21 +31,21 @@ class ProductTabs extends Tag {
             $tab_source_options['tab_manager'] = __('Tab Manager', 'hw-ele-woo-dynamic');
         }
 
-        $this->add_control(
+        $this->tag_control(
             'tab_source',
             [
                 'label' => __('Tab Source', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => $tab_source_options,
                 'default' => 'default',
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'tab_selection',
             [
                 'label' => __('Choose Tab', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => $this->get_default_tabs(),
                 'default' => 'description',
                 'condition' => [
@@ -57,12 +55,12 @@ class ProductTabs extends Tag {
         );
 
         if (Dependencies::is_tab_manager_active()) {
-            $this->add_control(
+            $this->tag_control(
                 'tab_manager_selection',
                 [
-                    'label' => __('Choose Tab', 'hw-ele-woo-dynamic'),
-                    'type' => Controls_Manager::SELECT,
-                    'options' => $this->get_tab_manager_tabs(),
+                    'label' => $this->is_token() ? __('Tab Manager tab ID', 'hw-ele-woo-dynamic') : __('Choose Tab', 'hw-ele-woo-dynamic'),
+                    'type' => $this->is_token() ? 'number' : 'select',
+                    'options' => $this->is_token() ? [] : $this->get_tab_manager_tabs(),
                     'condition' => [
                         'tab_source' => 'tab_manager',
                     ],
@@ -70,11 +68,11 @@ class ProductTabs extends Tag {
             );
         }
 
-        $this->add_control(
+        $this->tag_control(
             'output',
             [
                 'label' => __('Output', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'name' => __('Name', 'hw-ele-woo-dynamic'),
                     'content' => __('Content', 'hw-ele-woo-dynamic'),
@@ -112,12 +110,12 @@ class ProductTabs extends Tag {
     }
 
     public function render() {
-        $product = wc_get_product(get_the_ID());
+        $product = $this->tag_product();
         if (!$product) {
             return;
         }
 
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $tab_source = $settings['tab_source'];
         $output_type = $settings['output'];
 
@@ -129,8 +127,18 @@ class ProductTabs extends Tag {
     }
 
     private function render_default_tab($selected_tab, $output_type, $product) {
+        if ($this->is_token()) {
+            if ('name' === $output_type) {
+                echo esc_html($this->get_default_tabs()[$selected_tab] ?? '');
+            } elseif ('description' === $selected_tab) {
+                echo wp_kses_post($product->get_description());
+            } elseif ('additional_information' === $selected_tab) {
+                wc_display_product_attributes($product);
+            }
+            return;
+        }
         global $product;
-        $product = wc_get_product(get_the_ID());
+        $product = $this->tag_product();
         
         $tabs = apply_filters('woocommerce_product_tabs', []);
         
@@ -153,14 +161,14 @@ class ProductTabs extends Tag {
     }
     
     private function render_tab_manager_tab($tab_id, $output_type) {
-        $product_tabs = get_post_meta(get_the_ID(), '_product_tabs', true);
+        $product_tabs = get_post_meta($this->tag_post_id(), '_product_tabs', true);
 
-        if (!$product_tabs || !array_search($tab_id, array_column($product_tabs, 'id'))) {
+        if (!$product_tabs || !in_array((string) $tab_id, array_map('strval', array_column($product_tabs, 'id')), true)) {
             return;
         }
 
         $tab_post = get_post($tab_id);
-        if (!$tab_post || 'wc_product_tab' !== $tab_post->post_type) {
+        if (!$tab_post || 'wc_product_tab' !== $tab_post->post_type || ($this->is_token() && ('publish' !== $tab_post->post_status || post_password_required($tab_post)))) {
             return;
         }
 

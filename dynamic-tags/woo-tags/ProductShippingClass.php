@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,15 +30,15 @@ class ProductShippingClass extends Tag {
     }
 
     public function get_categories(): array {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls(): void {
-        $this->add_control(
+        $this->tag_control(
             'return_value',
             [
                 'label'   => __( 'Return Value', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     'name'        => __( 'Name', 'hw-ele-woo-dynamic' ),
                     'slug'        => __( 'Slug', 'hw-ele-woo-dynamic' ),
@@ -52,7 +50,7 @@ class ProductShippingClass extends Tag {
     }
 
     public function render(): void {
-        $product = wc_get_product( get_the_ID() );
+        $product = $this->tag_product();
         if ( ! $product instanceof WC_Product ) {
             return;
         }
@@ -67,7 +65,7 @@ class ProductShippingClass extends Tag {
             return;
         }
 
-        $return_value = $this->get_settings_for_display( 'return_value' );
+        $return_value = $this->tag_display_settings( 'return_value' );
         $value = '';
 
         switch ( $return_value ) {

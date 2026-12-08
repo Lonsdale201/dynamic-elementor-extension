@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class StockQuantityExtra extends Tag {
@@ -22,15 +20,15 @@ class StockQuantityExtra extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'show_label',
             [
                 'label' => __('Show Label', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -38,11 +36,11 @@ class StockQuantityExtra extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'stock_visibility',
             [
                 'label' => __('Stock Visibility', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'default' => 'default',
                 'options' => [
                     'default' => esc_html__('Default', 'hw-ele-woo-dynamic'),
@@ -52,11 +50,11 @@ class StockQuantityExtra extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'instock_text',
             [
                 'label' => __('In Stock Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => '',
                 'condition' => [
                     'show_label' => 'yes',
@@ -64,11 +62,11 @@ class StockQuantityExtra extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'label_position',
             [
                 'label' => __('Label Position', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'default' => 'after',
                 'options' => [
                     'before' => esc_html__('Before quantity', 'hw-ele-woo-dynamic'),
@@ -80,11 +78,11 @@ class StockQuantityExtra extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'outofstock_text',
             [
                 'label' => __('Out Of Stock Text', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => '',
                 'condition' => [
                     'show_label' => 'yes',
@@ -94,8 +92,8 @@ class StockQuantityExtra extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings();
-        $product = wc_get_product(get_the_ID());
+        $settings = $this->tag_settings();
+        $product = $this->tag_product();
 
         if (!$product || $product->is_type('external')) {
             return;

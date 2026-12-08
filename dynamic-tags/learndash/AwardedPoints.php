@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\WooTags\LearnDash;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 if (!defined('ABSPATH')) {
@@ -53,8 +51,8 @@ class AwardedPoints extends Tag {
      */
     public function get_categories() {
         return [ 
-            Module::TEXT_CATEGORY,
-            Module::NUMBER_CATEGORY 
+            'text',
+            'number'
         ];
     }
 
@@ -66,11 +64,11 @@ class AwardedPoints extends Tag {
      * @return void
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label' => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => LDQuery::get_visibility_options(), 
                 'default' => 'everyone',
             ]
@@ -85,7 +83,7 @@ class AwardedPoints extends Tag {
      * @return void
      */
     public function render() {
-        $course_id = LDQuery::get_course_id();
+        $course_id = $this->tag_course_id();
 
         // Exit if no course ID is available.
         if (!$course_id) {
@@ -93,7 +91,7 @@ class AwardedPoints extends Tag {
             return;
         }
 
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $visibility = $settings['visibility'];
 
         // Check user access based on visibility setting.

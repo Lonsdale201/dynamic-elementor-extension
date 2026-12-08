@@ -1,9 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\WooTags\Membership;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Memberships_User_Membership;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,15 +30,15 @@ class MembershipPlanCount extends Tag {
     }
 
     public function get_categories(): array {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls(): void {
-        $this->add_control(
+        $this->tag_control(
             'membership_status',
             [
                 'label'   => __( 'Status to Count', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     'active'    => __( 'Active',    'hw-ele-woo-dynamic' ),
                     'expired'   => __( 'Expired',   'hw-ele-woo-dynamic' ),
@@ -61,7 +59,7 @@ class MembershipPlanCount extends Tag {
             return;
         }
 
-        $status = $this->get_settings_for_display( 'membership_status' );
+        $status = $this->tag_display_settings( 'membership_status' );
         $count  = 0;
 
         if ( 'active' === $status ) {

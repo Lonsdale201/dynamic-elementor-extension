@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 /**
@@ -25,16 +23,16 @@ class ProductWeight extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls() {
         // Convert From unit
-        $this->add_control(
+        $this->tag_control(
             'convert_from',
             [
                 'label'   => esc_html__( 'Convert From', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     ''      => esc_html__( 'Store unit (no conversion)', 'hw-ele-woo-dynamic' ),
                     'kg'    => 'kg',
@@ -48,11 +46,11 @@ class ProductWeight extends Tag {
         );
 
         // Convert To unit
-        $this->add_control(
+        $this->tag_control(
             'convert_to',
             [
                 'label'   => esc_html__( 'Convert To', 'hw-ele-woo-dynamic' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => 'select',
                 'options' => [
                     ''      => esc_html__( '—', 'hw-ele-woo-dynamic' ),
                     'kg'    => 'kg',
@@ -67,8 +65,8 @@ class ProductWeight extends Tag {
     }
 
     public function render() {
-        $settings = $this->get_settings();
-        $product  = wc_get_product( get_the_ID() );
+        $settings = $this->tag_settings();
+        $product  = $this->tag_product();
         if ( ! $product instanceof WC_Product || ! $product->has_weight() ) {
             return;
         }

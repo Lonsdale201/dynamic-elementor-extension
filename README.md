@@ -2,7 +2,7 @@
 
 Stable tag: 2.4.5.3
 
-This plugin adds over 60 dynamic tags to Elementor, covering WooCommerce, Woo Membership, Woo Subscriptions, and LearnDash.
+This plugin adds dynamic tags for WordPress, WooCommerce, WooCommerce Memberships, WooCommerce Subscriptions and LearnDash. Version 2.4.6 can also provide the selected tags to CrocoBuilder.
 In addition to tags, it extends JetEngine's dynamic visibility conditions and introduces several new macros. It also registers new Elementor theme conditions, mostly focused on WooCommerce product specifics, with some more general conditions included as well. As a bonus, it enhances the Elementor Finder with new quick-access features.
 
 ## Github updates
@@ -13,7 +13,7 @@ We've updated the full source codes of the plugin on github, so you can now alwa
 > Minimum PHP version: 8.0
 
 > [!IMPORTANT]
-> Minimum Elementor version: 3.22.0
+> The Elementor integration requires Elementor 3.22.0 or later.
 
 > [!Note]
 > The plugin supports Woo membership, Subscription, JetEngine, LearnDash, Name Your Price, WooCommerce Tab manager (by SkyVerge) and Product Bundles for WooCommerce.
@@ -23,8 +23,8 @@ We've updated the full source codes of the plugin on github, so you can now alwa
 
 ---
 
-> [!CAUTION]
-> To use this plugin you need 1 required plugin: Elementor (free)
+> [!NOTE]
+> CrocoBuilder can use the dynamic tags independently of Elementor. The integration uses the dynamic token provider API tested with CrocoBuilder 1.1.1.
 
 ---
 
@@ -33,6 +33,9 @@ We've updated the full source codes of the plugin on github, so you can now alwa
 ### How to use
 
 - Install and activate the plugin as you would any other WordPress plugin.
+- In **Dynamic Elements → WordPress → Dynamic tag integrations**, Elementor starts enabled and CrocoBuilder starts disabled. Turn on **Enable CrocoBuilder**, select the tags you need, and save. Both builders share those selections. Turning a builder off preserves its selections and saved expressions.
+- In the CrocoBuilder editor, open **Insert dynamic content → Tokens → Dynamic Elements**. Choose a token, set its arguments, and insert it. For example, `{{ dee:woo_extras_product_height(convert_from="cm", convert_to="mm") }}` converts the height of the product in the current context. Image tags return an attachment ID and URL for native image bindings. Customer-specific tags use the signed-in customer.
+- Choose a tag marked **(HTML)** in a rich-text field to keep links, lists, tables or price formatting. CrocoBuilder offers these variants to authors with the `unfiltered_html` capability. The HTML cart totals support cart-event refresh. The regular variants return values at render time. The Post Content token reads the selected post’s stored content without running its shortcodes.
 - After activation open the **Dynamic Elements** menu in the WordPress admin. Here you can enable the dynamic tags you actually want to use. If a related integration (e.g. WooCommerce or LearnDash) is not active, the specific tag group simply will not appear.
 - All widgets are enabled by default. In **Dynamic Elements → Widgets**, you can turn individual widgets off or on. Disabled widgets are hidden in the editor and on pages that use them. Re-enabling a widget restores its saved content. The cart and membership widgets also require their respective WooCommerce plugins.
 - JetEngine Dynamic Visibility handlers and macros are enabled automatically.
@@ -371,6 +374,7 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 ### 2.4.6 (in development)
 
+- Added independent Elementor and CrocoBuilder switches for dynamic tags. CrocoBuilder supports the existing tag selections, native image values and optional formatted HTML variants.
 - Added individual Elementor widget switches. Existing installations start with all widgets enabled.
 - Added an optional **Include Free Trial memberships** switch to the JetEngine **Access Memberships** condition. Existing conditions keep their active-only setting.
 - The Dynamic Elements menu now uses native WordPress React controls. Switch between integrations, review unsaved changes, and save or discard them.

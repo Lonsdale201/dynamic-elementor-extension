@@ -2,8 +2,6 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Controls_Manager;
-use Elementor\Modules\DynamicTags\Module;
 
 class OrderedItems extends AbstractOrderTag
 {
@@ -19,16 +17,16 @@ class OrderedItems extends AbstractOrderTag
 
     public function get_categories()
     {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls()
     {
-        $this->add_control(
+        $this->tag_control(
             'display_format',
             [
                 'label' => esc_html__('Display Format', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'default' => 'plain',
                 'options' => [
                     'plain' => esc_html__('Plain', 'hw-ele-woo-dynamic'),
@@ -37,11 +35,11 @@ class OrderedItems extends AbstractOrderTag
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'separate_variable',
             [
                 'label' => esc_html__('Separate variable', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -49,11 +47,11 @@ class OrderedItems extends AbstractOrderTag
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'variation_label',
             [
                 'label' => esc_html__('Variation label', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => esc_html__('Variation:', 'hw-ele-woo-dynamic'),
                 'placeholder' => esc_html__('Variation:', 'hw-ele-woo-dynamic'),
                 'condition' => [
@@ -61,11 +59,11 @@ class OrderedItems extends AbstractOrderTag
                 ],
             ]
         );
-        $this->add_control(
+        $this->tag_control(
             'show_attribute_name',
             [
                 'label' => esc_html__('Show attribute names', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -76,11 +74,11 @@ class OrderedItems extends AbstractOrderTag
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'plain_separator',
             [
                 'label' => esc_html__('Separator', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => ', ',
                 'placeholder' => ', ',
                 'condition' => [
@@ -89,11 +87,11 @@ class OrderedItems extends AbstractOrderTag
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'plain_split_row',
             [
                 'label' => esc_html__('Split variation row', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -105,11 +103,11 @@ class OrderedItems extends AbstractOrderTag
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'variation_class',
             [
                 'label' => esc_html__('Variation CSS class', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => 'wc-order-hpos-variation',
                 'placeholder' => 'wc-order-hpos-variation',
                 'condition' => [
@@ -136,7 +134,7 @@ class OrderedItems extends AbstractOrderTag
             return;
         }
 
-        $settings = $this->get_settings_for_display();
+        $settings = $this->tag_display_settings();
         $format = $settings['display_format'] ?? 'plain';
         $separate_variable = isset($settings['separate_variable']) && 'yes' === $settings['separate_variable'];
         $raw_variation_label = isset($settings['variation_label']) ? trim($settings['variation_label']) : esc_html__('Variation:', 'hw-ele-woo-dynamic');

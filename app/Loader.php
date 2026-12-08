@@ -30,6 +30,7 @@ final class Loader
         add_action('init', [$this, 'load_textdomain'], 0);
 
         add_action('init', [$this, 'on_init']);
+        add_action('crocoblocks/register_dynamic_tokens', [$this, 'register_croco_tokens']);
         add_action('plugins_loaded', [$this, 'on_plugins_loaded']);
         add_action('plugins_loaded', [$this, 'init_updater'], 1);
         add_filter('plugin_action_links_' . plugin_basename(HW_ELE_DYNAMIC_FILE), [$this, 'add_plugin_action_links']);
@@ -59,11 +60,24 @@ final class Loader
 
     public function on_plugins_loaded(): void
     {
+        Modules\DynamicSettings::get_instance();
         if (! $this->is_compatible()) {
             return;
         }
 
         add_action('elementor/init', [$this, 'init_elementor_integration']);
+    }
+
+    public function register_croco_tokens($registry): void
+    {
+        if (Modules\SettingsStore::builder_enabled('crocobuilder') && interface_exists(\Crocoblocks\Dynamic\Token_Provider::class)
+            && $registry instanceof \Crocoblocks\Dynamic\Registry) {
+            (new Modules\Tags\CrocoProvider())->register_tokens($registry);
+            $options = get_option(Modules\SettingsStore::OPTION, []);
+            if (Dependencies::is_woocommerce_active() && array_intersect_key(array_filter((array) ($options['enabled_tags'] ?? [])), Modules\Tags\FormattedToken::CART_TAGS)) {
+                CartAjaxRefresh::init();
+            }
+        }
     }
 
     public function init_updater(): void
@@ -115,7 +129,6 @@ final class Loader
     public function init_elementor_integration(): void
     {
         TagManager::get_instance();
-        Modules\DynamicSettings::get_instance();
         Modules\ThemeConditions\ThemeConditionManager::instance();
         Modules\Finder\FinderManager::get_instance();
         Modules\WPTopBar\TopBarSettings::get_instance();
@@ -143,7 +156,9 @@ final class Loader
     private function is_compatible(): bool
     {
         if (! did_action('elementor/loaded')) {
-            add_action('admin_notices', [$this, 'admin_notice_elementor_plugin']);
+            if (Modules\SettingsStore::builder_enabled('elementor')) {
+                add_action('admin_notices', [$this, 'admin_notice_elementor_plugin']);
+            }
             return false;
         }
 
@@ -172,7 +187,7 @@ final class Loader
         }
 
         echo '<div class="notice notice-warning is-dismissible"><p>' .
-            esc_html__('Dynamic Elementor extension requires Elementor plugin to be activated. Please activate Elementor to use this plugin.', 'hw-ele-woo-dynamic') .
+            esc_html__('Enable the Elementor plugin to use the Elementor integration, or turn off Enable Elementor in Dynamic Elements.', 'hw-ele-woo-dynamic') .
             '</p></div>';
     }
 

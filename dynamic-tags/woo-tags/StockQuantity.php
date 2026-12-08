@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 
 class StockQuantity extends Tag {
@@ -22,7 +20,7 @@ class StockQuantity extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY, Module::NUMBER_CATEGORY];
+        return ['text', 'number'];
     }
 
     protected function register_controls() {
@@ -30,7 +28,7 @@ class StockQuantity extends Tag {
     }
 
     public function render() {
-        $product = wc_get_product(get_the_ID());
+        $product = $this->tag_product();
 
         if (!$product) {
             return;

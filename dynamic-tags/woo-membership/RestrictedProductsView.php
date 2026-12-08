@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags\Membership;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Memberships;
 class RestrictedProductsView extends Tag {
 
@@ -21,45 +19,45 @@ class RestrictedProductsView extends Tag {
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'product_viewing_restricted_purchase_required_message',
             [
                 'label' => esc_html__('Product Viewing Restricted (Purchase Required) Message', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => esc_html__('This product can only be viewed by members.', 'hw-ele-woo-dynamic'),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'product_viewing_restricted_membership_required_message',
             [
                 'label' => esc_html__('Product Viewing Restricted (Membership Required) Message', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => esc_html__('This product can only be viewed by members.', 'hw-ele-woo-dynamic'),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'product_purchasing_restricted_purchase_required_message',
             [
                 'label' => esc_html__('Product Buying Restricted (Purchase Required) Message', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => esc_html__('This product can only be purchased by members.', 'hw-ele-woo-dynamic'),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'product_purchasing_restricted_membership_required_message',
             [
                 'label' => esc_html__('Product Buying Restricted (Membership Required) Message', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::TEXTAREA,
+                'type' => 'textarea',
                 'default' => esc_html__('This product can only be purchased by members.', 'hw-ele-woo-dynamic'),
             ]
         );
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     public function render() {
@@ -68,8 +66,8 @@ class RestrictedProductsView extends Tag {
             return;
         }
 
-        $product_id = get_the_ID();
-        $settings = $this->get_settings_for_display();
+        $product_id = $this->tag_post_id();
+        $settings = $this->tag_display_settings();
 
         $viewing_restricted = wc_memberships_is_product_viewing_restricted($product_id);
         $purchasing_restricted = wc_memberships_is_product_purchasing_restricted($product_id);

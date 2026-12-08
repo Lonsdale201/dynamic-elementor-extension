@@ -2,8 +2,6 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Controls_Manager;
-use Elementor\Modules\DynamicTags\Module;
 
 class OrderID extends AbstractOrderTag
 {
@@ -19,16 +17,16 @@ class OrderID extends AbstractOrderTag
 
     public function get_categories()
     {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls()
     {
-        $this->add_control(
+        $this->tag_control(
             'linkable',
             [
                 'label' => esc_html__('Linkable', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => esc_html__('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => esc_html__('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -47,7 +45,7 @@ class OrderID extends AbstractOrderTag
         }
 
         $order_id = $order->get_id();
-        $settings = $this->get_settings_for_display();
+        $settings = $this->tag_display_settings();
         $is_linkable = isset($settings['linkable']) && 'yes' === $settings['linkable'];
 
         if ($is_linkable) {

@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 /**
  * CourseGroups Elementor Dynamic Tag
@@ -49,18 +47,18 @@ class CoursePartOfGroup extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     /**
      * Registers controls for the tag in the Elementor editor.
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'output_type',
             [
                 'label' => __( 'Output', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'all' => __( 'All Groups', 'hw-ele-woo-dynamic' ),
                     'latest' => __( 'Latest', 'hw-ele-woo-dynamic' ),
@@ -69,11 +67,11 @@ class CoursePartOfGroup extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'linkable',
             [
                 'label' => __( 'Linkable', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __( 'Yes', 'hw-ele-woo-dynamic' ),
                 'label_off' => __( 'No', 'hw-ele-woo-dynamic' ),
                 'return_value' => 'yes',
@@ -81,11 +79,11 @@ class CoursePartOfGroup extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'delimiter',
             [
                 'label' => __( 'Delimiter', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => ', ',
                 'description' => __( 'Set a delimiter for multiple group names. Leave empty for no delimiter.', 'hw-ele-woo-dynamic' ),
                 'condition' => [
@@ -99,7 +97,7 @@ class CoursePartOfGroup extends Tag {
      * Renders the names of groups the current course is part of.
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         // Ensure the post type is 'sfwd-courses' (LearnDash course)
         if ( 'sfwd-courses' !== get_post_type( $post ) ) {
@@ -108,7 +106,7 @@ class CoursePartOfGroup extends Tag {
         }
 
         $course_id = $post->ID;
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $output_type = $settings['output_type'];
         $linkable = $settings['linkable'] === 'yes';
         $delimiter = isset( $settings['delimiter'] ) ? $settings['delimiter'] : ', ';

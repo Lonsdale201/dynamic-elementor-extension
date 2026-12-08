@@ -5,8 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 /**
@@ -49,7 +48,7 @@ class CourseProgress extends Tag {
      * @return array
      */
     public function get_categories() {
-        return [ Module::NUMBER_CATEGORY ];
+        return [ 'number' ];
     }
 
     /**
@@ -61,7 +60,7 @@ class CourseProgress extends Tag {
      * @return void
      */
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         // Check if the current post type is a LearnDash course.
         if ( 'sfwd-courses' !== get_post_type( $post ) ) {

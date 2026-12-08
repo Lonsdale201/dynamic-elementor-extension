@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Data_Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\DataTag as Data_Tag;
 
 class ProductGallery extends Data_Tag {
 
@@ -21,25 +19,25 @@ class ProductGallery extends Data_Tag {
     }
 
     public function get_categories() {
-        return [ Module::IMAGE_CATEGORY ];
+        return [ 'image' ];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'image_index',
             [
                 'label' => __('Image Index', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::NUMBER,
+                'type' => 'number',
                 'default' => 0,
                 'description' => __('Set the index of the image in the gallery. 0 for the first image.', 'hw-ele-woo-dynamic'),
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'fallback_featured_image',
             [
                 'label' => __('Fallback to Featured Image', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
                 'return_value' => 'yes',
@@ -50,17 +48,17 @@ class ProductGallery extends Data_Tag {
     }
 
     public function get_value( array $options = [] ) {
-        $product = wc_get_product();
+        $product = $this->tag_product();
 
         if (!$product) {
             return [];
         }
 
         $attachment_ids = $product->get_gallery_image_ids();
-        $image_index = $this->get_settings('image_index');
+        $image_index = $this->tag_settings('image_index');
 
         if (empty($attachment_ids) || !isset($attachment_ids[$image_index])) {
-            if ($this->get_settings('fallback_featured_image') === 'yes') {
+            if ($this->tag_settings('fallback_featured_image') === 'yes') {
                 $featured_image_id = $product->get_image_id();
                 if ($featured_image_id) {
                     return [

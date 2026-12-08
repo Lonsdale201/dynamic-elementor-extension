@@ -2,9 +2,7 @@
 
 namespace HelloWP\HWEleWooDynamic\WooTags;
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use WC_Product;
 use WC_Tax;
 
@@ -23,15 +21,15 @@ class AdvancedPrice extends Tag {
     }
 
     public function get_categories() {
-        return [Module::TEXT_CATEGORY];
+        return ['text'];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'show_tax_info',
             [
                 'label' => __('Show Tax Information', 'hw-ele-woo-dynamic'),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'label_on' => __('Yes', 'hw-ele-woo-dynamic'),
                 'label_off' => __('No', 'hw-ele-woo-dynamic'),
                 'default' => '',
@@ -41,14 +39,14 @@ class AdvancedPrice extends Tag {
     }
 
     public function render() {
-        $product = wc_get_product(get_the_ID());
+        $product = $this->tag_product();
 
         if (!$product) {
             return;
         }
 
         $price_html = $product->get_price_html();
-        $show_tax_info = $this->get_settings('show_tax_info');
+        $show_tax_info = $this->tag_settings('show_tax_info');
 
         // Show the regular price HTML
         echo wp_kses_post($price_html);

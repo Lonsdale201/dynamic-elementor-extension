@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\LDQuery;
 
 class CourseContent extends Tag {
@@ -25,25 +23,25 @@ class CourseContent extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY ];
+        return [ 'text' ];
     }
 
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'visibility',
             [
                 'label' => __( 'Visibility', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => LDQuery::get_visibility_options(),
                 'default' => 'everyone',
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'output_format',
             [
                 'label' => __( 'Output Format', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SELECT,
+                'type' => 'select',
                 'options' => [
                     'default' => __( 'Default', 'hw-ele-woo-dynamic' ),
                     'filtered' => __( 'Filtered', 'hw-ele-woo-dynamic' ),
@@ -53,20 +51,20 @@ class CourseContent extends Tag {
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'text_trim',
             [
                 'label' => __( 'Text Words Trim', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::SWITCHER,
+                'type' => 'switcher',
                 'default' => 'no',
             ]
         );
 
-        $this->add_control(
+        $this->tag_control(
             'trim_count',
             [
                 'label' => __( 'Number of Words', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::NUMBER,
+                'type' => 'number',
                 'default' => 50,
                 'condition' => [
                     'text_trim' => 'yes',
@@ -75,7 +73,7 @@ class CourseContent extends Tag {
         );
     }
     public function render() {
-        global $post;
+        $post = $this->tag_post();
 
         if ('sfwd-courses' !== get_post_type($post)) {
             echo '';
@@ -85,7 +83,7 @@ class CourseContent extends Tag {
         $course_id = $post->ID;
         $user_id = get_current_user_id();
 
-        $settings = $this->get_settings();
+        $settings = $this->tag_settings();
         $visibility = $settings['visibility'];
         $output_format = $settings['output_format'];
         $text_trim = $settings['text_trim'];

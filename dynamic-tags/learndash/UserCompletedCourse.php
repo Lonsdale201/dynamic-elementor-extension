@@ -5,9 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly.
 }
 
-use Elementor\Core\DynamicTags\Tag;
-use Elementor\Modules\DynamicTags\Module;
-use Elementor\Controls_Manager;
+use HelloWP\HWEleWooDynamic\Modules\Tags\TextTag as Tag;
 
 /**
  * UserCompletedCourse Elementor Dynamic Tag
@@ -29,18 +27,18 @@ class UserCompletedCourse extends Tag {
     }
 
     public function get_categories() {
-        return [ Module::TEXT_CATEGORY, Module::NUMBER_CATEGORY ];
+        return [ 'text', 'number' ];
     }
 
     /**
      * Register controls for Elementor editor.
      */
     protected function register_controls() {
-        $this->add_control(
+        $this->tag_control(
             'no_courses_text',
             [
                 'label' => __( 'Text if No Courses', 'hw-ele-woo-dynamic' ),
-                'type' => Controls_Manager::TEXT,
+                'type' => 'text',
                 'default' => '',
                 'description' => __( 'Text to display if user has no completed courses', 'hw-ele-woo-dynamic' ),
             ]
@@ -75,7 +73,7 @@ class UserCompletedCourse extends Tag {
         if ( $completed_courses_count > 0 ) {
             echo esc_html( $completed_courses_count );
         } else {
-            echo esc_html( $this->get_settings( 'no_courses_text' ) );
+            echo esc_html( $this->tag_settings( 'no_courses_text' ) );
         }
     }
     
