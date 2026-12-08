@@ -3,14 +3,14 @@ namespace HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic;
 
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
-use Elementor\Widget_Base;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
 use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class DynamicTextEditorWidget extends Widget_Base {
+class DynamicTextEditorWidget extends ToggleableWidget {
 
 	public function get_name(): string {
 		return 'dynamic-text-editor';

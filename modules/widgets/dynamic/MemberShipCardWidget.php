@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-use Elementor\Widget_Base;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Background;
@@ -13,7 +13,7 @@ use Elementor\Group_Control_Typography;
 use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
 use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
 
-class MemberShipCardWidget extends Widget_Base {
+class MemberShipCardWidget extends ToggleableWidget {
 
     public function get_name() {
         return 'membership_cards';

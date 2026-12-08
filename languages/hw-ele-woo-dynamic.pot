@@ -3926,3 +3926,39 @@ msgstr ""
 #: templates/admin-resources.php:218
 msgid "Access Memberships can now include Free Trial memberships in JetEngine visibility rules."
 msgstr ""
+
+#: modules/DynamicSettings.php:102
+msgid "Elementor widgets"
+msgstr ""
+
+#: assets/settings.js:73
+msgid "Widgets"
+msgstr ""
+
+#: modules/DynamicSettings.php:103
+msgid "Turn off a widget to hide it from the widget panel and on pages that use it. Turn it back on to display its saved content again."
+msgstr ""
+
+#: modules/widgets/WidgetManager.php:70
+msgid "Requires WooCommerce Memberships."
+msgstr ""
+
+#: modules/widgets/WidgetManager.php:76
+msgid "Requires WooCommerce."
+msgstr ""
+
+#: modules/widgets/WidgetManager.php:80
+msgid "Dynamic Add to Calendar"
+msgstr ""
+
+#: modules/widgets/WidgetManager.php:84
+msgid "Dynamic Opening Hours"
+msgstr ""
+
+#: modules/widgets/WidgetManager.php:88
+msgid "Dynamic Text Editor"
+msgstr ""
+
+#: templates/admin-resources.php:218
+msgid "Manage individual Elementor widgets in the new Widgets tab. All widgets are enabled by default."
+msgstr ""

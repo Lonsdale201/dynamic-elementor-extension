@@ -12,7 +12,9 @@ final class SettingsStore {
 
     public static function read() {
         $options = get_option( self::OPTION, [] );
-        if ( ! is_array( $options ) || ( isset( $options['enabled_tags'] ) && ! is_array( $options['enabled_tags'] ) ) ) {
+        if ( ! is_array( $options )
+            || ( isset( $options['enabled_tags'] ) && ! is_array( $options['enabled_tags'] ) )
+            || ( isset( $options['disabled_widgets'] ) && ! is_array( $options['disabled_widgets'] ) ) ) {
             return new \WP_Error( 'dee_invalid_option', __( 'The stored settings could not be read.', 'hw-ele-woo-dynamic' ), [ 'status' => 409 ] );
         }
         return $options;
@@ -44,6 +46,9 @@ final class SettingsStore {
             }
             if ( $next !== $original && ! update_option( self::OPTION, $next ) && get_option( self::OPTION ) !== $next ) {
                 return new \WP_Error( 'dee_save_failed', __( 'WordPress could not save the settings.', 'hw-ele-woo-dynamic' ), [ 'status' => 500 ] );
+            }
+            if ( ( $original['disabled_widgets'] ?? [] ) != ( $next['disabled_widgets'] ?? [] ) ) {
+                Widgets\WidgetManager::clear_widget_cache();
             }
             return true;
         } finally {

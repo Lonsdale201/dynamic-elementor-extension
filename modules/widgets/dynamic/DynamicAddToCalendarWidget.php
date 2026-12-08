@@ -8,9 +8,9 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
-use Elementor\Widget_Base;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
 
-class DynamicAddToCalendarWidget extends Widget_Base {
+class DynamicAddToCalendarWidget extends ToggleableWidget {
 
     public function get_name(): string {
         return 'dynamic_add_to_calendar';

@@ -1,7 +1,7 @@
 <?php
 namespace HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic;
 
-use Elementor\Widget_Base;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
@@ -10,7 +10,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Repeater;
 use ElementorPro\Modules\QueryControl\Module as QueryControlModule;
 
-class DynamicAddToCartWidget extends Widget_Base {
+class DynamicAddToCartWidget extends ToggleableWidget {
 
     public function get_name(): string {
         return 'dynamic_add_to_cart';

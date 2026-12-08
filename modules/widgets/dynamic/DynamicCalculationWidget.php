@@ -8,7 +8,7 @@
 namespace HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic;
 
 
-use Elementor\Widget_Base;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
 use Elementor\Controls_Manager;
 use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
 
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-class DynamicCalculationWidget extends Widget_Base {
+class DynamicCalculationWidget extends ToggleableWidget {
 
     public function get_name(): string {
         return 'dynamic-calculation';

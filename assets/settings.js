@@ -8,6 +8,7 @@
     const path = '/dynamic-elements/v1/settings';
 
     function integration( section ) {
+        if ( section === 'widgets' ) return 'widgets';
         if ( section === 'global_tags' ) return 'wordpress';
         if ( section.startsWith( 'ld_' ) || section === 'wp_bar_learndash_informations' ) return 'learndash';
         return 'woocommerce';
@@ -22,7 +23,7 @@
                 el( 'div', { className: 'dee-controls' }, controls.map( ( [ key, field ] ) => {
                     const props = { key, label: field.label, disabled: saving, onChange: ( value ) => onChange( key, value ) };
                     return field.type === 'toggle'
-                        ? el( ToggleControl, { ...props, checked: values[ key ], __nextHasNoMarginBottom: true } )
+                        ? el( ToggleControl, { ...props, checked: values[ key ], help: field.help || undefined, __nextHasNoMarginBottom: true } )
                         : el( TextareaControl, { ...props, 'aria-describedby': 'dee-help-' + id, rows: 5, value: values[ key ], __nextHasNoMarginBottom: true } );
                 } ) )
             )
@@ -69,6 +70,7 @@
         const sections = Object.entries( screen.sections );
         const tabs = [
             { name: 'wordpress', title: 'WordPress' },
+            { name: 'widgets', title: __( 'Widgets', 'hw-ele-woo-dynamic' ) },
             { name: 'woocommerce', title: 'WooCommerce' },
             { name: 'learndash', title: 'LearnDash' },
         ].filter( ( tab ) => sections.some( ( [ id ] ) => integration( id ) === tab.name ) );

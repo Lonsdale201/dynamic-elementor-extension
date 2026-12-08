@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use HelloWP\HWEleWooDynamic\Modules\Helpers\Dependencies;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\WidgetManager;
 
 /**
  * Class DynamicSettings
@@ -97,6 +98,10 @@ class DynamicSettings {
      */
     private function get_sections() {
         return [
+            'widgets' => [
+                'title'       => __( 'Elementor widgets', 'hw-ele-woo-dynamic' ),
+                'description' => __( 'Turn off a widget to hide it from the widget panel and on pages that use it. Turn it back on to display its saved content again.', 'hw-ele-woo-dynamic' ),
+            ],
             'global_tags' => [
                 'title'       => __( 'Global dynamic tags', 'hw-ele-woo-dynamic' ),
                 'description' => __( 'Settings that apply globally across the site.', 'hw-ele-woo-dynamic' ),
@@ -391,6 +396,14 @@ class DynamicSettings {
 
     private function get_fields() {
         $fields = [];
+        foreach ( WidgetManager::get_catalog() as $name => $widget ) {
+            $fields[ $name ] = [
+                'section' => 'widgets',
+                'type'    => 'toggle',
+                'label'   => $widget['label'],
+                'help'    => $widget['help'] ?? '',
+            ];
+        }
         foreach ( self::get_tags_config() as $section => $tags ) {
             if ( ! self::is_section_available( $section ) ) {
                 continue;
@@ -418,6 +431,10 @@ class DynamicSettings {
     private function get_values( $options, $fields ) {
         $values = [];
         foreach ( $fields as $key => $field ) {
+            if ( 'widgets' === $field['section'] ) {
+                $values[ $key ] = empty( $options['disabled_widgets'][ $key ] );
+                continue;
+            }
             $values[ $key ] = 'toggle' === $field['type']
                 ? ! empty( $options['enabled_tags'][ $key ] )
                 : (string) ( $options[ $key ] ?? '' );
@@ -480,6 +497,12 @@ class DynamicSettings {
             }
             if ( ! $toggle ) {
                 $next[ $key ] = wp_kses_post( $value );
+            } elseif ( 'widgets' === $fields[ $key ]['section'] ) {
+                if ( $value ) {
+                    unset( $next['disabled_widgets'][ $key ] );
+                } else {
+                    $next['disabled_widgets'][ $key ] = '1';
+                }
             } elseif ( $value ) {
                 $next['enabled_tags'][ $key ] = '1';
             } else {

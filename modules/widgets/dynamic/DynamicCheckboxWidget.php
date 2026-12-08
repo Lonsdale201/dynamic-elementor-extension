@@ -7,7 +7,7 @@
 
 namespace HelloWP\HWEleWooDynamic\Modules\Widgets\Dynamic;
 
-use Elementor\Widget_Base;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
 use Elementor\Controls_Manager;
 use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
 use WP_Post;
@@ -58,7 +58,7 @@ function hw_auto_close( string $open ): string {
 }
 
 /* ──────────  WIDGET  ────────── */
-class DynamicCheckboxWidget extends Widget_Base {
+class DynamicCheckboxWidget extends ToggleableWidget {
 
 	public function get_name(): string  { return 'dynamic-checkbox'; }
 	public function get_title(): string { return __( 'Dynamic Checkbox', 'hw-ele-woo-dynamic' ); }

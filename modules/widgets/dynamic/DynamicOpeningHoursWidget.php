@@ -9,10 +9,10 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Typography;
-use Elementor\Widget_Base;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\ToggleableWidget;
 use HelloWP\HWEleWooDynamic\Modules\Widgets\QuerySource;
 
-class DynamicOpeningHoursWidget extends Widget_Base {
+class DynamicOpeningHoursWidget extends ToggleableWidget {
 
     private const DAYS = [
         'monday'    => [ 'label_default' => 'Monday',    'order' => 1 ],

@@ -34,7 +34,8 @@ We've updated the full source codes of the plugin on github, so you can now alwa
 
 - Install and activate the plugin as you would any other WordPress plugin.
 - After activation open the **Dynamic Elements** menu in the WordPress admin. Here you can enable the dynamic tags you actually want to use. If a related integration (e.g. WooCommerce or LearnDash) is not active, the specific tag group simply will not appear.
-- Widgets, JetEngine Dynamic Visibility handlers, and macros are enabled automatically. If you do not need a widget, use Elementor’s built-in **Element Manager** to disable it.
+- All widgets are enabled by default. In **Dynamic Elements → Widgets**, you can turn individual widgets off or on. Disabled widgets are hidden in the editor and on pages that use them. Re-enabling a widget restores its saved content. The cart and membership widgets also require their respective WooCommerce plugins.
+- JetEngine Dynamic Visibility handlers and macros are enabled automatically.
 
 ---
 
@@ -370,6 +371,7 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 ### 2.4.6 (in development)
 
+- Added individual Elementor widget switches. Existing installations start with all widgets enabled.
 - Added an optional **Include Free Trial memberships** switch to the JetEngine **Access Memberships** condition. Existing conditions keep their active-only setting.
 - The Dynamic Elements menu now uses native WordPress React controls. Switch between integrations, review unsaved changes, and save or discard them.
 - Settings keep their existing storage format. Saving an edit preserves values belonging to inactive integrations and other untouched fields.

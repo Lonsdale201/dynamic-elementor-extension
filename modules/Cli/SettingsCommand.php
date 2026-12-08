@@ -3,6 +3,7 @@
 namespace HelloWP\HWEleWooDynamic\Modules\Cli;
 
 use HelloWP\HWEleWooDynamic\Modules\DynamicSettings;
+use HelloWP\HWEleWooDynamic\Modules\Widgets\WidgetManager;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -31,6 +32,7 @@ final class SettingsCommand {
      */
     public function export( array $args, array $assoc_args ): void {
         $settings = Support::get_settings();
+        $settings['disabled_widgets'] ??= [];
 
         $json = wp_json_encode( $settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
         if ( false === $json ) {
@@ -103,6 +105,21 @@ final class SettingsCommand {
         }
 
         $text_fields = 0;
+        if ( array_key_exists( 'disabled_widgets', $data ) ) {
+            if ( ! is_array( $data['disabled_widgets'] ) ) {
+                \WP_CLI::error( 'Expected disabled_widgets to be a map of widget names.' );
+            }
+            $known_widgets = WidgetManager::get_catalog();
+            $sanitized['disabled_widgets'] = [];
+            foreach ( $data['disabled_widgets'] as $name => $disabled ) {
+                if ( ! isset( $known_widgets[ $name ] ) || ! in_array( $disabled, [ '1', 1, true, '0', 0, false ], true ) ) {
+                    \WP_CLI::error( 'Unknown widget name or invalid disabled_widgets value.' );
+                }
+                if ( in_array( $disabled, [ '1', 1, true ], true ) ) {
+                    $sanitized['disabled_widgets'][ $name ] = '1';
+                }
+            }
+        }
         foreach ( DynamicSettings::get_text_field_keys() as $field ) {
             if ( isset( $data[ $field ] ) ) {
                 $sanitized[ $field ] = wp_kses_post( (string) $data[ $field ] );
