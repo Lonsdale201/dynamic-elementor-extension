@@ -30,22 +30,67 @@
         );
     }
 
-    function ResourceCard( { section } ) {
-        return el( Card, { className: 'dee-card', as: 'section' }, el( CardBody, null,
-            el( 'h2', null, section.title ),
-            el( 'ul', { className: 'dee-resource-list' }, section.items.map( ( item ) => {
-                const links = item.links || [];
-                const linkedTitle = links[ 0 ] && links[ 0 ].text === item.label;
-                const extraLinks = linkedTitle ? links.slice( 1 ) : links;
-                return el( 'li', { key: item.label },
-                    linkedTitle ? el( 'a', { href: links[ 0 ].url }, item.label ) : el( 'strong', null, item.label ),
-                    typeof item.done === 'boolean' && el( 'span', { className: 'dee-status' },
-                        item.done ? __( 'Completed', 'hw-ele-woo-dynamic' ) : __( 'Planned', 'hw-ele-woo-dynamic' ) ),
-                    item.detail && el( 'p', null, item.detail ),
-                    extraLinks.map( ( link ) => el( 'a', { key: link.url + link.text, href: link.url, className: 'dee-resource-link' }, link.text ) )
-                );
-            } ) )
+    function resourceIcon( name ) {
+        return el( 'span', { className: 'dashicons dashicons-' + name, 'aria-hidden': true } );
+    }
+
+    function ResourceSection( { title, className, children } ) {
+        return el( Card, { as: 'section', className: 'dee-resource-section ' + className }, el( CardBody, null,
+            el( 'h2', null, title ), children
         ) );
+    }
+
+    function Resources( { resources } ) {
+        const { plugin, integrations, roadmap, projects, contact } = resources;
+        const guide = plugin.items.find( ( item ) => item.featured );
+        return el( 'div', { className: 'dee-resources' },
+            guide && el( 'section', { className: 'dee-guide' },
+                resourceIcon( 'book-alt' ),
+                el( 'h2', null, guide.label ),
+                el( 'p', null, guide.detail ),
+                el( Button, { href: guide.links[ 0 ].url, variant: 'secondary' }, guide.links[ 0 ].text )
+            ),
+            el( ResourceSection, { title: plugin.title, className: 'dee-project-links' },
+                el( 'ul', null, plugin.items.filter( ( item ) => ! item.featured ).map( ( item ) =>
+                    el( 'li', { key: item.links[ 0 ].url }, el( 'a', { href: item.links[ 0 ].url },
+                        resourceIcon( item.icon ), item.label, resourceIcon( 'arrow-right-alt' )
+                    ) )
+                ) )
+            ),
+            el( ResourceSection, { title: integrations.title, className: 'dee-integrations' },
+                el( 'ul', null, integrations.items.map( ( item ) =>
+                    el( 'li', { key: item.links[ 0 ].url }, el( 'a', { href: item.links[ 0 ].url }, item.label ) )
+                ) )
+            ),
+            el( ResourceSection, { title: roadmap.title, className: 'dee-roadmap' },
+                [ false, true ].map( ( done ) => el( 'details', { key: String( done ), open: ! done },
+                    el( 'summary', null, done ? __( 'Completed', 'hw-ele-woo-dynamic' ) : __( 'Planned', 'hw-ele-woo-dynamic' ) ),
+                    el( 'ul', null, roadmap.items.filter( ( item ) => item.done === done ).map( ( item ) =>
+                        el( 'li', { key: item.label }, item.label )
+                    ) )
+                ) )
+            ),
+            el( ResourceSection, { title: projects.title, className: 'dee-projects' },
+                el( 'ul', null, projects.items.map( ( item ) => {
+                    const [ primary, ...others ] = item.links;
+                    return el( 'li', { key: primary.url },
+                        el( 'h3', null, el( 'a', { href: primary.url }, item.label ) ),
+                        el( 'p', null, item.detail ),
+                        others.filter( ( link ) => link.url !== primary.url ).map( ( link ) =>
+                            el( 'a', { key: link.url, href: link.url }, link.text,
+                                el( 'span', { className: 'screen-reader-text' }, ' (' + item.label + ')' ) )
+                        )
+                    );
+                } ) )
+            ),
+            el( ResourceSection, { title: contact.title, className: 'dee-contact' },
+                el( 'dl', null, contact.items.map( ( item ) => el( 'div', { key: item.label },
+                    el( 'dt', null, item.label ),
+                    el( 'dd', null, item.links ? item.links.map( ( link ) =>
+                        el( 'a', { key: link.url, href: link.url }, link.text ) ) : item.detail )
+                ) ) )
+            )
+        );
     }
 
     function Changelog( { entries } ) {
@@ -114,8 +159,10 @@
             focusTab();
         }
 
-        async function save() {
+        async function save( event ) {
             if ( pending.current || ! dirty ) return;
+            const saveButton = event.currentTarget;
+            const hadFocus = document.activeElement === saveButton;
             pending.current = true;
             setSaving( true );
             setNotice( null );
@@ -123,6 +170,11 @@
             changed.forEach( ( key ) => { changes[ key ] = { from: baseline[ key ], to: draft[ key ] }; } );
             try {
                 const saved = await wp.apiFetch( { path, method: 'PUT', data: { changes } } );
+                // The clean Resources view hides the toolbar. Keep keyboard users in the active tab.
+                if ( hadFocus && document.querySelector( '#dee-settings-root .dee-resources' ) &&
+                    ( document.activeElement === saveButton || document.activeElement === document.body ) ) {
+                    focusTab();
+                }
                 setScreen( saved );
                 setBaseline( saved.values );
                 setDraft( saved.values );
@@ -158,10 +210,7 @@
         return el( wp.element.Fragment, null,
             el( TabPanel, { tabs, initialTabName, onSelect: selectTab, className: 'dee-tabs' }, ( tab ) => {
                 if ( tab.name === 'changelog' ) return el( Changelog, { entries: screen.resources.changelog.items } );
-                if ( tab.name === 'resources' ) return el( 'div', { className: 'dee-resources' },
-                    Object.entries( screen.resources ).filter( ( [ id ] ) => id !== 'changelog' )
-                        .map( ( [ id, section ] ) => el( ResourceCard, { key: id, section } ) )
-                );
+                if ( tab.name === 'resources' ) return el( Resources, { resources: screen.resources } );
                 return sections.filter( ( [ id ] ) => integration( id ) === tab.name )
                     .map( ( [ id, section ] ) => el( SettingsSection, {
                         key: id, id, section, fields: screen.fields, values: draft, onChange: edit, saving
@@ -173,7 +222,7 @@
                     { label: __( 'Use saved value', 'hw-ele-woo-dynamic' ), onClick: () => resolveConflict( true ) }
                 ] : undefined
             }, notice.text ),
-            el( 'div', { className: 'dee-actions' },
+            el( 'div', { className: dirty ? 'dee-actions' : 'dee-actions is-clean' },
                 el( 'span', { role: 'status' }, dirty ? __( 'Unsaved changes', 'hw-ele-woo-dynamic' ) : '' ),
                 dirty && el( Button, { variant: 'tertiary', disabled: saving, onClick: discard },
                     __( 'Discard changes', 'hw-ele-woo-dynamic' ) ),

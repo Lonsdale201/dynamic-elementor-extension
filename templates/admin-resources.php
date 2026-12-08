@@ -33,28 +33,33 @@ return [
         ],
     ],
     'plugin' => [
-        'title' => __( 'Plugin Info', 'hw-ele-woo-dynamic' ),
+        'title' => __( 'Project links', 'hw-ele-woo-dynamic' ),
         'items' => [
             [
-                'label' => __( 'GitHub Plugin Page', 'hw-ele-woo-dynamic' ),
+                'label' => __( 'Source repository', 'hw-ele-woo-dynamic' ),
+                'icon'  => 'editor-code',
                 'links' => [
                     [ 'text' => __( 'github.com/Lonsdale201/dynamic-elementor-extension', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/dynamic-elementor-extension' ],
                 ],
             ],
             [
-                'label' => __( 'Issues / Requests', 'hw-ele-woo-dynamic' ),
+                'label' => __( 'Report an issue or request a feature', 'hw-ele-woo-dynamic' ),
+                'icon'  => 'format-chat',
                 'links' => [
                     [ 'text' => __( 'GitHub Issues', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/dynamic-elementor-extension/issues' ],
                 ],
             ],
             [
-                'label' => __( 'Documentation page', 'hw-ele-woo-dynamic' ),
+                'label' => __( 'Documentation', 'hw-ele-woo-dynamic' ),
+                'featured' => true,
+                'detail' => __( 'Explore the guides for dynamic tags, widgets and visibility conditions.', 'hw-ele-woo-dynamic' ),
                 'links' => [
-                    [ 'text' => __( 'Documentation github page', 'hw-ele-woo-dynamic' ), 'url' => 'https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/' ],
+                    [ 'text' => __( 'Open documentation', 'hw-ele-woo-dynamic' ), 'url' => 'https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/' ],
                 ],
             ],
             [
-                'label' => __( 'Old Github Wiki', 'hw-ele-woo-dynamic' ),
+                'label' => __( 'Legacy wiki', 'hw-ele-woo-dynamic' ),
+                'icon'  => 'backup',
                 'links' => [
                     [ 'text' => __( 'Wiki / Start-here', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/dynamic-elementor-extension/wiki/Start-here' ],
                 ],
@@ -142,7 +147,7 @@ return [
                 'done' => true,
             ],
             [
-                'label' => __( 'Learndash compatibity', 'hw-ele-woo-dynamic' ),
+                'label' => __( 'LearnDash compatibility', 'hw-ele-woo-dynamic' ),
                 'done' => true,
             ],
             [
@@ -150,11 +155,11 @@ return [
                 'done' => true,
             ],
             [
-                'label' => __( 'TutorLMS', 'hw-ele-woo-dynamic' ),
+                'label' => __( 'Tutor LMS integration', 'hw-ele-woo-dynamic' ),
                 'done' => false,
             ],
             [
-                'label' => __( 'Woo Myaccount config', 'hw-ele-woo-dynamic' ),
+                'label' => __( 'WooCommerce My Account settings', 'hw-ele-woo-dynamic' ),
                 'done' => false,
             ],
             [
@@ -164,11 +169,11 @@ return [
         ],
     ],
     'projects' => [
-        'title' => __( 'My Other Useful Works', 'hw-ele-woo-dynamic' ),
+        'title' => __( 'Related projects', 'hw-ele-woo-dynamic' ),
         'items' => [
             [
                 'label' => __( 'WP Agent Skills', 'hw-ele-woo-dynamic' ),
-                'detail' => __( '(Not a plugin) More than 300 AI agent skills for more than 12 plugins.', 'hw-ele-woo-dynamic' ),
+                'detail' => __( 'More than 300 AI agent skills for over a dozen WordPress plugins.', 'hw-ele-woo-dynamic' ),
                 'links' => [
                     [ 'text' => __( 'WP Agent Skills', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/wp-agent-skills' ],
                     [ 'text' => __( 'View on GitHub', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/wp-agent-skills' ],
@@ -176,7 +181,7 @@ return [
             ],
             [
                 'label' => __( 'Better Route', 'hw-ele-woo-dynamic' ),
-                'detail' => __( '(PHP library, not a plugin) A PHP library for WordPress to build typed, validated REST APIs — fluent router, resource CRUD, auth / rate-limit / idempotency middleware and OpenAPI export. A dedicated AI agent skill set is available for it.', 'hw-ele-woo-dynamic' ),
+                'detail' => __( 'A PHP library for typed WordPress REST APIs, with routing, middleware, OpenAPI export and dedicated AI agent skills.', 'hw-ele-woo-dynamic' ),
                 'links' => [
                     [ 'text' => __( 'Better Route', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/better-route' ],
                     [ 'text' => __( 'GitHub', 'hw-ele-woo-dynamic' ), 'url' => 'https://github.com/Lonsdale201/better-route' ],

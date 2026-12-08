@@ -503,7 +503,7 @@ msgid "In Progress"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseStatus.php:108
-#: assets/settings.js:42
+#: assets/settings.js:67
 msgid "Completed"
 msgstr ""
 
@@ -635,8 +635,8 @@ msgid "Woo Extras User"
 msgstr ""
 
 #: dynamic-tags/TagManager.php:78
-#: templates/admin-resources.php:116
-#: templates/admin-resources.php:118
+#: templates/admin-resources.php:121
+#: templates/admin-resources.php:123
 msgid "LearnDash"
 msgstr ""
 
@@ -1322,14 +1322,14 @@ msgstr ""
 #: dynamic-tags/woo-tags/ProductDescription.php:35
 #: dynamic-tags/woo-tags/TaxonomyACFMeta.php:44
 #: modules/widgets/dynamic/MemberShipCardWidget.php:273
-#: assets/settings.js:132
+#: assets/settings.js:186
 msgid "Off"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductDescription.php:36
 #: dynamic-tags/woo-tags/TaxonomyACFMeta.php:45
 #: modules/widgets/dynamic/MemberShipCardWidget.php:272
-#: assets/settings.js:132
+#: assets/settings.js:186
 msgid "On"
 msgstr ""
 
@@ -3086,7 +3086,8 @@ msgid "Settings"
 msgstr ""
 
 #: plugin.php:164
-#: templates/admin-resources.php:183
+#: templates/admin-resources.php:53
+#: templates/admin-resources.php:188
 msgid "Documentation"
 msgstr ""
 
@@ -3115,7 +3116,7 @@ msgid "Dynamic Elements"
 msgstr ""
 
 #: modules/DynamicSettings.php:73
-#: assets/settings.js:196
+#: assets/settings.js:247
 msgid "Loading settings…"
 msgstr ""
 
@@ -3390,7 +3391,7 @@ msgid "lonsdale201"
 msgstr ""
 
 #: templates/admin-resources.php:22
-#: templates/admin-resources.php:182
+#: templates/admin-resources.php:187
 msgid "GitHub"
 msgstr ""
 
@@ -3406,516 +3407,468 @@ msgstr ""
 msgid "gist.github.com/Lonsdale201"
 msgstr ""
 
-#: templates/admin-resources.php:36
-msgid "Plugin Info"
-msgstr ""
-
-#: templates/admin-resources.php:39
-msgid "GitHub Plugin Page"
-msgstr ""
-
-#: templates/admin-resources.php:41
+#: templates/admin-resources.php:42
 msgid "github.com/Lonsdale201/dynamic-elementor-extension"
 msgstr ""
 
-#: templates/admin-resources.php:45
-msgid "Issues / Requests"
-msgstr ""
-
-#: templates/admin-resources.php:47
+#: templates/admin-resources.php:49
 msgid "GitHub Issues"
 msgstr ""
 
-#: templates/admin-resources.php:51
-msgid "Documentation page"
-msgstr ""
-
-#: templates/admin-resources.php:53
-msgid "Documentation github page"
-msgstr ""
-
-#: templates/admin-resources.php:57
-msgid "Old Github Wiki"
-msgstr ""
-
-#: templates/admin-resources.php:59
+#: templates/admin-resources.php:64
 msgid "Wiki / Start-here"
 msgstr ""
 
-#: templates/admin-resources.php:65
+#: templates/admin-resources.php:70
 msgid "Supported Plugins"
 msgstr ""
 
-#: templates/admin-resources.php:68
-#: templates/admin-resources.php:70
+#: templates/admin-resources.php:73
+#: templates/admin-resources.php:75
 msgid "Elementor"
 msgstr ""
 
-#: templates/admin-resources.php:74
-#: templates/admin-resources.php:76
+#: templates/admin-resources.php:79
+#: templates/admin-resources.php:81
 msgid "JetEngine"
 msgstr ""
 
-#: templates/admin-resources.php:80
-#: templates/admin-resources.php:82
+#: templates/admin-resources.php:85
+#: templates/admin-resources.php:87
 msgid "WooCommerce"
 msgstr ""
 
-#: templates/admin-resources.php:86
-#: templates/admin-resources.php:88
+#: templates/admin-resources.php:91
+#: templates/admin-resources.php:93
 msgid "WooCommerce Membership"
 msgstr ""
 
-#: templates/admin-resources.php:92
-#: templates/admin-resources.php:94
+#: templates/admin-resources.php:97
+#: templates/admin-resources.php:99
 msgid "WooCommerce Subscriptions"
 msgstr ""
 
-#: templates/admin-resources.php:98
-#: templates/admin-resources.php:100
+#: templates/admin-resources.php:103
+#: templates/admin-resources.php:105
 msgid "WooCommerce Name Your Price"
 msgstr ""
 
-#: templates/admin-resources.php:104
-#: templates/admin-resources.php:106
+#: templates/admin-resources.php:109
+#: templates/admin-resources.php:111
 msgid "Tab Manager for WooCommerce (by Skyverge)"
 msgstr ""
 
-#: templates/admin-resources.php:110
-#: templates/admin-resources.php:112
+#: templates/admin-resources.php:115
+#: templates/admin-resources.php:117
 msgid "Product Bundles for WooCommerce"
 msgstr ""
 
-#: templates/admin-resources.php:122
-#: templates/admin-resources.php:124
+#: templates/admin-resources.php:127
+#: templates/admin-resources.php:129
 msgid "Memberpress"
 msgstr ""
 
-#: templates/admin-resources.php:130
+#: templates/admin-resources.php:135
 msgid "Roadmap"
 msgstr ""
 
-#: templates/admin-resources.php:133
-#: templates/admin-resources.php:332
+#: templates/admin-resources.php:138
+#: templates/admin-resources.php:339
 msgid "Removed the WooCommerce dependency"
 msgstr ""
 
-#: templates/admin-resources.php:137
+#: templates/admin-resources.php:142
 msgid "Migrated the previously created plugin functions: Elementor Extra Theme Conditions"
 msgstr ""
 
-#: templates/admin-resources.php:141
+#: templates/admin-resources.php:146
 msgid "Woo Membership and subscriptions dynamic tags / functions"
 msgstr ""
 
-#: templates/admin-resources.php:145
-msgid "Learndash compatibity"
-msgstr ""
-
-#: templates/admin-resources.php:149
+#: templates/admin-resources.php:154
 msgid "New Widgets"
 msgstr ""
 
-#: templates/admin-resources.php:153
-msgid "TutorLMS"
-msgstr ""
-
-#: templates/admin-resources.php:157
-msgid "Woo Myaccount config"
-msgstr ""
-
-#: templates/admin-resources.php:161
+#: templates/admin-resources.php:166
 msgid "New JetEngine custom callbacks"
 msgstr ""
 
-#: templates/admin-resources.php:167
-msgid "My Other Useful Works"
-msgstr ""
-
-#: templates/admin-resources.php:170
-#: templates/admin-resources.php:173
+#: templates/admin-resources.php:175
+#: templates/admin-resources.php:178
 msgid "WP Agent Skills"
 msgstr ""
 
-#: templates/admin-resources.php:171
-msgid "(Not a plugin) More than 300 AI agent skills for more than 12 plugins."
-msgstr ""
-
-#: templates/admin-resources.php:174
+#: templates/admin-resources.php:179
 msgid "View on GitHub"
 msgstr ""
 
-#: templates/admin-resources.php:178
-#: templates/admin-resources.php:181
+#: templates/admin-resources.php:183
+#: templates/admin-resources.php:186
 msgid "Better Route"
 msgstr ""
 
-#: templates/admin-resources.php:179
-msgid "(PHP library, not a plugin) A PHP library for WordPress to build typed, validated REST APIs — fluent router, resource CRUD, auth / rate-limit / idempotency middleware and OpenAPI export. A dedicated AI agent skill set is available for it."
-msgstr ""
-
-#: templates/admin-resources.php:187
-#: templates/admin-resources.php:190
+#: templates/admin-resources.php:192
+#: templates/admin-resources.php:195
 msgid "FluentCRM Subscriptions for JetFormBuilder"
 msgstr ""
 
-#: templates/admin-resources.php:188
+#: templates/admin-resources.php:193
 msgid "Adds subscription functionality to FluentCRM through JetFormBuilder forms."
 msgstr ""
 
-#: templates/admin-resources.php:191
-#: templates/admin-resources.php:199
-#: templates/admin-resources.php:207
+#: templates/admin-resources.php:196
+#: templates/admin-resources.php:204
+#: templates/admin-resources.php:212
 msgid "Download Link"
 msgstr ""
 
-#: templates/admin-resources.php:195
-#: templates/admin-resources.php:198
+#: templates/admin-resources.php:200
+#: templates/admin-resources.php:203
 msgid "AI for JetFormBuilder"
 msgstr ""
 
-#: templates/admin-resources.php:196
+#: templates/admin-resources.php:201
 msgid "Add AI-powered actions to JetFormBuilder — process form submissions with an AI service."
 msgstr ""
 
-#: templates/admin-resources.php:203
-#: templates/admin-resources.php:206
+#: templates/admin-resources.php:208
+#: templates/admin-resources.php:211
 msgid "Google Sheet for JetFormBuilder"
 msgstr ""
 
-#: templates/admin-resources.php:204
+#: templates/admin-resources.php:209
 msgid "Send JetFormBuilder form submissions straight to Google Sheets."
 msgstr ""
 
-#: templates/admin-resources.php:213
-#: assets/settings.js:52
-#: assets/settings.js:77
+#: templates/admin-resources.php:218
+#: assets/settings.js:98
+#: assets/settings.js:124
 msgid "Changelog"
 msgstr ""
 
-#: templates/admin-resources.php:216
+#: templates/admin-resources.php:221
 msgid "Version 2.4.6 (in development)"
 msgstr ""
 
-#: templates/admin-resources.php:218
+#: templates/admin-resources.php:225
 msgid "The Dynamic Elements menu now uses native WordPress controls and saves only the fields you change."
 msgstr ""
 
-#: templates/admin-resources.php:219
+#: templates/admin-resources.php:226
 msgid "Existing settings are retained, including settings for inactive integrations."
 msgstr ""
 
-#: templates/admin-resources.php:220
+#: templates/admin-resources.php:227
 msgid "Fixed duplicate Elementor widget registration during initialization."
 msgstr ""
 
-#: templates/admin-resources.php:224
+#: templates/admin-resources.php:231
 msgid "Version 2.4.5.3 - 2026.06.17"
 msgstr ""
 
-#: templates/admin-resources.php:226
+#: templates/admin-resources.php:233
 msgid "New: WP-CLI support — manage the plugin from the terminal via `wp dynamic-ext` (status diagnostics, enable / disable dynamic tags, export / import settings)."
 msgstr ""
 
-#: templates/admin-resources.php:227
+#: templates/admin-resources.php:234
 msgid "WC Order HPOS Query Builder: new Include / Exclude Brands filters, and a Shipping Methods filter in the General tab."
 msgstr ""
 
-#: templates/admin-resources.php:228
+#: templates/admin-resources.php:235
 msgid "Improved dynamic tag registration (migrated to Elementor’s modern dynamic_tags/register API)."
 msgstr ""
 
-#: templates/admin-resources.php:232
+#: templates/admin-resources.php:239
 msgid "Version 2.4.5.2 - 2026.04.10"
 msgstr ""
 
-#: templates/admin-resources.php:234
+#: templates/admin-resources.php:241
 msgid "Cart Values and Cart Tax Values dynamic tags now refresh via AJAX on cart events (no page reload needed)."
 msgstr ""
 
-#: templates/admin-resources.php:235
+#: templates/admin-resources.php:242
 msgid "New JetEngine Dynamic Visibility condition: Purchased Products (WooCommerce) — checks if the current user has purchased any of the selected products."
 msgstr ""
 
-#: templates/admin-resources.php:236
+#: templates/admin-resources.php:243
 msgid "New JetEngine Dynamic Visibility condition: Has Selected Subscription Active (Woo Subscriptions) — checks if the user has an active subscription for the selected products."
 msgstr ""
 
-#: templates/admin-resources.php:237
+#: templates/admin-resources.php:244
 msgid "Free Shipping Amount tag: new Advanced Mode with {freeamount} and {remainingamount} macros, and AJAX refresh support."
 msgstr ""
 
-#: templates/admin-resources.php:238
+#: templates/admin-resources.php:245
 msgid "WC Order HPOS Query Builder: added Include/Exclude Categories filters and macro support for all include/exclude fields."
 msgstr ""
 
-#: templates/admin-resources.php:242
+#: templates/admin-resources.php:249
 msgid "Version 2.4.5 - 2025.12.08"
 msgstr ""
 
-#: templates/admin-resources.php:244
+#: templates/admin-resources.php:251
 msgid "New Widget: Dynamic text editor"
 msgstr ""
 
-#: templates/admin-resources.php:245
+#: templates/admin-resources.php:252
 msgid "Fixed a bug that occurred when Elementor Pro was not installed, causing an infinite editor loading error."
 msgstr ""
 
-#: templates/admin-resources.php:249
+#: templates/admin-resources.php:256
 msgid "Version 2.4.4.2 - 2025.11.06"
 msgstr ""
 
-#: templates/admin-resources.php:251
+#: templates/admin-resources.php:258
 msgid "New Auto Apply skeleton loader for Lisitng grid"
 msgstr ""
 
-#: templates/admin-resources.php:252
+#: templates/admin-resources.php:259
 msgid "Now handle class additions more efficiently and have expanded the list of supported widgets with specific skeleton displays."
 msgstr ""
 
-#: templates/admin-resources.php:253
+#: templates/admin-resources.php:260
 msgid "FIxed how listing grid IDs are handled when using skeletons, and having multiple listing grids on the same page no longer causes issues."
 msgstr ""
 
-#: templates/admin-resources.php:254
+#: templates/admin-resources.php:261
 msgid "Advanced stock, and Stock Quantity extra dynamic tag received additions."
 msgstr ""
 
-#: templates/admin-resources.php:258
+#: templates/admin-resources.php:265
 msgid "Version 2.4.4.1 - 2025.11.05"
 msgstr ""
 
-#: templates/admin-resources.php:260
+#: templates/admin-resources.php:267
 msgid "Added new options for the Skeleton loader"
 msgstr ""
 
-#: templates/admin-resources.php:261
+#: templates/admin-resources.php:268
 msgid "Disabled the standard Lisitng grid opacity effect if skeleton systems are used with loadmore and infinitescroll"
 msgstr ""
 
-#: templates/admin-resources.php:265
+#: templates/admin-resources.php:272
 msgid "Version 2.4.4 - 2025.11.04"
 msgstr ""
 
-#: templates/admin-resources.php:267
+#: templates/admin-resources.php:274
 msgid "JetEngine Listing Grid: full skeleton loading mechanism implemented with support for JetSmartFilters, pagination, load more, and infinite scroll."
 msgstr ""
 
-#: templates/admin-resources.php:268
+#: templates/admin-resources.php:275
 msgid "Added a new Dynamic Tag: Post Content."
 msgstr ""
 
-#: templates/admin-resources.php:269
+#: templates/admin-resources.php:276
 msgid "Added a new Query Filter for JetEngine Query Builder (Woo HPOS): include or exclude products based on their presence in an order."
 msgstr ""
 
-#: templates/admin-resources.php:273
+#: templates/admin-resources.php:280
 msgid "Version 2.4.3 - 2025.10.28"
 msgstr ""
 
-#: templates/admin-resources.php:275
+#: templates/admin-resources.php:282
 msgid "JetEngine Query Builder: new WC Order HPOS Query Type with payment-method filtering and improved date handling."
 msgstr ""
 
-#: templates/admin-resources.php:276
+#: templates/admin-resources.php:283
 msgid "Added WooCommerce order dynamic tags for JetEngine listings: Order ID (linkable), Order Date, Order Status, Order Link, Total Price, Order Items Count, Ordered Items (enhanced variation output), Order Customer, Order Payment Method."
 msgstr ""
 
-#: templates/admin-resources.php:280
+#: templates/admin-resources.php:287
 msgid "Version 2.4.2.1 - 2025.10.10"
 msgstr ""
 
-#: templates/admin-resources.php:282
+#: templates/admin-resources.php:289
 msgid "Fixed the Author archive Elementor template condition issue."
 msgstr ""
 
-#: templates/admin-resources.php:286
+#: templates/admin-resources.php:293
 msgid "Version 2.4.2 - 2025.10.09"
 msgstr ""
 
-#: templates/admin-resources.php:288
+#: templates/admin-resources.php:295
 msgid "Added two new LearnDash JetEngine Dynamic Visibility conditions: Lessons Completed and Quizzes Completed."
 msgstr ""
 
-#: templates/admin-resources.php:289
+#: templates/admin-resources.php:296
 msgid "Fixed text-domain loading to support WordPress 6.7+ locale handling changes."
 msgstr ""
 
-#: templates/admin-resources.php:290
+#: templates/admin-resources.php:297
 msgid "Added a new global Elementor dynamic tag Author URL."
 msgstr ""
 
-#: templates/admin-resources.php:291
+#: templates/admin-resources.php:298
 msgid "Membership card widget now offers a “Linkable Card” option and uses localized WooCommerce Membership status labels."
 msgstr ""
 
-#: templates/admin-resources.php:292
+#: templates/admin-resources.php:299
 msgid "Introduced a new Dynamic Add to Calendar widget."
 msgstr ""
 
-#: templates/admin-resources.php:293
+#: templates/admin-resources.php:300
 msgid "Current User Role JetEngine macro now returns all roles assigned to the user."
 msgstr ""
 
-#: templates/admin-resources.php:294
+#: templates/admin-resources.php:301
 msgid "Added the Dynamic Opening Hours widget."
 msgstr ""
 
-#: templates/admin-resources.php:298
+#: templates/admin-resources.php:305
 msgid "Version 2.4.0 - 2025.06.08"
 msgstr ""
 
-#: templates/admin-resources.php:300
+#: templates/admin-resources.php:307
 msgid "Elementor widgets is here! Dynamic Checkbox, Dynamic Bulk Add to cart, Membership cards, Dynamic Calculations"
 msgstr ""
 
-#: templates/admin-resources.php:301
+#: templates/admin-resources.php:308
 msgid "New Dynamic tags"
 msgstr ""
 
-#: templates/admin-resources.php:302
+#: templates/admin-resources.php:309
 msgid "Improving existing dynamic tags"
 msgstr ""
 
-#: templates/admin-resources.php:303
+#: templates/admin-resources.php:310
 msgid "full changelog can be found on github"
 msgstr ""
 
-#: templates/admin-resources.php:307
+#: templates/admin-resources.php:314
 msgid "Version 2.3.3.1 - 2025.05.11"
 msgstr ""
 
-#: templates/admin-resources.php:309
+#: templates/admin-resources.php:316
 msgid "New update server implmentation, and fallback to the old server."
 msgstr ""
 
-#: templates/admin-resources.php:310
+#: templates/admin-resources.php:317
 msgid "Fixed the critical issue cause a missing file"
 msgstr ""
 
-#: templates/admin-resources.php:314
+#: templates/admin-resources.php:321
 msgid "Version 2.3.2 - 2025.03.21"
 msgstr ""
 
-#: templates/admin-resources.php:316
+#: templates/admin-resources.php:323
 msgid "Fixed the Course Resume and Course Resume Text problems, now they work correctly even if the course has not started yet"
 msgstr ""
 
-#: templates/admin-resources.php:317
+#: templates/admin-resources.php:324
 msgid "We have improved the Lessons Number dynamic tag (learndash), now it can be set to take into account topics and aggregate them with lessons"
 msgstr ""
 
-#: templates/admin-resources.php:318
+#: templates/admin-resources.php:325
 msgid "New JetEngine Macro: Current User Role"
 msgstr ""
 
-#: templates/admin-resources.php:319
+#: templates/admin-resources.php:326
 msgid "New JetEngine Dynamic Visibility for Learndash: Course Not started"
 msgstr ""
 
-#: templates/admin-resources.php:320
+#: templates/admin-resources.php:327
 msgid "New JetEngine Dynamic Visibility for global usage: User Registration Time Elapsed"
 msgstr ""
 
-#: templates/admin-resources.php:324
+#: templates/admin-resources.php:331
 msgid "Version 2.3.1 - 2025.02.14"
 msgstr ""
 
-#: templates/admin-resources.php:326
+#: templates/admin-resources.php:333
 msgid "Fixed the Advanced price dynamic tag WC_Tax::calc_tax issue"
 msgstr ""
 
-#: templates/admin-resources.php:330
+#: templates/admin-resources.php:337
 msgid "Version 2.3 - 2025.02.11"
 msgstr ""
 
-#: templates/admin-resources.php:333
+#: templates/admin-resources.php:340
 msgid "New Dynamic tag for WooCommerce: Advanced price"
 msgstr ""
 
-#: templates/admin-resources.php:334
+#: templates/admin-resources.php:341
 msgid "New Elementor Theme conditions for WooCommerce: Is Product Individually Sold"
 msgstr ""
 
-#: templates/admin-resources.php:335
+#: templates/admin-resources.php:342
 msgid "New Elementor Theme Conditions for WooCommerce: Is product Bundle (Product Bundles for WooCommerce plugin)"
 msgstr ""
 
-#: templates/admin-resources.php:336
+#: templates/admin-resources.php:343
 msgid "Spec badge improvements: Woo Subs, Woo Bundle, and Sale support for badges"
 msgstr ""
 
-#: templates/admin-resources.php:337
+#: templates/admin-resources.php:344
 msgid "New Dynamic Visibility - Memberpress - Access memberships"
 msgstr ""
 
-#: templates/admin-resources.php:338
+#: templates/admin-resources.php:345
 msgid "New JetEngine Callback - Convert Units for Dynamic field widget"
 msgstr ""
 
-#: templates/admin-resources.php:339
+#: templates/admin-resources.php:346
 msgid "Backend updates:"
 msgstr ""
 
-#: templates/admin-resources.php:340
+#: templates/admin-resources.php:347
 msgid "New badge if new functions available"
 msgstr ""
 
-#: templates/admin-resources.php:341
+#: templates/admin-resources.php:348
 msgid "New Settings design"
 msgstr ""
 
-#: assets/settings.js:42
+#: assets/settings.js:67
 msgid "Planned"
 msgstr ""
 
-#: assets/settings.js:76
+#: assets/settings.js:123
 msgid "Resources"
 msgstr ""
 
-#: assets/settings.js:103
+#: assets/settings.js:150
 msgid "Changes discarded."
 msgstr ""
 
-#: assets/settings.js:127
+#: assets/settings.js:181
 msgid "Settings saved."
 msgstr ""
 
 #. Translators: 1: section title, 2: field label, 3: stored value.
-#: assets/settings.js:138
+#: assets/settings.js:192
 #, js-format
 msgid "%1$s — %2$s changed in another session. Saved value: “%3$s”."
 msgstr ""
 
-#: assets/settings.js:142
+#: assets/settings.js:196
 msgid "Could not save settings."
 msgstr ""
 
-#: assets/settings.js:170
+#: assets/settings.js:221
 msgid "Keep my edit"
 msgstr ""
 
-#: assets/settings.js:171
+#: assets/settings.js:222
 msgid "Use saved value"
 msgstr ""
 
-#: assets/settings.js:175
+#: assets/settings.js:226
 msgid "Unsaved changes"
 msgstr ""
 
-#: assets/settings.js:177
+#: assets/settings.js:228
 msgid "Discard changes"
 msgstr ""
 
-#: assets/settings.js:179
+#: assets/settings.js:230
 msgid "Save changes"
 msgstr ""
 
-#: assets/settings.js:191
+#: assets/settings.js:242
 msgid "Could not load settings."
 msgstr ""
 
-#: assets/settings.js:195
+#: assets/settings.js:246
 msgid "Retry"
 msgstr ""
 
@@ -3923,7 +3876,7 @@ msgstr ""
 msgid "Include Free Trial memberships"
 msgstr ""
 
-#: templates/admin-resources.php:218
+#: templates/admin-resources.php:224
 msgid "Access Memberships can now include Free Trial memberships in JetEngine visibility rules."
 msgstr ""
 
@@ -3931,7 +3884,7 @@ msgstr ""
 msgid "Elementor widgets"
 msgstr ""
 
-#: assets/settings.js:73
+#: assets/settings.js:118
 msgid "Widgets"
 msgstr ""
 
@@ -3959,6 +3912,54 @@ msgstr ""
 msgid "Dynamic Text Editor"
 msgstr ""
 
-#: templates/admin-resources.php:218
+#: templates/admin-resources.php:223
 msgid "Manage individual Elementor widgets in the new Widgets tab. All widgets are enabled by default."
+msgstr ""
+
+#: templates/admin-resources.php:36
+msgid "Project links"
+msgstr ""
+
+#: templates/admin-resources.php:39
+msgid "Source repository"
+msgstr ""
+
+#: templates/admin-resources.php:46
+msgid "Report an issue or request a feature"
+msgstr ""
+
+#: templates/admin-resources.php:55
+msgid "Explore the guides for dynamic tags, widgets and visibility conditions."
+msgstr ""
+
+#: templates/admin-resources.php:57
+msgid "Open documentation"
+msgstr ""
+
+#: templates/admin-resources.php:61
+msgid "Legacy wiki"
+msgstr ""
+
+#: templates/admin-resources.php:150
+msgid "LearnDash compatibility"
+msgstr ""
+
+#: templates/admin-resources.php:158
+msgid "Tutor LMS integration"
+msgstr ""
+
+#: templates/admin-resources.php:162
+msgid "WooCommerce My Account settings"
+msgstr ""
+
+#: templates/admin-resources.php:172
+msgid "Related projects"
+msgstr ""
+
+#: templates/admin-resources.php:176
+msgid "More than 300 AI agent skills for over a dozen WordPress plugins."
+msgstr ""
+
+#: templates/admin-resources.php:184
+msgid "A PHP library for typed WordPress REST APIs, with routing, middleware, OpenAPI export and dedicated AI agent skills."
 msgstr ""
