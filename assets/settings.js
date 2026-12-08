@@ -3,22 +3,25 @@
     'use strict';
 
     const { createElement: el, useEffect, useRef, useState } = wp.element;
-    const { Button, Card, CardBody, Notice, Spinner, TabPanel, TextareaControl, ToggleControl } = wp.components;
-    const { __, sprintf } = wp.i18n;
+    const { Button, Card, CardBody, Notice, Spinner, TabPanel, TextareaControl, TextControl, ToggleControl } = wp.components;
+    const { __, _n, sprintf } = wp.i18n;
     const path = '/dynamic-elements/v1/settings';
 
-    function integration( section ) {
+    function settingsTab( section ) {
         if ( section === 'widgets' ) return 'widgets';
-        if ( section === 'builders' || section === 'global_tags' ) return 'wordpress';
-        if ( section.startsWith( 'ld_' ) || section === 'wp_bar_learndash_informations' ) return 'learndash';
-        return 'woocommerce';
+        if ( section === 'builders' || section.startsWith( 'wp_bar_' ) || section.startsWith( 'my_account_' ) ) return 'settings';
+        return 'dynamic-tags';
     }
 
-    function SettingsSection( { id, section, fields, values, onChange, saving } ) {
-        const controls = Object.entries( fields ).filter( ( [ , field ] ) => field.section === id );
+    function tagGroup( section ) {
+        if ( section === 'global_tags' ) return 'WordPress';
+        return section.startsWith( 'ld_' ) ? 'LearnDash' : 'WooCommerce';
+    }
+
+    function SettingsSection( { id, section, controls, values, onChange, saving, grouped } ) {
         return el( Card, { as: 'section', className: 'dee-card' },
             el( CardBody, null,
-                el( 'h2', null, section.title ),
+                el( grouped ? 'h3' : 'h2', null, section.title ),
                 el( 'p', { id: 'dee-help-' + id, className: 'description', dangerouslySetInnerHTML: { __html: section.description } } ),
                 el( 'div', { className: 'dee-controls' }, controls.map( ( [ key, field ] ) => {
                     const props = { key, label: field.label, disabled: saving, onChange: ( value ) => onChange( key, value ) };
@@ -27,6 +30,34 @@
                         : el( TextareaControl, { ...props, 'aria-describedby': 'dee-help-' + id, rows: 5, value: values[ key ], __nextHasNoMarginBottom: true } );
                 } ) )
             )
+        );
+    }
+
+    function DynamicTags( { sections, fields, values, onChange, saving, search, setSearch } ) {
+        const query = search.trim().toLocaleLowerCase();
+        const groups = new Map();
+        let count = 0;
+        sections.forEach( ( [ id, section ] ) => {
+            if ( settingsTab( id ) !== 'dynamic-tags' ) return;
+            const group = tagGroup( id );
+            const controls = Object.entries( fields ).filter( ( [ key, field ] ) =>
+                field.section === id && ( ! query || [ group, section.title, field.label, key ].join( ' ' ).toLocaleLowerCase().includes( query ) )
+            );
+            if ( ! controls.length ) return;
+            count += controls.length;
+            if ( ! groups.has( group ) ) groups.set( group, [] );
+            groups.get( group ).push( el( SettingsSection, { key: id, id, section, controls, values, onChange, saving, grouped: true } ) );
+        } );
+        return el( 'div', { className: 'dee-tag-catalog' },
+            el( TextControl, { type: 'search', label: __( 'Search dynamic tags', 'hw-ele-woo-dynamic' ),
+                className: 'dee-tag-search', value: search, onChange: setSearch, __nextHasNoMarginBottom: true } ),
+            el( 'p', { role: 'status', className: 'dee-tag-count' }, count
+                ? sprintf( _n( '%d tag', '%d tags', count, 'hw-ele-woo-dynamic' ), count )
+                : __( 'No matching tags.', 'hw-ele-woo-dynamic' ) ),
+            Array.from( groups, ( [ group, cards ] ) => el( 'section', { key: group, 'aria-labelledby': 'dee-tags-' + group },
+                el( 'h2', { id: 'dee-tags-' + group }, group ),
+                el( 'div', { className: 'dee-section-grid' }, cards )
+            ) )
         );
     }
 
@@ -108,17 +139,17 @@
         const [ baseline, setBaseline ] = useState( screen.values );
         const [ draft, setDraft ] = useState( screen.values );
         const [ saving, setSaving ] = useState( false );
+        const [ search, setSearch ] = useState( '' );
         const [ notice, setNotice ] = useState( null );
         const pending = useRef( false );
         const changed = Object.keys( draft ).filter( ( key ) => draft[ key ] !== baseline[ key ] );
         const dirty = changed.length > 0;
         const sections = Object.entries( screen.sections );
         const tabs = [
-            { name: 'wordpress', title: 'WordPress' },
+            { name: 'dynamic-tags', title: __( 'Dynamic Tags', 'hw-ele-woo-dynamic' ) },
             { name: 'widgets', title: __( 'Widgets', 'hw-ele-woo-dynamic' ) },
-            { name: 'woocommerce', title: 'WooCommerce' },
-            { name: 'learndash', title: 'LearnDash' },
-        ].filter( ( tab ) => sections.some( ( [ id ] ) => integration( id ) === tab.name ) );
+            { name: 'settings', title: __( 'Settings', 'hw-ele-woo-dynamic' ) },
+        ].filter( ( tab ) => sections.some( ( [ id ] ) => settingsTab( id ) === tab.name ) );
         tabs.push(
             { name: 'resources', title: __( 'Resources', 'hw-ele-woo-dynamic' ) },
             { name: 'changelog', title: __( 'Changelog', 'hw-ele-woo-dynamic' ) }
@@ -211,10 +242,14 @@
             el( TabPanel, { tabs, initialTabName, onSelect: selectTab, className: 'dee-tabs' }, ( tab ) => {
                 if ( tab.name === 'changelog' ) return el( Changelog, { entries: screen.resources.changelog.items } );
                 if ( tab.name === 'resources' ) return el( Resources, { resources: screen.resources } );
-                return sections.filter( ( [ id ] ) => integration( id ) === tab.name )
-                    .map( ( [ id, section ] ) => el( SettingsSection, {
-                        key: id, id, section, fields: screen.fields, values: draft, onChange: edit, saving
-                    } ) );
+                if ( tab.name === 'dynamic-tags' ) return el( DynamicTags, {
+                    sections, fields: screen.fields, values: draft, onChange: edit, saving, search, setSearch
+                } );
+                return el( 'div', { className: 'dee-section-grid' }, sections.filter( ( [ id ] ) => settingsTab( id ) === tab.name )
+                    .map( ( [ id, section ] ) => el( SettingsSection, { key: id, id, section,
+                        controls: Object.entries( screen.fields ).filter( ( [ , field ] ) => field.section === id ),
+                        values: draft, onChange: edit, saving
+                    } ) ) );
             } ),
             notice && el( Notice, { status: notice.status, isDismissible: false,
                 actions: notice.conflict ? [

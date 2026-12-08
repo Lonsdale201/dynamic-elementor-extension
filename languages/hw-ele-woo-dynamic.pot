@@ -511,7 +511,7 @@ msgid "In Progress"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseStatus.php:108
-#: assets/settings.js:67
+#: assets/settings.js:98
 msgid "Completed"
 msgstr ""
 
@@ -1331,14 +1331,14 @@ msgstr ""
 #: dynamic-tags/woo-tags/ProductDescription.php:35
 #: dynamic-tags/woo-tags/TaxonomyACFMeta.php:44
 #: modules/widgets/dynamic/MemberShipCardWidget.php:273
-#: assets/settings.js:186
+#: assets/settings.js:217
 msgid "Off"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductDescription.php:36
 #: dynamic-tags/woo-tags/TaxonomyACFMeta.php:45
 #: modules/widgets/dynamic/MemberShipCardWidget.php:272
-#: assets/settings.js:186
+#: assets/settings.js:217
 msgid "On"
 msgstr ""
 
@@ -3132,6 +3132,7 @@ msgstr ""
 
 #: plugin.php:150
 #: app/Loader.php:117
+#: assets/settings.js:151
 msgid "Settings"
 msgstr ""
 
@@ -3169,8 +3170,8 @@ msgstr ""
 msgid "Dynamic Elements"
 msgstr ""
 
-#: assets/settings.js:247
 #: modules/DynamicSettings.php:74
+#: assets/settings.js:282
 msgid "Loading settings…"
 msgstr ""
 
@@ -3598,8 +3599,8 @@ msgid "Send JetFormBuilder form submissions straight to Google Sheets."
 msgstr ""
 
 #: templates/admin-resources.php:221
-#: assets/settings.js:98
-#: assets/settings.js:124
+#: assets/settings.js:129
+#: assets/settings.js:155
 msgid "Changelog"
 msgstr ""
 
@@ -3875,57 +3876,57 @@ msgstr ""
 msgid "New Settings design"
 msgstr ""
 
-#: assets/settings.js:67
+#: assets/settings.js:98
 msgid "Planned"
 msgstr ""
 
-#: assets/settings.js:123
+#: assets/settings.js:154
 msgid "Resources"
 msgstr ""
 
-#: assets/settings.js:150
+#: assets/settings.js:181
 msgid "Changes discarded."
 msgstr ""
 
-#: assets/settings.js:181
+#: assets/settings.js:212
 msgid "Settings saved."
 msgstr ""
 
 #. Translators: 1: section title, 2: field label, 3: stored value.
-#: assets/settings.js:192
+#: assets/settings.js:223
 #, js-format
 msgid "%1$s — %2$s changed in another session. Saved value: “%3$s”."
 msgstr ""
 
-#: assets/settings.js:196
+#: assets/settings.js:227
 msgid "Could not save settings."
 msgstr ""
 
-#: assets/settings.js:221
+#: assets/settings.js:256
 msgid "Keep my edit"
 msgstr ""
 
-#: assets/settings.js:222
+#: assets/settings.js:257
 msgid "Use saved value"
 msgstr ""
 
-#: assets/settings.js:226
+#: assets/settings.js:261
 msgid "Unsaved changes"
 msgstr ""
 
-#: assets/settings.js:228
+#: assets/settings.js:263
 msgid "Discard changes"
 msgstr ""
 
-#: assets/settings.js:230
+#: assets/settings.js:265
 msgid "Save changes"
 msgstr ""
 
-#: assets/settings.js:242
+#: assets/settings.js:277
 msgid "Could not load settings."
 msgstr ""
 
-#: assets/settings.js:246
+#: assets/settings.js:281
 msgid "Retry"
 msgstr ""
 
@@ -3942,7 +3943,7 @@ msgstr ""
 msgid "Elementor widgets"
 msgstr ""
 
-#: assets/settings.js:118
+#: assets/settings.js:150
 msgid "Widgets"
 msgstr ""
 
@@ -4235,4 +4236,23 @@ msgstr ""
 
 #: modules/Conditions/ThemeRules.php:105
 msgid "Invalid Dynamic Elements template condition."
+msgstr ""
+
+#: assets/settings.js:52
+msgid "Search dynamic tags"
+msgstr ""
+
+#: assets/settings.js:55
+#, js-format
+msgid "%d tag"
+msgid_plural "%d tags"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/settings.js:56
+msgid "No matching tags."
+msgstr ""
+
+#: assets/settings.js:149
+msgid "Dynamic Tags"
 msgstr ""

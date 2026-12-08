@@ -33,7 +33,8 @@ We've updated the full source codes of the plugin on github, so you can now alwa
 ### How to use
 
 - Install and activate the plugin as you would any other WordPress plugin.
-- In **Dynamic Elements → WordPress → Builder integrations**, Elementor starts enabled and CrocoBuilder starts disabled. Turn on **Enable CrocoBuilder**, select the tags you need, and save. Both builders share those tag selections. The CrocoBuilder switch also enables conditions for the installed integrations.
+- In **Dynamic Elements → Settings → Builder integrations**, Elementor starts enabled and CrocoBuilder starts disabled. Turn on **Enable CrocoBuilder** to register the selected tags and conditions for your installed integrations.
+- Open **Dynamic Tags** to find every available tag on one screen. Search by label, integration or tag identifier. Select the tags you need and save. Both builders share these selections.
 - Open an element’s **Conditions** in CrocoBuilder to select a Dynamic Elements visibility rule. For membership plans, select the plans and choose whether to include **Free Trial**. In the CrocoBuilder Theme Builder, use **Singular** for product placement rules and **Advanced** for user rules.
 - In the CrocoBuilder editor, open **Insert dynamic content → Tokens → Dynamic Elements**. Choose a token, set its arguments, and insert it. For example, `{{ dee:woo_extras_product_height(convert_from="cm", convert_to="mm") }}` converts the height of the product in the current context. Image tags return an attachment ID and URL for native image bindings. Customer-specific tags use the signed-in customer.
 - Choose a tag marked **(HTML)** in a rich-text field to keep links, lists, tables or price formatting. CrocoBuilder offers these variants to authors with the `unfiltered_html` capability. The HTML cart totals support cart-event refresh. The regular variants return values at render time. The Post Content token reads the selected post’s stored content without running its shortcodes.
@@ -388,6 +389,8 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 ### 2.4.6 (in development)
 
 **Admin and settings**
+
+- All available dynamic tags now share one searchable tab, grouped by integration. Builder switches, toolbar options and My Account content are under **Settings**. The admin uses the available WordPress content width, including on 4K displays.
 
 - The Dynamic Elements admin now uses native WordPress React controls. Changes are saved per field, including when some integrations are inactive. The Resources tab groups documentation and related projects.
 - Each of the seven Elementor widgets can be switched on or off. All start enabled, including on upgrade. Re-enabling a widget restores its saved content. Fixed duplicate widget registration during initialization.

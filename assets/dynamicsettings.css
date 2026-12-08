@@ -1,8 +1,20 @@
-.dee-settings { max-width: 1080px; }
+.dee-settings { min-inline-size: 0; }
+.dee-section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 40rem), 1fr));
+    gap: 16px;
+    align-items: start;
+}
+.dee-section-grid > .dee-card { min-width: 0; margin: 0; }
+.dee-tag-catalog > section { margin-block: 20px; }
+.dee-tag-search { max-inline-size: 40rem; }
+.dee-tag-count { margin-block: 6px 12px; color: #50575e; }
+.dee-settings .components-tab-panel__tabs-item { max-inline-size: 100%; }
+.dee-controls > * { min-inline-size: 0; overflow-wrap: anywhere; scroll-margin-block-end: 6rem; }
 .dee-settings h1 { margin-block-end: 16px; }
 .dee-tabs .components-tab-panel__tabs { flex-wrap: wrap; border-bottom: 1px solid #c3c4c7; margin-block-end: 20px; }
 .dee-card { margin-block-end: 16px; }
-.dee-card h2 { font-size: 16px; margin: 0 0 8px; }
+.dee-card h2, .dee-card h3 { font-size: 16px; margin: 0 0 8px; }
 .dee-card .description { margin: 0 0 20px; }
 .dee-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 255px), 1fr)); gap: 16px 24px; }
 .dee-card details { border-top: 1px solid #dcdcde; padding-block: 12px; margin: 0; }
@@ -92,4 +104,7 @@
 .dee-contact dt { margin-block-end: 4px; font-weight: 600; }
 @media (max-width: 860px) {
     .dee-resources { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 2000px) {
+    .dee-resources { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
