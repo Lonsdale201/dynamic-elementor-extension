@@ -28,10 +28,13 @@ final class Support {
     }
 
     /**
-     * @param array<string,mixed> $settings
+     * @param callable $edit Apply changes to the latest stored option.
      */
-    public static function save_settings( array $settings ): void {
-        update_option( self::OPTION, $settings );
+    public static function update_settings( callable $edit ): void {
+        $result = \HelloWP\HWEleWooDynamic\Modules\SettingsStore::update( $edit );
+        if ( is_wp_error( $result ) ) {
+            \WP_CLI::error( $result->get_error_message() );
+        }
     }
 
     /**

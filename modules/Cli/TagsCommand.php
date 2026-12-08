@@ -154,48 +154,42 @@ final class TagsCommand {
             \WP_CLI::error( 'Provide one or more tag identifiers, or use --all. See: wp dynamic-ext tags list' );
         }
 
-        $settings = Support::get_settings();
-        if ( ! isset( $settings['enabled_tags'] ) || ! is_array( $settings['enabled_tags'] ) ) {
-            $settings['enabled_tags'] = [];
-        }
-
         $changed = 0;
         $noop    = 0;
         $unknown = 0;
 
-        foreach ( $targets as $full_id ) {
-            if ( ! isset( $catalog[ $full_id ] ) ) {
-                \WP_CLI::warning( "Unknown tag: {$full_id} (skipped)" );
-                $unknown++;
-                continue;
-            }
-
-            $currently = ! empty( $settings['enabled_tags'][ $full_id ] );
-
-            if ( $enable ) {
-                if ( $currently ) {
-                    $noop++;
+        Support::update_settings( static function ( $settings ) use ( $targets, $catalog, $enable, &$changed, &$noop, &$unknown ) {
+            foreach ( $targets as $full_id ) {
+                if ( ! isset( $catalog[ $full_id ] ) ) {
+                    \WP_CLI::warning( "Unknown tag: {$full_id} (skipped)" );
+                    $unknown++;
                     continue;
                 }
-                $settings['enabled_tags'][ $full_id ] = '1';
-                $changed++;
 
-                if ( ! DynamicSettings::is_section_available( $catalog[ $full_id ]['section'] ) ) {
-                    \WP_CLI::warning( "Enabled '{$full_id}', but its dependency is inactive — it won't appear until that plugin is active." );
+                $currently = ! empty( $settings['enabled_tags'][ $full_id ] );
+
+                if ( $enable ) {
+                    if ( $currently ) {
+                        $noop++;
+                        continue;
+                    }
+                    $settings['enabled_tags'][ $full_id ] = '1';
+                    $changed++;
+
+                    if ( ! DynamicSettings::is_section_available( $catalog[ $full_id ]['section'] ) ) {
+                        \WP_CLI::warning( "Enabled '{$full_id}', but its dependency is inactive — it won't appear until that plugin is active." );
+                    }
+                } else {
+                    if ( ! $currently ) {
+                        $noop++;
+                        continue;
+                    }
+                    unset( $settings['enabled_tags'][ $full_id ] );
+                    $changed++;
                 }
-            } else {
-                if ( ! $currently ) {
-                    $noop++;
-                    continue;
-                }
-                unset( $settings['enabled_tags'][ $full_id ] );
-                $changed++;
             }
-        }
-
-        if ( $changed > 0 ) {
-            Support::save_settings( $settings );
-        }
+            return $settings;
+        } );
 
         \WP_CLI::success( sprintf(
             '%s: %d changed, %d already %s, %d unknown.',

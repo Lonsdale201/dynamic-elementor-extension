@@ -122,8 +122,7 @@ final class SettingsCommand {
         \WP_CLI::confirm( 'Overwrite the current plugin settings with the imported values?', $assoc_args );
 
         // Merge so unrelated existing keys survive; enabled_tags & text fields come from the file.
-        $merged = array_merge( Support::get_settings(), $sanitized );
-        Support::save_settings( $merged );
+        Support::update_settings( static fn( $current ) => array_merge( $current, $sanitized ) );
 
         \WP_CLI::success( 'Settings imported.' );
     }

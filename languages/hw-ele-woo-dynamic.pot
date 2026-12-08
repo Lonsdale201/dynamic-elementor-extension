@@ -1,45 +1,47 @@
-# Copyright (C) 2025 Soczó Kristóf
+# Copyright (C) 2026 Soczó Kristóf
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Dynamic Elementor Extension 2.4.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/hw-elementor-woo-dynamic\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-06-08T15:21:58+02:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-08T12:54:00+00:00\n"
+"Project-Id-Version: Dynamic Elementor Extension 2.4.6\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dynamic-elementor-extension\n"
 "X-Domain: hw-ele-woo-dynamic\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: plugin.php
+#: plugin.php:5
+#: modules/DynamicSettings.php:72
 msgid "Dynamic Elementor Extension"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: plugin.php
+#: plugin.php:15
 msgid "https://github.com/Lonsdale201/dynamic-elementor-extension"
 msgstr ""
 
 #. Description of the plugin
-#: plugin.php
+#: plugin.php:7
 msgid "Extra dynamic tags and other useful functions (conditionally for WooCommerce, Memberships, Subscriptions, and LearnDash)."
 msgstr ""
 
 #. Author of the plugin
-#: plugin.php
+#: plugin.php:11
 msgid "Soczó Kristóf"
 msgstr ""
 
 #. Author URI of the plugin
-#: plugin.php
+#: plugin.php:13
 msgid "https://github.com/Lonsdale201?tab=repositories"
 msgstr ""
 
 #: dynamic-tags/global/DynamicCalculation.php:14
+#: modules/DynamicSettings.php:203
 msgid "Dynamic Calculation"
 msgstr ""
 
@@ -86,6 +88,7 @@ msgid "Use %meta_key% placeholders. Example: (%price1%+%price2%)/%qty%"
 msgstr ""
 
 #: dynamic-tags/global/UserRoleGB.php:27
+#: modules/DynamicSettings.php:251
 msgid "User Role"
 msgstr ""
 
@@ -109,6 +112,7 @@ msgid "Name"
 msgstr ""
 
 #: dynamic-tags/learndash/AccessExpires.php:35
+#: modules/DynamicSettings.php:286
 msgid "Access Expires"
 msgstr ""
 
@@ -167,6 +171,7 @@ msgstr ""
 
 #: dynamic-tags/learndash/CourseAccessType.php:34
 #: modules/dynamic-visibility/CourseAccessType.php:14
+#: modules/DynamicSettings.php:288
 msgid "Course Access Type"
 msgstr ""
 
@@ -216,10 +221,12 @@ msgid "If User Enrolled"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseCertificatesLink.php:33
+#: modules/DynamicSettings.php:294
 msgid "Certificates Link"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseContent.php:20
+#: modules/DynamicSettings.php:298
 msgid "Course Content"
 msgstr ""
 
@@ -251,10 +258,12 @@ msgid "Number of Words"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseMaterials.php:35
+#: modules/DynamicSettings.php:287
 msgid "Course Materials"
 msgstr ""
 
 #: dynamic-tags/learndash/CoursePartOfGroup.php:34
+#: modules/DynamicSettings.php:299
 msgid "Course Part of Groups"
 msgstr ""
 
@@ -358,6 +367,7 @@ msgid "Set a delimiter for multiple group names. Leave empty for no delimiter."
 msgstr ""
 
 #: dynamic-tags/learndash/CoursePrerequisitesList.php:34
+#: modules/DynamicSettings.php:295
 msgid "Course Prerequisites List"
 msgstr ""
 
@@ -378,6 +388,7 @@ msgid "Inline"
 msgstr ""
 
 #: dynamic-tags/learndash/CoursePrice.php:35
+#: modules/DynamicSettings.php:292
 msgid "Course Price"
 msgstr ""
 
@@ -411,6 +422,7 @@ msgid "Progress Percentage"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseResumeLink.php:21
+#: modules/DynamicSettings.php:297
 msgid "Course Resume URL"
 msgstr ""
 
@@ -431,6 +443,7 @@ msgid "What should happen when the learner owns the course but has 0% progress?"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseResumeText.php:34
+#: modules/DynamicSettings.php:296
 msgid "Course Resume Text"
 msgstr ""
 
@@ -451,6 +464,7 @@ msgid "Not Owned Text"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseStartDate.php:35
+#: modules/DynamicSettings.php:290
 msgid "Course Start Date"
 msgstr ""
 
@@ -476,6 +490,7 @@ msgid "No start date available"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseStatus.php:35
+#: modules/DynamicSettings.php:285
 msgid "Course Status"
 msgstr ""
 
@@ -488,6 +503,7 @@ msgid "In Progress"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseStatus.php:108
+#: assets/settings.js:42
 msgid "Completed"
 msgstr ""
 
@@ -496,6 +512,7 @@ msgid "Students Number"
 msgstr ""
 
 #: dynamic-tags/learndash/LastActivity.php:35
+#: modules/DynamicSettings.php:283
 msgid "Last Activity"
 msgstr ""
 
@@ -512,6 +529,7 @@ msgid "Custom Date Format"
 msgstr ""
 
 #: dynamic-tags/learndash/LessonsNumber.php:35
+#: modules/DynamicSettings.php:280
 msgid "Lessons Number"
 msgstr ""
 
@@ -540,6 +558,7 @@ msgid "Completed Lessons (Topics) Only"
 msgstr ""
 
 #: dynamic-tags/learndash/QuizNumbers.php:35
+#: modules/DynamicSettings.php:281
 msgid "Quiz Numbers"
 msgstr ""
 
@@ -548,6 +567,7 @@ msgid "Required Points for Access"
 msgstr ""
 
 #: dynamic-tags/learndash/StudentLimit.php:35
+#: modules/DynamicSettings.php:289
 msgid "Student Limit"
 msgstr ""
 
@@ -565,18 +585,22 @@ msgid "Use %current_seat% for total seats and %remaining_seat% for remaining sea
 msgstr ""
 
 #: dynamic-tags/learndash/TopicsCounter.php:33
+#: modules/DynamicSettings.php:293
 msgid "Topics Numbers"
 msgstr ""
 
 #: dynamic-tags/learndash/UserAchievedCertificatesCount.php:23
+#: modules/DynamicSettings.php:305
 msgid "User Achieved Certificates Count"
 msgstr ""
 
 #: dynamic-tags/learndash/UserAvailableCoursesCount.php:23
+#: modules/DynamicSettings.php:304
 msgid "User Enrolled Courses Count"
 msgstr ""
 
 #: dynamic-tags/learndash/UserCompletedCourse.php:24
+#: modules/DynamicSettings.php:302
 msgid "User Completed Courses Count"
 msgstr ""
 
@@ -589,10 +613,12 @@ msgid "Text to display if user has no completed courses"
 msgstr ""
 
 #: dynamic-tags/learndash/UserCoursePoints.php:23
+#: modules/DynamicSettings.php:303
 msgid "User Course Points"
 msgstr ""
 
 #: dynamic-tags/learndash/UserGroupsCount.php:23
+#: modules/DynamicSettings.php:306
 msgid "User Groups Count"
 msgstr ""
 
@@ -609,6 +635,8 @@ msgid "Woo Extras User"
 msgstr ""
 
 #: dynamic-tags/TagManager.php:78
+#: templates/admin-resources.php:116
+#: templates/admin-resources.php:118
 msgid "LearnDash"
 msgstr ""
 
@@ -617,6 +645,7 @@ msgid "LearnDash Global"
 msgstr ""
 
 #: dynamic-tags/woo-membership/ActiveMembership.php:28
+#: modules/DynamicSettings.php:266
 msgid "Active Membership"
 msgstr ""
 
@@ -639,6 +668,7 @@ msgid "Plain Delimiter"
 msgstr ""
 
 #: dynamic-tags/woo-membership/ActiveMembershipData.php:16
+#: modules/DynamicSettings.php:269
 msgid "Active Membership Data"
 msgstr ""
 
@@ -744,6 +774,7 @@ msgid "Text to display when the membership has expired."
 msgstr ""
 
 #: dynamic-tags/woo-membership/CurrentMembershipData.php:18
+#: modules/DynamicSettings.php:270
 msgid "Current Membership Data"
 msgstr ""
 
@@ -756,6 +787,7 @@ msgid "Use {remaining_time} where you want to display the remaining days."
 msgstr ""
 
 #: dynamic-tags/woo-membership/MembershipPlanCount.php:27
+#: modules/DynamicSettings.php:267
 msgid "Membership Plan Count"
 msgstr ""
 
@@ -811,10 +843,12 @@ msgid "Product Buying Restricted (Membership Required) Message"
 msgstr ""
 
 #: dynamic-tags/woo-subscription/ActiveSubscription.php:17
+#: modules/DynamicSettings.php:274
 msgid "Active Subscription"
 msgstr ""
 
 #: dynamic-tags/woo-subscription/ActiveSubscriptionData.php:17
+#: modules/DynamicSettings.php:276
 msgid "Active Subscription Data"
 msgstr ""
 
@@ -839,10 +873,12 @@ msgid "No upcoming payment"
 msgstr ""
 
 #: dynamic-tags/woo-subscription/MyAccountSubscriptionLink.php:15
+#: modules/DynamicSettings.php:275
 msgid "MyAccount Subscription Link"
 msgstr ""
 
 #: dynamic-tags/woo-tags/AdvancedPrice.php:18
+#: modules/DynamicSettings.php:212
 msgid "Advanced Price"
 msgstr ""
 
@@ -851,6 +887,7 @@ msgid "Show Tax Information"
 msgstr ""
 
 #: dynamic-tags/woo-tags/AdvancedProductCategory.php:18
+#: modules/DynamicSettings.php:208
 msgid "Advanced Product Category"
 msgstr ""
 
@@ -909,6 +946,7 @@ msgid "Hide Uncategorized"
 msgstr ""
 
 #: dynamic-tags/woo-tags/AdvancedSaleBadge.php:17
+#: modules/DynamicSettings.php:213
 msgid "Advanced Sale Badge"
 msgstr ""
 
@@ -945,6 +983,7 @@ msgid "Enable this to format the sale number as a price with currency."
 msgstr ""
 
 #: dynamic-tags/woo-tags/AdvancedStock.php:17
+#: modules/DynamicSettings.php:214
 msgid "Advanced Stock"
 msgstr ""
 
@@ -965,6 +1004,7 @@ msgid "Display text when stock quantity is below this threshold."
 msgstr ""
 
 #: dynamic-tags/woo-tags/CartTaxValues.php:17
+#: modules/DynamicSettings.php:242
 msgid "Cart Tax Values"
 msgstr ""
 
@@ -974,6 +1014,7 @@ msgid "Show Price Symbol"
 msgstr ""
 
 #: dynamic-tags/woo-tags/CartValues.php:17
+#: modules/DynamicSettings.php:241
 msgid "Cart Values"
 msgstr ""
 
@@ -1002,10 +1043,12 @@ msgid "Hide if Cart Empty"
 msgstr ""
 
 #: dynamic-tags/woo-tags/CompletedOrder.php:17
+#: modules/DynamicSettings.php:246
 msgid "Completed Order"
 msgstr ""
 
 #: dynamic-tags/woo-tags/CustomerDetails.php:17
+#: modules/DynamicSettings.php:245
 msgid "Customer Details"
 msgstr ""
 
@@ -1061,6 +1104,7 @@ msgid "Phone"
 msgstr ""
 
 #: dynamic-tags/woo-tags/CustomerDetails.php:55
+#: templates/admin-resources.php:12
 msgid "Email"
 msgstr ""
 
@@ -1088,6 +1132,7 @@ msgid "Customer Logout URL"
 msgstr ""
 
 #: dynamic-tags/woo-tags/FeaturedBadge.php:17
+#: modules/DynamicSettings.php:215
 msgid "Featured Badge"
 msgstr ""
 
@@ -1105,10 +1150,12 @@ msgid "Featured"
 msgstr ""
 
 #: dynamic-tags/woo-tags/FreeShippingAmount.php:16
+#: modules/DynamicSettings.php:209
 msgid "Free Shipping Amount"
 msgstr ""
 
 #: dynamic-tags/woo-tags/LastOrder.php:17
+#: modules/DynamicSettings.php:250
 msgid "Last Order"
 msgstr ""
 
@@ -1117,14 +1164,17 @@ msgid "Order Data"
 msgstr ""
 
 #: dynamic-tags/woo-tags/LastOrder.php:35
+#: modules/DynamicSettings.php:255
 msgid "Order ID"
 msgstr ""
 
 #: dynamic-tags/woo-tags/LastOrder.php:36
+#: modules/DynamicSettings.php:257
 msgid "Order Status"
 msgstr ""
 
 #: dynamic-tags/woo-tags/LastOrder.php:37
+#: modules/DynamicSettings.php:256
 msgid "Order Date"
 msgstr ""
 
@@ -1161,6 +1211,7 @@ msgid "Select Endpoint"
 msgstr ""
 
 #: dynamic-tags/woo-tags/NextProduct.php:17
+#: modules/DynamicSettings.php:216
 msgid "Next Product"
 msgstr ""
 
@@ -1186,18 +1237,22 @@ msgid "Product Price"
 msgstr ""
 
 #: dynamic-tags/woo-tags/NextProductImage.php:16
+#: modules/DynamicSettings.php:217
 msgid "Next Product Image"
 msgstr ""
 
 #: dynamic-tags/woo-tags/PreviousProduct.php:17
+#: modules/DynamicSettings.php:218
 msgid "Previous Product"
 msgstr ""
 
 #: dynamic-tags/woo-tags/PreviousProductImage.php:16
+#: modules/DynamicSettings.php:219
 msgid "Previous Product Image"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductAttributes.php:17
+#: modules/DynamicSettings.php:221
 msgid "Product Attributes"
 msgstr ""
 
@@ -1252,6 +1307,7 @@ msgid "Table Header 2"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductDescription.php:17
+#: modules/DynamicSettings.php:222
 msgid "Product Description"
 msgstr ""
 
@@ -1266,12 +1322,14 @@ msgstr ""
 #: dynamic-tags/woo-tags/ProductDescription.php:35
 #: dynamic-tags/woo-tags/TaxonomyACFMeta.php:44
 #: modules/widgets/dynamic/MemberShipCardWidget.php:273
+#: assets/settings.js:132
 msgid "Off"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductDescription.php:36
 #: dynamic-tags/woo-tags/TaxonomyACFMeta.php:45
 #: modules/widgets/dynamic/MemberShipCardWidget.php:272
+#: assets/settings.js:132
 msgid "On"
 msgstr ""
 
@@ -1290,6 +1348,7 @@ msgid "Anchor ID"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductDimension.php:20
+#: modules/DynamicSettings.php:223
 msgid "Product Dimension"
 msgstr ""
 
@@ -1344,14 +1403,17 @@ msgid "If enabled, and there is no gallery or the index is out of bounds, the fe
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductHeight.php:17
+#: modules/DynamicSettings.php:225
 msgid "Product Height"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductLength.php:12
+#: modules/DynamicSettings.php:226
 msgid "Product Length"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductShippingClass.php:27
+#: modules/DynamicSettings.php:227
 msgid "Product Shipping Class"
 msgstr ""
 
@@ -1362,6 +1424,7 @@ msgid "Description"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductTabs.php:16
+#: modules/DynamicSettings.php:220
 msgid "Product Tabs"
 msgstr ""
 
@@ -1394,14 +1457,17 @@ msgid "Additional Information"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductWeight.php:20
+#: modules/DynamicSettings.php:229
 msgid "Product Weight"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductWidth.php:12
+#: modules/DynamicSettings.php:230
 msgid "Product Width"
 msgstr ""
 
 #: dynamic-tags/woo-tags/PurchasedBadge.php:16
+#: modules/DynamicSettings.php:231
 msgid "Purchased Badge"
 msgstr ""
 
@@ -1414,6 +1480,7 @@ msgid "You have purchased this in the past. Buy again?"
 msgstr ""
 
 #: dynamic-tags/woo-tags/PurchasedProducts.php:16
+#: modules/DynamicSettings.php:247
 msgid "Purchased Products"
 msgstr ""
 
@@ -1442,10 +1509,12 @@ msgid "Order Page"
 msgstr ""
 
 #: dynamic-tags/woo-tags/SaleTime.php:17
+#: modules/DynamicSettings.php:232
 msgid "Sale Time"
 msgstr ""
 
 #: dynamic-tags/woo-tags/ShippingClass.php:25
+#: modules/DynamicSettings.php:312
 msgid "Shipping Class"
 msgstr ""
 
@@ -1548,10 +1617,12 @@ msgid "Bundle"
 msgstr ""
 
 #: dynamic-tags/woo-tags/StockQuantity.php:17
+#: modules/DynamicSettings.php:234
 msgid "Stock Quantity"
 msgstr ""
 
 #: dynamic-tags/woo-tags/StockQuantityExtra.php:17
+#: modules/DynamicSettings.php:235
 msgid "Stock Quantity Extra"
 msgstr ""
 
@@ -1605,6 +1676,7 @@ msgid "Read Less"
 msgstr ""
 
 #: dynamic-tags/woo-tags/TotalSpent.php:17
+#: modules/DynamicSettings.php:248
 msgid "Total Spent"
 msgstr ""
 
@@ -3014,6 +3086,7 @@ msgid "Settings"
 msgstr ""
 
 #: plugin.php:164
+#: templates/admin-resources.php:183
 msgid "Documentation"
 msgstr ""
 
@@ -3034,4 +3107,822 @@ msgstr ""
 #: plugin.php:316
 #, php-format
 msgid "Dynamic Elementor extension requires Elementor version %s or greater. Please update Elementor to use this plugin."
+msgstr ""
+
+#: modules/DynamicSettings.php:51
+#: modules/DynamicSettings.php:52
+msgid "Dynamic Elements"
+msgstr ""
+
+#: modules/DynamicSettings.php:73
+#: assets/settings.js:196
+msgid "Loading settings…"
+msgstr ""
+
+#: modules/DynamicSettings.php:101
+msgid "[WordPress] Global dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:102
+#: modules/DynamicSettings.php:113
+#: modules/DynamicSettings.php:117
+msgid "Settings that apply globally across the site."
+msgstr ""
+
+#: modules/DynamicSettings.php:105
+msgid "[WooCommerce] Single Product page / loop dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:106
+msgid "This section contains settings for single product pages and product loops.<br> Check the <a href=\"https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/woocommerce\">wikipedia section</a> for tutorial"
+msgstr ""
+
+#: modules/DynamicSettings.php:112
+msgid "[WooCommerce] Global dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:116
+msgid "[WooCommerce] Cart dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:120
+msgid "[WooCommerce] Customer Specific dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:121
+msgid "Specific tags that return current logged-in user data. Check the <a href=\"https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/woocommerce#customer-tags\">wikipedia section</a> for tutorial"
+msgstr ""
+
+#: modules/DynamicSettings.php:127
+msgid "[WooCommerce] Orders (HPOS)"
+msgstr ""
+
+#: modules/DynamicSettings.php:128
+msgid "Enable order-related tags built for JetEngine listings that use the WC Order HPOS query type."
+msgstr ""
+
+#: modules/DynamicSettings.php:134
+msgid "[WooCommerce Membership] dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:135
+msgid "Specific tags for WooCommerce Membership. Check the <a href=\"https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/membership\">wikipedia section</a> for tutorial"
+msgstr ""
+
+#: modules/DynamicSettings.php:141
+msgid "[WooCommerce Subscriptions] dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:142
+msgid "Specific tags for WooCommerce Subscriptions. Check the <a href=\"https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/subscriptions\">wikipedia section</a> for tutorial"
+msgstr ""
+
+#: modules/DynamicSettings.php:148
+msgid "[Learndash] Course dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:149
+msgid "Specific tags for the Learndash courses single page. Check the <a href=\"https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/learndash\"> wikipedia section</a> for tutorial"
+msgstr ""
+
+#: modules/DynamicSettings.php:155
+msgid "[Learndash] Global dynamic tags"
+msgstr ""
+
+#: modules/DynamicSettings.php:156
+msgid "Specific Global tags for Learndash. Check the <a href=\"https://lonsdale201.github.io/lonsdale-plugins.github.io/dynamic-ele-ext/dynamic-tags/learndash\"> wikipedia section</a> for tutorial"
+msgstr ""
+
+#: modules/DynamicSettings.php:162
+msgid "Enable extra products informations in the admin toolbar"
+msgstr ""
+
+#: modules/DynamicSettings.php:163
+msgid "In the WP admin top bar you can configure which product information is displayed when viewing the product page on the frontend"
+msgstr ""
+
+#: modules/DynamicSettings.php:169
+msgid "Enable extra learndash informations in the admin toolbar"
+msgstr ""
+
+#: modules/DynamicSettings.php:170
+msgid "In the WP admin top bar you can configure which LearnDash information is displayed when viewing the course page on the frontend"
+msgstr ""
+
+#: modules/DynamicSettings.php:176
+msgid "My Account Dashboard"
+msgstr ""
+
+#: modules/DynamicSettings.php:177
+msgid "Here you can insert shortcode content in your WooCommerce dashboard endpoint. You can use shortcode, plain text, or HTML."
+msgstr ""
+
+#: modules/DynamicSettings.php:183
+msgid "My Account Orders"
+msgstr ""
+
+#: modules/DynamicSettings.php:184
+msgid "Here you can insert shortcode content in your WooCommerce orders endpoint. You can use shortcode, plain text, or HTML."
+msgstr ""
+
+#: modules/DynamicSettings.php:204
+msgid "Author URL"
+msgstr ""
+
+#: modules/DynamicSettings.php:205
+msgid "Post Content"
+msgstr ""
+
+#: modules/DynamicSettings.php:224
+msgid "Product Gallery"
+msgstr ""
+
+#: modules/DynamicSettings.php:228
+msgid "Shipping Class (legacy)"
+msgstr ""
+
+#: modules/DynamicSettings.php:233
+msgid "Spec Badge"
+msgstr ""
+
+#: modules/DynamicSettings.php:236
+msgid "ACF Taxonomy Meta"
+msgstr ""
+
+#: modules/DynamicSettings.php:237
+msgid "Variable Price"
+msgstr ""
+
+#: modules/DynamicSettings.php:249
+msgid "MyAccount Endpoints"
+msgstr ""
+
+#: modules/DynamicSettings.php:252
+msgid "Customer logout"
+msgstr ""
+
+#: modules/DynamicSettings.php:258
+msgid "Order Link"
+msgstr ""
+
+#: modules/DynamicSettings.php:259
+msgid "Total Price"
+msgstr ""
+
+#: modules/DynamicSettings.php:260
+msgid "Order Items Count"
+msgstr ""
+
+#: modules/DynamicSettings.php:261
+msgid "Ordered Items"
+msgstr ""
+
+#: modules/DynamicSettings.php:262
+msgid "Order Customer"
+msgstr ""
+
+#: modules/DynamicSettings.php:263
+msgid "Order Payment Method"
+msgstr ""
+
+#: modules/DynamicSettings.php:268
+msgid "MyAccount Membership Link"
+msgstr ""
+
+#: modules/DynamicSettings.php:271
+msgid "Restricted Products View"
+msgstr ""
+
+#: modules/DynamicSettings.php:279
+msgid "Awarded on Completion"
+msgstr ""
+
+#: modules/DynamicSettings.php:282
+msgid "Students number"
+msgstr ""
+
+#: modules/DynamicSettings.php:284
+msgid "Course Progress"
+msgstr ""
+
+#: modules/DynamicSettings.php:291
+msgid "Course Required Points For Access"
+msgstr ""
+
+#: modules/DynamicSettings.php:309
+msgid "Product Type"
+msgstr ""
+
+#: modules/DynamicSettings.php:310
+msgid "Product Sku"
+msgstr ""
+
+#: modules/DynamicSettings.php:311
+msgid "Product Inventory"
+msgstr ""
+
+#: modules/DynamicSettings.php:313
+msgid "Product Status"
+msgstr ""
+
+#: modules/DynamicSettings.php:316
+msgid "Lessons"
+msgstr ""
+
+#: modules/DynamicSettings.php:317
+msgid "Topics"
+msgstr ""
+
+#: modules/DynamicSettings.php:318
+msgid "Quiz"
+msgstr ""
+
+#: modules/DynamicSettings.php:405
+msgid "Insert Before Dashboard Content"
+msgstr ""
+
+#: modules/DynamicSettings.php:406
+msgid "Insert After Dashboard Content"
+msgstr ""
+
+#: modules/DynamicSettings.php:407
+msgid "Insert Before Orders Table"
+msgstr ""
+
+#: modules/DynamicSettings.php:408
+msgid "Insert After Orders Table"
+msgstr ""
+
+#: modules/DynamicSettings.php:452
+msgid "No valid changes were supplied."
+msgstr ""
+
+#: modules/DynamicSettings.php:467
+msgid "This setting is unavailable. Reload the page."
+msgstr ""
+
+#: modules/DynamicSettings.php:472
+msgid "Invalid setting value."
+msgstr ""
+
+#: modules/DynamicSettings.php:475
+msgid "This setting changed in another session."
+msgstr ""
+
+#: modules/SettingsStore.php:16
+msgid "The stored settings could not be read."
+msgstr ""
+
+#: modules/SettingsStore.php:27
+msgid "Another save is in progress. Try again."
+msgstr ""
+
+#: modules/SettingsStore.php:46
+msgid "WordPress could not save the settings."
+msgstr ""
+
+#: templates/admin-resources.php:9
+msgid "Contact & Profiles"
+msgstr ""
+
+#: templates/admin-resources.php:14
+msgid "lonsdale201@hotmail.com"
+msgstr ""
+
+#: templates/admin-resources.php:18
+msgid "Discord"
+msgstr ""
+
+#: templates/admin-resources.php:19
+msgid "lonsdale201"
+msgstr ""
+
+#: templates/admin-resources.php:22
+#: templates/admin-resources.php:182
+msgid "GitHub"
+msgstr ""
+
+#: templates/admin-resources.php:24
+msgid "github.com/Lonsdale201"
+msgstr ""
+
+#: templates/admin-resources.php:28
+msgid "Gist"
+msgstr ""
+
+#: templates/admin-resources.php:30
+msgid "gist.github.com/Lonsdale201"
+msgstr ""
+
+#: templates/admin-resources.php:36
+msgid "Plugin Info"
+msgstr ""
+
+#: templates/admin-resources.php:39
+msgid "GitHub Plugin Page"
+msgstr ""
+
+#: templates/admin-resources.php:41
+msgid "github.com/Lonsdale201/dynamic-elementor-extension"
+msgstr ""
+
+#: templates/admin-resources.php:45
+msgid "Issues / Requests"
+msgstr ""
+
+#: templates/admin-resources.php:47
+msgid "GitHub Issues"
+msgstr ""
+
+#: templates/admin-resources.php:51
+msgid "Documentation page"
+msgstr ""
+
+#: templates/admin-resources.php:53
+msgid "Documentation github page"
+msgstr ""
+
+#: templates/admin-resources.php:57
+msgid "Old Github Wiki"
+msgstr ""
+
+#: templates/admin-resources.php:59
+msgid "Wiki / Start-here"
+msgstr ""
+
+#: templates/admin-resources.php:65
+msgid "Supported Plugins"
+msgstr ""
+
+#: templates/admin-resources.php:68
+#: templates/admin-resources.php:70
+msgid "Elementor"
+msgstr ""
+
+#: templates/admin-resources.php:74
+#: templates/admin-resources.php:76
+msgid "JetEngine"
+msgstr ""
+
+#: templates/admin-resources.php:80
+#: templates/admin-resources.php:82
+msgid "WooCommerce"
+msgstr ""
+
+#: templates/admin-resources.php:86
+#: templates/admin-resources.php:88
+msgid "WooCommerce Membership"
+msgstr ""
+
+#: templates/admin-resources.php:92
+#: templates/admin-resources.php:94
+msgid "WooCommerce Subscriptions"
+msgstr ""
+
+#: templates/admin-resources.php:98
+#: templates/admin-resources.php:100
+msgid "WooCommerce Name Your Price"
+msgstr ""
+
+#: templates/admin-resources.php:104
+#: templates/admin-resources.php:106
+msgid "Tab Manager for WooCommerce (by Skyverge)"
+msgstr ""
+
+#: templates/admin-resources.php:110
+#: templates/admin-resources.php:112
+msgid "Product Bundles for WooCommerce"
+msgstr ""
+
+#: templates/admin-resources.php:122
+#: templates/admin-resources.php:124
+msgid "Memberpress"
+msgstr ""
+
+#: templates/admin-resources.php:130
+msgid "Roadmap"
+msgstr ""
+
+#: templates/admin-resources.php:133
+#: templates/admin-resources.php:332
+msgid "Removed the WooCommerce dependency"
+msgstr ""
+
+#: templates/admin-resources.php:137
+msgid "Migrated the previously created plugin functions: Elementor Extra Theme Conditions"
+msgstr ""
+
+#: templates/admin-resources.php:141
+msgid "Woo Membership and subscriptions dynamic tags / functions"
+msgstr ""
+
+#: templates/admin-resources.php:145
+msgid "Learndash compatibity"
+msgstr ""
+
+#: templates/admin-resources.php:149
+msgid "New Widgets"
+msgstr ""
+
+#: templates/admin-resources.php:153
+msgid "TutorLMS"
+msgstr ""
+
+#: templates/admin-resources.php:157
+msgid "Woo Myaccount config"
+msgstr ""
+
+#: templates/admin-resources.php:161
+msgid "New JetEngine custom callbacks"
+msgstr ""
+
+#: templates/admin-resources.php:167
+msgid "My Other Useful Works"
+msgstr ""
+
+#: templates/admin-resources.php:170
+#: templates/admin-resources.php:173
+msgid "WP Agent Skills"
+msgstr ""
+
+#: templates/admin-resources.php:171
+msgid "(Not a plugin) More than 300 AI agent skills for more than 12 plugins."
+msgstr ""
+
+#: templates/admin-resources.php:174
+msgid "View on GitHub"
+msgstr ""
+
+#: templates/admin-resources.php:178
+#: templates/admin-resources.php:181
+msgid "Better Route"
+msgstr ""
+
+#: templates/admin-resources.php:179
+msgid "(PHP library, not a plugin) A PHP library for WordPress to build typed, validated REST APIs — fluent router, resource CRUD, auth / rate-limit / idempotency middleware and OpenAPI export. A dedicated AI agent skill set is available for it."
+msgstr ""
+
+#: templates/admin-resources.php:187
+#: templates/admin-resources.php:190
+msgid "FluentCRM Subscriptions for JetFormBuilder"
+msgstr ""
+
+#: templates/admin-resources.php:188
+msgid "Adds subscription functionality to FluentCRM through JetFormBuilder forms."
+msgstr ""
+
+#: templates/admin-resources.php:191
+#: templates/admin-resources.php:199
+#: templates/admin-resources.php:207
+msgid "Download Link"
+msgstr ""
+
+#: templates/admin-resources.php:195
+#: templates/admin-resources.php:198
+msgid "AI for JetFormBuilder"
+msgstr ""
+
+#: templates/admin-resources.php:196
+msgid "Add AI-powered actions to JetFormBuilder — process form submissions with an AI service."
+msgstr ""
+
+#: templates/admin-resources.php:203
+#: templates/admin-resources.php:206
+msgid "Google Sheet for JetFormBuilder"
+msgstr ""
+
+#: templates/admin-resources.php:204
+msgid "Send JetFormBuilder form submissions straight to Google Sheets."
+msgstr ""
+
+#: templates/admin-resources.php:213
+#: assets/settings.js:52
+#: assets/settings.js:77
+msgid "Changelog"
+msgstr ""
+
+#: templates/admin-resources.php:216
+msgid "Version 2.4.6 (in development)"
+msgstr ""
+
+#: templates/admin-resources.php:218
+msgid "The Dynamic Elements menu now uses native WordPress controls and saves only the fields you change."
+msgstr ""
+
+#: templates/admin-resources.php:219
+msgid "Existing settings are retained, including settings for inactive integrations."
+msgstr ""
+
+#: templates/admin-resources.php:220
+msgid "Fixed duplicate Elementor widget registration during initialization."
+msgstr ""
+
+#: templates/admin-resources.php:224
+msgid "Version 2.4.5.3 - 2026.06.17"
+msgstr ""
+
+#: templates/admin-resources.php:226
+msgid "New: WP-CLI support — manage the plugin from the terminal via `wp dynamic-ext` (status diagnostics, enable / disable dynamic tags, export / import settings)."
+msgstr ""
+
+#: templates/admin-resources.php:227
+msgid "WC Order HPOS Query Builder: new Include / Exclude Brands filters, and a Shipping Methods filter in the General tab."
+msgstr ""
+
+#: templates/admin-resources.php:228
+msgid "Improved dynamic tag registration (migrated to Elementor’s modern dynamic_tags/register API)."
+msgstr ""
+
+#: templates/admin-resources.php:232
+msgid "Version 2.4.5.2 - 2026.04.10"
+msgstr ""
+
+#: templates/admin-resources.php:234
+msgid "Cart Values and Cart Tax Values dynamic tags now refresh via AJAX on cart events (no page reload needed)."
+msgstr ""
+
+#: templates/admin-resources.php:235
+msgid "New JetEngine Dynamic Visibility condition: Purchased Products (WooCommerce) — checks if the current user has purchased any of the selected products."
+msgstr ""
+
+#: templates/admin-resources.php:236
+msgid "New JetEngine Dynamic Visibility condition: Has Selected Subscription Active (Woo Subscriptions) — checks if the user has an active subscription for the selected products."
+msgstr ""
+
+#: templates/admin-resources.php:237
+msgid "Free Shipping Amount tag: new Advanced Mode with {freeamount} and {remainingamount} macros, and AJAX refresh support."
+msgstr ""
+
+#: templates/admin-resources.php:238
+msgid "WC Order HPOS Query Builder: added Include/Exclude Categories filters and macro support for all include/exclude fields."
+msgstr ""
+
+#: templates/admin-resources.php:242
+msgid "Version 2.4.5 - 2025.12.08"
+msgstr ""
+
+#: templates/admin-resources.php:244
+msgid "New Widget: Dynamic text editor"
+msgstr ""
+
+#: templates/admin-resources.php:245
+msgid "Fixed a bug that occurred when Elementor Pro was not installed, causing an infinite editor loading error."
+msgstr ""
+
+#: templates/admin-resources.php:249
+msgid "Version 2.4.4.2 - 2025.11.06"
+msgstr ""
+
+#: templates/admin-resources.php:251
+msgid "New Auto Apply skeleton loader for Lisitng grid"
+msgstr ""
+
+#: templates/admin-resources.php:252
+msgid "Now handle class additions more efficiently and have expanded the list of supported widgets with specific skeleton displays."
+msgstr ""
+
+#: templates/admin-resources.php:253
+msgid "FIxed how listing grid IDs are handled when using skeletons, and having multiple listing grids on the same page no longer causes issues."
+msgstr ""
+
+#: templates/admin-resources.php:254
+msgid "Advanced stock, and Stock Quantity extra dynamic tag received additions."
+msgstr ""
+
+#: templates/admin-resources.php:258
+msgid "Version 2.4.4.1 - 2025.11.05"
+msgstr ""
+
+#: templates/admin-resources.php:260
+msgid "Added new options for the Skeleton loader"
+msgstr ""
+
+#: templates/admin-resources.php:261
+msgid "Disabled the standard Lisitng grid opacity effect if skeleton systems are used with loadmore and infinitescroll"
+msgstr ""
+
+#: templates/admin-resources.php:265
+msgid "Version 2.4.4 - 2025.11.04"
+msgstr ""
+
+#: templates/admin-resources.php:267
+msgid "JetEngine Listing Grid: full skeleton loading mechanism implemented with support for JetSmartFilters, pagination, load more, and infinite scroll."
+msgstr ""
+
+#: templates/admin-resources.php:268
+msgid "Added a new Dynamic Tag: Post Content."
+msgstr ""
+
+#: templates/admin-resources.php:269
+msgid "Added a new Query Filter for JetEngine Query Builder (Woo HPOS): include or exclude products based on their presence in an order."
+msgstr ""
+
+#: templates/admin-resources.php:273
+msgid "Version 2.4.3 - 2025.10.28"
+msgstr ""
+
+#: templates/admin-resources.php:275
+msgid "JetEngine Query Builder: new WC Order HPOS Query Type with payment-method filtering and improved date handling."
+msgstr ""
+
+#: templates/admin-resources.php:276
+msgid "Added WooCommerce order dynamic tags for JetEngine listings: Order ID (linkable), Order Date, Order Status, Order Link, Total Price, Order Items Count, Ordered Items (enhanced variation output), Order Customer, Order Payment Method."
+msgstr ""
+
+#: templates/admin-resources.php:280
+msgid "Version 2.4.2.1 - 2025.10.10"
+msgstr ""
+
+#: templates/admin-resources.php:282
+msgid "Fixed the Author archive Elementor template condition issue."
+msgstr ""
+
+#: templates/admin-resources.php:286
+msgid "Version 2.4.2 - 2025.10.09"
+msgstr ""
+
+#: templates/admin-resources.php:288
+msgid "Added two new LearnDash JetEngine Dynamic Visibility conditions: Lessons Completed and Quizzes Completed."
+msgstr ""
+
+#: templates/admin-resources.php:289
+msgid "Fixed text-domain loading to support WordPress 6.7+ locale handling changes."
+msgstr ""
+
+#: templates/admin-resources.php:290
+msgid "Added a new global Elementor dynamic tag Author URL."
+msgstr ""
+
+#: templates/admin-resources.php:291
+msgid "Membership card widget now offers a “Linkable Card” option and uses localized WooCommerce Membership status labels."
+msgstr ""
+
+#: templates/admin-resources.php:292
+msgid "Introduced a new Dynamic Add to Calendar widget."
+msgstr ""
+
+#: templates/admin-resources.php:293
+msgid "Current User Role JetEngine macro now returns all roles assigned to the user."
+msgstr ""
+
+#: templates/admin-resources.php:294
+msgid "Added the Dynamic Opening Hours widget."
+msgstr ""
+
+#: templates/admin-resources.php:298
+msgid "Version 2.4.0 - 2025.06.08"
+msgstr ""
+
+#: templates/admin-resources.php:300
+msgid "Elementor widgets is here! Dynamic Checkbox, Dynamic Bulk Add to cart, Membership cards, Dynamic Calculations"
+msgstr ""
+
+#: templates/admin-resources.php:301
+msgid "New Dynamic tags"
+msgstr ""
+
+#: templates/admin-resources.php:302
+msgid "Improving existing dynamic tags"
+msgstr ""
+
+#: templates/admin-resources.php:303
+msgid "full changelog can be found on github"
+msgstr ""
+
+#: templates/admin-resources.php:307
+msgid "Version 2.3.3.1 - 2025.05.11"
+msgstr ""
+
+#: templates/admin-resources.php:309
+msgid "New update server implmentation, and fallback to the old server."
+msgstr ""
+
+#: templates/admin-resources.php:310
+msgid "Fixed the critical issue cause a missing file"
+msgstr ""
+
+#: templates/admin-resources.php:314
+msgid "Version 2.3.2 - 2025.03.21"
+msgstr ""
+
+#: templates/admin-resources.php:316
+msgid "Fixed the Course Resume and Course Resume Text problems, now they work correctly even if the course has not started yet"
+msgstr ""
+
+#: templates/admin-resources.php:317
+msgid "We have improved the Lessons Number dynamic tag (learndash), now it can be set to take into account topics and aggregate them with lessons"
+msgstr ""
+
+#: templates/admin-resources.php:318
+msgid "New JetEngine Macro: Current User Role"
+msgstr ""
+
+#: templates/admin-resources.php:319
+msgid "New JetEngine Dynamic Visibility for Learndash: Course Not started"
+msgstr ""
+
+#: templates/admin-resources.php:320
+msgid "New JetEngine Dynamic Visibility for global usage: User Registration Time Elapsed"
+msgstr ""
+
+#: templates/admin-resources.php:324
+msgid "Version 2.3.1 - 2025.02.14"
+msgstr ""
+
+#: templates/admin-resources.php:326
+msgid "Fixed the Advanced price dynamic tag WC_Tax::calc_tax issue"
+msgstr ""
+
+#: templates/admin-resources.php:330
+msgid "Version 2.3 - 2025.02.11"
+msgstr ""
+
+#: templates/admin-resources.php:333
+msgid "New Dynamic tag for WooCommerce: Advanced price"
+msgstr ""
+
+#: templates/admin-resources.php:334
+msgid "New Elementor Theme conditions for WooCommerce: Is Product Individually Sold"
+msgstr ""
+
+#: templates/admin-resources.php:335
+msgid "New Elementor Theme Conditions for WooCommerce: Is product Bundle (Product Bundles for WooCommerce plugin)"
+msgstr ""
+
+#: templates/admin-resources.php:336
+msgid "Spec badge improvements: Woo Subs, Woo Bundle, and Sale support for badges"
+msgstr ""
+
+#: templates/admin-resources.php:337
+msgid "New Dynamic Visibility - Memberpress - Access memberships"
+msgstr ""
+
+#: templates/admin-resources.php:338
+msgid "New JetEngine Callback - Convert Units for Dynamic field widget"
+msgstr ""
+
+#: templates/admin-resources.php:339
+msgid "Backend updates:"
+msgstr ""
+
+#: templates/admin-resources.php:340
+msgid "New badge if new functions available"
+msgstr ""
+
+#: templates/admin-resources.php:341
+msgid "New Settings design"
+msgstr ""
+
+#: assets/settings.js:42
+msgid "Planned"
+msgstr ""
+
+#: assets/settings.js:76
+msgid "Resources"
+msgstr ""
+
+#: assets/settings.js:103
+msgid "Changes discarded."
+msgstr ""
+
+#: assets/settings.js:127
+msgid "Settings saved."
+msgstr ""
+
+#. Translators: 1: section title, 2: field label, 3: stored value.
+#: assets/settings.js:138
+#, js-format
+msgid "%1$s — %2$s changed in another session. Saved value: “%3$s”."
+msgstr ""
+
+#: assets/settings.js:142
+msgid "Could not save settings."
+msgstr ""
+
+#: assets/settings.js:170
+msgid "Keep my edit"
+msgstr ""
+
+#: assets/settings.js:171
+msgid "Use saved value"
+msgstr ""
+
+#: assets/settings.js:175
+msgid "Unsaved changes"
+msgstr ""
+
+#: assets/settings.js:177
+msgid "Discard changes"
+msgstr ""
+
+#: assets/settings.js:179
+msgid "Save changes"
+msgstr ""
+
+#: assets/settings.js:191
+msgid "Could not load settings."
+msgstr ""
+
+#: assets/settings.js:195
+msgid "Retry"
 msgstr ""

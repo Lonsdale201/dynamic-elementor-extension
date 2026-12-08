@@ -368,6 +368,12 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 ## CHANGELOG
 
+### 2.4.6 (in development)
+
+- The Dynamic Elements menu now uses native WordPress React controls. Switch between integrations, review unsaved changes, and save or discard them.
+- Settings keep their existing storage format. Saving an edit preserves values belonging to inactive integrations and other untouched fields.
+- Fixed duplicate Elementor widget registration during initialization.
+
 ### 2.4.5.3 _2026-06-17_
 
 - New: **WP-CLI support** — manage the plugin from the terminal via `wp dynamic-ext` (status diagnostics, enable/disable dynamic tags, export/import settings). See the **WP-CLI (for developers)** section above.

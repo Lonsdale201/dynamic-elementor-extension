@@ -18,6 +18,7 @@ final class Loader
     private static ?self $instance = null;
 
     private ?InsertContent $insertContentInstance = null;
+    private ?Modules\Widgets\WidgetManager $widgetManager = null;
 
     public static function instance(): self
     {
@@ -76,6 +77,9 @@ final class Loader
 
     public function add_plugin_action_links(array $links): array
     {
+        if (! current_user_can('manage_options') || ! menu_page_url('dynamic-extension-settings', false)) {
+            return $links;
+        }
         $settings_link = '<a href="' . admin_url('admin.php?page=dynamic-extension-settings') . '">' .
             __('Settings', 'hw-ele-woo-dynamic') . '</a>';
         array_unshift($links, $settings_link);
@@ -115,7 +119,7 @@ final class Loader
         Modules\ThemeConditions\ThemeConditionManager::instance();
         Modules\Finder\FinderManager::get_instance();
         Modules\WPTopBar\TopBarSettings::get_instance();
-        new Modules\Widgets\WidgetManager();
+        $this->widgetManager ??= new Modules\Widgets\WidgetManager();
 
         if (Dependencies::is_woocommerce_active()) {
             if (! isset($this->insertContentInstance)) {
