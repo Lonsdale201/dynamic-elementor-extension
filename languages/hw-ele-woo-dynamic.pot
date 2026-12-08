@@ -3918,3 +3918,11 @@ msgstr ""
 #: assets/settings.js:195
 msgid "Retry"
 msgstr ""
+
+#: modules/dynamic-visibility/WCAccessMemberships.php:116
+msgid "Include Free Trial memberships"
+msgstr ""
+
+#: templates/admin-resources.php:218
+msgid "Access Memberships can now include Free Trial memberships in JetEngine visibility rules."
+msgstr ""

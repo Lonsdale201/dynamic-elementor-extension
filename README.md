@@ -199,7 +199,7 @@ _You can use it anywhere in your site_
 
 _You can use it anywhere in your site_
 
-- Access Memberships (Woo Membership)
+- Access Memberships (Woo Membership) checks active memberships. Turn on **Include Free Trial memberships** to count a membership during its subscription trial as well.
 - Current Membership Expired (Woo Membership) (only for JetEngine listing)
 - Has Active Subscriptions With Selected Statuses (Woo Subscriptions)
 - Has Selected Subscription Active (Woo Subscriptions) _(new)_
@@ -370,6 +370,7 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 
 ### 2.4.6 (in development)
 
+- Added an optional **Include Free Trial memberships** switch to the JetEngine **Access Memberships** condition. Existing conditions keep their active-only setting.
 - The Dynamic Elements menu now uses native WordPress React controls. Switch between integrations, review unsaved changes, and save or discard them.
 - Settings keep their existing storage format. Saving an edit preserves values belonging to inactive integrations and other untouched fields.
 - Fixed duplicate Elementor widget registration during initialization.

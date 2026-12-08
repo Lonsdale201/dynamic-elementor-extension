@@ -215,6 +215,7 @@ return [
             [
                 'label' => __( 'Version 2.4.6 (in development)', 'hw-ele-woo-dynamic' ),
                 'notes' => [
+                    __( 'Access Memberships can now include Free Trial memberships in JetEngine visibility rules.', 'hw-ele-woo-dynamic' ),
                     __( 'The Dynamic Elements menu now uses native WordPress controls and saves only the fields you change.', 'hw-ele-woo-dynamic' ),
                     __( 'Existing settings are retained, including settings for inactive integrations.', 'hw-ele-woo-dynamic' ),
                     __( 'Fixed duplicate Elementor widget registration during initialization.', 'hw-ele-woo-dynamic' ),

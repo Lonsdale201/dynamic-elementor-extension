@@ -50,8 +50,11 @@ class WCAccessMemberships extends \Jet_Engine\Modules\Dynamic_Visibility\Conditi
                                 ? $args['condition_settings']['selected_memberships'] 
                                 : array();
 
-        // Retrieve the user's active memberships
-        $user_memberships = wc_memberships_get_user_memberships( $user_id, array( 'status' => array('active') ) );
+        $statuses = array( 'active' );
+        if ( filter_var( $args['condition_settings']['dee_wc_include_free_trial'] ?? false, FILTER_VALIDATE_BOOLEAN ) ) {
+            $statuses[] = 'free_trial';
+        }
+        $user_memberships = wc_memberships_get_user_memberships( $user_id, array( 'status' => $statuses ) );
 
         // Loop through selected memberships and determine if user has all required memberships
         $has_membership = true;
@@ -64,7 +67,8 @@ class WCAccessMemberships extends \Jet_Engine\Modules\Dynamic_Visibility\Conditi
             } else {
                 // Verify specific membership plan
                 foreach ( $user_memberships as $membership ) {
-                    if ( $membership->get_plan()->get_slug() == $selected_membership ) {
+                    $plan = $membership->get_plan();
+                    if ( $plan && $plan->get_slug() === (string) $selected_membership ) {
                         $has_this_membership = true;
                         break;
                     }
@@ -107,6 +111,11 @@ class WCAccessMemberships extends \Jet_Engine\Modules\Dynamic_Visibility\Conditi
                 'multiple' => true,
                 'default'  => array(),
                 'options'  => $options,
+            ),
+            'dee_wc_include_free_trial' => array(
+                'label'   => __( 'Include Free Trial memberships', 'hw-ele-woo-dynamic' ),
+                'type'    => 'switcher',
+                'default' => '',
             ),
         );
     }
