@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\LearningVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class CourseCertificatesAvailable extends Base {
@@ -40,21 +41,7 @@ class CourseCertificatesAvailable extends Base {
      * @return bool True if the condition meets the requirement to show/hide.
      */
     public function check($args = array()) {
-        global $post;
-        $course_id = $post->ID;
-
-        // Verify if the current post is a LearnDash course
-        if ('sfwd-courses' != get_post_type($course_id)) {
-            return false;
-        }
-
-        // Check if a certificate ID is assigned to the course
-        $certificate_id = learndash_get_setting($course_id, 'certificate');
-        $certificate_available = !empty($certificate_id);
-
-        // Determine condition behavior based on the specified 'show' or 'hide' type
-        $type = isset($args['type']) ? $args['type'] : 'show';
-        return ('hide' === $type) ? !$certificate_available : $certificate_available;
+        return LearningVisibility::course_certificates_available($args, get_post());
     }
 
     /**

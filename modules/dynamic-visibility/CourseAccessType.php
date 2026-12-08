@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\LearningVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class CourseAccessType extends Base {
@@ -47,20 +48,7 @@ class CourseAccessType extends Base {
      * @return bool
      */
     public function check($args = array()) {
-        $course_id = get_the_ID();
-
-        // Ensure we're on a course post type
-        if ('sfwd-courses' !== get_post_type($course_id)) {
-            return false;
-        }
-
-        // Retrieve the course access type setting
-        $course_access_type = learndash_get_setting($course_id, 'course_price_type');
-        $selected_access_type = isset($args['condition_settings']['course_access_type']) ? $args['condition_settings']['course_access_type'] : 'open';
-
-        // Determine visibility based on 'show' or 'hide' type
-        $type = isset($args['type']) ? $args['type'] : 'show';
-        return ('hide' === $type) ? ($course_access_type !== $selected_access_type) : ($course_access_type === $selected_access_type);
+        return LearningVisibility::course_access_type($args, get_post());
     }
 
     public function is_for_fields() {

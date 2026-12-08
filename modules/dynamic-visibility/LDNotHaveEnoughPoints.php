@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\LearningVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class LDNotHaveEnoughPoints extends Base {
@@ -40,32 +41,7 @@ class LDNotHaveEnoughPoints extends Base {
      * @return bool True if the user lacks the required points for access, false otherwise.
      */
     public function check($args = array()) {
-        $user_id = get_current_user_id();
-
-        // Validate that a user is logged in
-        if (!$user_id) {
-            return false;
-        }
-
-        global $post;
-        $course_id = $post->ID;
-
-        // Verify the current post type is a LearnDash course
-        if ('sfwd-courses' !== get_post_type($course_id)) {
-            return false;
-        }
-
-        // Ensure user does not already have access to the course
-        if (sfwd_lms_has_access($course_id, $user_id)) {
-            return false;
-        }
-
-        // Retrieve the user’s current points and the required points for the course
-        $user_points = learndash_get_user_course_points($user_id);
-        $course_access_points = learndash_get_setting($course_id, 'course_points_access');
-
-        // Check if the user has fewer points than required for course access
-        return (!empty($course_access_points) && ($user_points < $course_access_points));
+        return LearningVisibility::ld_not_have_enough_points($args, get_post());
     }
 
     /**

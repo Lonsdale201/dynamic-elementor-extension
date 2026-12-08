@@ -57,6 +57,23 @@ final class RootCommand {
         $croco = SettingsStore::builder_enabled( 'crocobuilder', $options );
         $elementor_ready = Support::builder_available( 'elementor' );
         $croco_ready = $croco && Support::builder_available( 'crocobuilder' );
+        $visibility_count = 0;
+        $placement_count = 0;
+        if ( $croco && class_exists( \Crocoblocks\Plugin::class ) ) {
+            $builder = \Crocoblocks\Plugin::instance();
+            if ( isset( $builder->conditions ) && is_callable( [ $builder->conditions, 'all' ] ) ) {
+                foreach ( $builder->conditions->all() as $condition ) {
+                    if ( $condition instanceof \DynamicElementorExtension\Modules\Conditions\VisibilityCondition
+                        || $condition instanceof \DynamicElementorExtension\Modules\Conditions\ThemeElementCondition ) {
+                        ++$visibility_count;
+                    }
+                }
+            }
+            if ( method_exists( $builder, 'get_theme_builder' ) && class_exists( \Crocoblocks\Theme_Builder\Conditions\Manager::class ) ) {
+                $placements = $builder->get_theme_builder()->get_conditions()->get_conditions();
+                $placement_count = count( array_filter( $placements, static fn( $rule ) => $rule instanceof \DynamicElementorExtension\Modules\Conditions\ThemePlacementCondition ) );
+            }
+        }
         $widgets = WidgetManager::get_catalog();
         $enabled_widgets = array_diff_key( $widgets, array_filter( $options['disabled_widgets'] ?? [] ) );
         $registered_widgets = $elementor_ready ? \Elementor\Plugin::$instance->widgets_manager->get_widget_types() : [];
@@ -79,6 +96,8 @@ final class RootCommand {
             [ 'setting' => 'Elementor tag switch',            'value' => $elementor ? 'on' : 'off' ],
             [ 'setting' => 'CrocoBuilder',                    'value' => defined( 'CROCOBLOCKS_VERSION' ) ? CROCOBLOCKS_VERSION : 'not active' ],
             [ 'setting' => 'CrocoBuilder tag switch',         'value' => $croco ? 'on' : 'off' ],
+            [ 'setting' => 'CrocoBuilder visibility conditions', 'value' => (string) $visibility_count ],
+            [ 'setting' => 'CrocoBuilder template conditions',   'value' => (string) $placement_count ],
             [ 'setting' => 'Elementor tags effective',        'value' => (string) ( $elementor && $elementor_ready ? $effective_count : 0 ) ],
             [ 'setting' => 'CrocoBuilder tags effective',     'value' => (string) ( $croco_ready ? $effective_count : 0 ) ],
             [ 'setting' => 'CrocoBuilder HTML variants',      'value' => (string) ( $croco_ready && defined( 'Crocoblocks\Dynamic\Token::OUTPUT_TRUSTED_HTML' ) ? count( array_intersect( array_keys( $eligible ), FormattedToken::TAGS ) ) : 0 ) ],

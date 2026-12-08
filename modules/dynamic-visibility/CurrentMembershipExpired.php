@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\CommerceVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class CurrentMembershipExpired extends Base {
@@ -40,24 +41,7 @@ class CurrentMembershipExpired extends Base {
      * @return bool True if the membership is expired and condition is set to 'show', false otherwise.
      */
     public function check($args = []) {
-        $user_id = get_current_user_id();
-        if (!$user_id) {
-            return false; // Exit if no user is logged in
-        }
-
-        $user_membership_id = get_the_ID();
-        $membership = new \WC_Memberships_User_Membership($user_membership_id);
-
-        // Validate that membership exists and belongs to the current user
-        if (!$membership || $membership->get_user_id() !== $user_id) {
-            return false;
-        }
-
-        // Define condition type ('show' or 'hide') and check membership expiration status
-        $type = isset($args['type']) ? $args['type'] : 'show';
-        $expired = 'expired' === $membership->get_status();
-
-        return ('hide' === $type) ? !$expired : $expired;
+        return CommerceVisibility::current_membership_expired($args, get_post());
     }
 
     /**

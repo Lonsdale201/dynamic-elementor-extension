@@ -2,7 +2,7 @@
 
 Stable tag: 2.4.5.3
 
-This plugin adds dynamic tags for WordPress, WooCommerce, WooCommerce Memberships, WooCommerce Subscriptions and LearnDash. Version 2.4.6 can also provide the selected tags to CrocoBuilder.
+This plugin adds dynamic tags for WordPress, WooCommerce, WooCommerce Memberships, WooCommerce Subscriptions and LearnDash. Version 2.4.6 also provides selected tags, element visibility conditions and template placement rules to CrocoBuilder.
 In addition to tags, it extends JetEngine's dynamic visibility conditions and introduces several new macros. It also registers new Elementor theme conditions, mostly focused on WooCommerce product specifics, with some more general conditions included as well. As a bonus, it enhances the Elementor Finder with new quick-access features.
 
 ## Github updates
@@ -24,7 +24,7 @@ We've updated the full source codes of the plugin on github, so you can now alwa
 ---
 
 > [!NOTE]
-> CrocoBuilder can use the dynamic tags independently of Elementor. The integration uses the dynamic token provider API tested with CrocoBuilder 1.1.1.
+> CrocoBuilder can use dynamic tags, element visibility conditions and Theme Builder placement rules independently of Elementor and JetEngine. The corresponding WooCommerce and LearnDash rules require their respective plugins.
 
 ---
 
@@ -33,7 +33,8 @@ We've updated the full source codes of the plugin on github, so you can now alwa
 ### How to use
 
 - Install and activate the plugin as you would any other WordPress plugin.
-- In **Dynamic Elements → WordPress → Dynamic tag integrations**, Elementor starts enabled and CrocoBuilder starts disabled. Turn on **Enable CrocoBuilder**, select the tags you need, and save. Both builders share those selections. Turning a builder off preserves its selections and saved expressions.
+- In **Dynamic Elements → WordPress → Builder integrations**, Elementor starts enabled and CrocoBuilder starts disabled. Turn on **Enable CrocoBuilder**, select the tags you need, and save. Both builders share those tag selections. The CrocoBuilder switch also enables conditions for the installed integrations.
+- Open an element’s **Conditions** in CrocoBuilder to select a Dynamic Elements visibility rule. For membership plans, select the plans and choose whether to include **Free Trial**. In the CrocoBuilder Theme Builder, use **Singular** for product placement rules and **Advanced** for user rules.
 - In the CrocoBuilder editor, open **Insert dynamic content → Tokens → Dynamic Elements**. Choose a token, set its arguments, and insert it. For example, `{{ dee:woo_extras_product_height(convert_from="cm", convert_to="mm") }}` converts the height of the product in the current context. Image tags return an attachment ID and URL for native image bindings. Customer-specific tags use the signed-in customer.
 - Choose a tag marked **(HTML)** in a rich-text field to keep links, lists, tables or price formatting. CrocoBuilder offers these variants to authors with the `unfiltered_html` capability. The HTML cart totals support cart-event refresh. The regular variants return values at render time. The Post Content token reads the selected post’s stored content without running its shortcodes.
 - After activation open the **Dynamic Elements** menu in the WordPress admin. Here you can enable the dynamic tags you actually want to use. If a related integration (e.g. WooCommerce or LearnDash) is not active, the specific tag group simply will not appear.
@@ -354,13 +355,13 @@ The plugin registers a `wp dynamic-ext` command namespace, available only when W
 | --- | --- |
 | `wp dynamic-ext widgets list [--enabled] [--available]` | Show the seven widget IDs, their saved switches and dependency availability. All start enabled. |
 | `wp dynamic-ext widgets enable` / `disable` | Toggle one or more widget IDs, or use `--all`. Supports `--dry-run`. Saved Elementor documents keep their widget settings. |
-| `wp dynamic-ext builders list [--enabled] [--available]` | Show the independent `elementor` and `crocobuilder` dynamic tag switches. |
+| `wp dynamic-ext builders list [--enabled] [--available]` | Show the Elementor tag switch and the CrocoBuilder integration switch. |
 | `wp dynamic-ext builders enable` / `disable` | Toggle one or more builder IDs, or use `--all`. Supports `--dry-run`. Widget switches and shared tag selections are independent. |
 | `wp dynamic-ext settings list [--group=<group>]` | Discover all admin field keys with their labels, types, defaults and current values, including fields for inactive integrations. All three new list commands support table, CSV, JSON, YAML and count. |
 | `wp dynamic-ext settings get <key>` | Print text as stored or a switch as `true` / `false`. |
 | `wp dynamic-ext settings set <key> <value>` | Save one field using the same rules as the admin. Toggle values accept `yes/no`, `true/false` and `1/0`. Supports `--dry-run`. |
 | `wp dynamic-ext settings reset <key>` | Restore one field to its default. Supports `--dry-run`. |
-| `wp dynamic-ext status` | Show loaded integrations, Elementor and CrocoBuilder switches, effective tag and widget counts, and toolbar selections. Supports `--format=table\|csv\|json\|yaml`. |
+| `wp dynamic-ext status` | Show loaded integrations, builder switches, tag and widget counts, CrocoBuilder visibility and template condition counts, and toolbar selections. Supports `--format=table\|csv\|json\|yaml`. |
 | `wp dynamic-ext tags list` | List the dynamic tags in the catalog with their enabled / available state. Flags: `--enabled`, `--available`, `--group=<section>`, `--format=table\|csv\|json\|yaml\|count`. |
 | `wp dynamic-ext tags enable <tag>... [--all]` | Enable one or more tags (same switches as the settings page). Supports `--dry-run`. |
 | `wp dynamic-ext tags disable <tag>... [--all]` | Disable one or more tags. Supports `--dry-run`. |
@@ -392,6 +393,9 @@ wp dynamic-ext settings export --file=dynamic-ext.json
 - Each of the seven Elementor widgets can be switched on or off. All start enabled, including on upgrade. Re-enabling a widget restores its saved content. Fixed duplicate widget registration during initialization.
 
 **Builders and JetEngine**
+
+- **Enable CrocoBuilder** adds the plugin’s 24 JetEngine visibility conditions and 16 Elementor theme predicates to element visibility. The 16 theme predicates are also available as CrocoBuilder template placement rules. Optional integrations appear when their plugins are active. Existing JetEngine and Elementor condition IDs and saved rules are preserved.
+- The JetEngine purchased-product and active-subscription product selectors now also work with Elementor Free. Elementor Pro keeps its searchable product control.
 
 - Dynamic tags have independent **Enable Elementor** (on by default) and **Enable CrocoBuilder** (off by default) switches. Both use the existing tag selections. CrocoBuilder supports native image values and optional formatted HTML for links, lists, prices and live cart totals.
 - The existing JetEngine **Access Memberships** visibility condition can include **Free Trial** memberships. Existing rules keep their active-only setting until the new switch is enabled.

@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\CommerceVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class WooSubscriptionsActive extends Base {
@@ -67,29 +68,7 @@ class WooSubscriptionsActive extends Base {
      * @return bool True if condition is met based on selected statuses, false otherwise
      */
     public function check($args = []) {
-        $user_id = get_current_user_id();
-    
-        // Return false if the user is not logged in or WooCommerce Subscriptions is not active
-        if (!$user_id || !function_exists('wcs_get_users_subscriptions')) {
-            return false;
-        }
-    
-        // Fetch the user's subscriptions and selected statuses for the condition
-        $subscriptions = wcs_get_users_subscriptions($user_id);
-        $selected_statuses = isset($args['condition_settings']['subscription_statuses']) 
-            ? $args['condition_settings']['subscription_statuses'] 
-            : ['wc-active'];
-    
-        // Check if any subscription matches the selected statuses
-        foreach ($subscriptions as $subscription) {
-            if (in_array('wc-' . $subscription->get_status(), $selected_statuses)) {
-                // Return based on 'show' or 'hide' type in settings
-                return ('hide' === $args['type']) ? false : true;
-            }
-        }
-    
-        // If no matching subscriptions found, return based on 'hide' type
-        return ('hide' === $args['type']) ? true : false;
+        return CommerceVisibility::woo_subscriptions_active($args);
     }
 
     /**

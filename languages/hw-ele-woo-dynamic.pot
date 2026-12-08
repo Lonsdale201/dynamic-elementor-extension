@@ -170,7 +170,8 @@ msgid "Visibility"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseAccessType.php:34
-#: modules/dynamic-visibility/CourseAccessType.php:14
+#: modules/Conditions/VisibilityRules.php:13
+#: modules/dynamic-visibility/CourseAccessType.php:15
 #: modules/DynamicSettings.php:297
 msgid "Course Access Type"
 msgstr ""
@@ -191,13 +192,15 @@ msgid "Custom Format"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseAccessType.php:80
-#: modules/dynamic-visibility/CourseAccessType.php:32
+#: modules/Conditions/VisibilityControls.php:32
+#: modules/dynamic-visibility/CourseAccessType.php:33
 msgid "Open"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseAccessType.php:81
 #: dynamic-tags/learndash/CoursePrice.php:70
-#: modules/dynamic-visibility/CourseAccessType.php:33
+#: modules/Conditions/VisibilityControls.php:32
+#: modules/dynamic-visibility/CourseAccessType.php:34
 msgid "Free"
 msgstr ""
 
@@ -212,7 +215,8 @@ msgid "Subscription"
 msgstr ""
 
 #: dynamic-tags/learndash/CourseAccessType.php:84
-#: modules/dynamic-visibility/CourseAccessType.php:36
+#: modules/Conditions/VisibilityControls.php:34
+#: modules/dynamic-visibility/CourseAccessType.php:37
 msgid "Closed"
 msgstr ""
 
@@ -320,6 +324,7 @@ msgstr ""
 #: dynamic-tags/woo-tags/VariablePrice.php:61
 #: modules/widgets/dynamic/DynamicCalculationWidget.php:79
 #: modules/Tags/TokenArguments.php:14
+#: modules/Conditions/VisibilityControls.php:45
 msgid "Yes"
 msgstr ""
 
@@ -353,6 +358,7 @@ msgstr ""
 #: dynamic-tags/woo-tags/VariablePrice.php:62
 #: modules/widgets/dynamic/DynamicCalculationWidget.php:80
 #: modules/Tags/TokenArguments.php:13
+#: modules/Conditions/VisibilityControls.php:45
 msgid "No"
 msgstr ""
 
@@ -1261,7 +1267,7 @@ msgstr ""
 
 #: dynamic-tags/woo-tags/ProductAttributes.php:35
 #: dynamic-tags/woo-tags/ProductAttributes.php:107
-#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:68
+#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:39
 msgid "Value"
 msgstr ""
 
@@ -1483,6 +1489,8 @@ msgid "You have purchased this in the past. Buy again?"
 msgstr ""
 
 #: dynamic-tags/woo-tags/PurchasedProducts.php:16
+#: modules/Conditions/VisibilityRules.php:37
+#: modules/dynamic-visibility/WCPurchasedProducts.php:25
 #: modules/DynamicSettings.php:256
 msgid "Purchased Products"
 msgstr ""
@@ -1869,140 +1877,164 @@ msgstr ""
 msgid "Decimal Points"
 msgstr ""
 
-#: modules/dynamic-visibility/CheckUrlPath.php:24
+#: modules/Conditions/VisibilityRules.php:9
+#: modules/dynamic-visibility/CheckUrlPath.php:25
 msgid "Check URL Path"
 msgstr ""
 
-#: modules/dynamic-visibility/CourseAccessType.php:29
+#: modules/dynamic-visibility/CourseAccessType.php:30
 msgid "Select Access Type"
 msgstr ""
 
-#: modules/dynamic-visibility/CourseAccessType.php:34
+#: modules/Conditions/VisibilityControls.php:33
+#: modules/dynamic-visibility/CourseAccessType.php:35
 msgid "Buy now"
 msgstr ""
 
-#: modules/dynamic-visibility/CourseAccessType.php:35
+#: modules/Conditions/VisibilityControls.php:33
+#: modules/dynamic-visibility/CourseAccessType.php:36
 msgid "Recurring"
 msgstr ""
 
-#: modules/dynamic-visibility/CourseCertificatesAvailable.php:24
+#: modules/Conditions/VisibilityRules.php:14
+#: modules/dynamic-visibility/CourseCertificatesAvailable.php:25
 msgid "Course Certificates Available"
 msgstr ""
 
-#: modules/dynamic-visibility/CourseNotPurchased.php:24
+#: modules/Conditions/VisibilityRules.php:15
+#: modules/dynamic-visibility/CourseNotPurchased.php:25
 msgid "Course Not Enrolled"
 msgstr ""
 
-#: modules/dynamic-visibility/CoursePartOfGroup.php:24
+#: modules/Conditions/VisibilityRules.php:16
+#: modules/dynamic-visibility/CoursePartOfGroup.php:25
 msgid "Course Part of Any Group"
 msgstr ""
 
-#: modules/dynamic-visibility/CoursePartOfSpecificGroups.php:24
+#: modules/Conditions/VisibilityRules.php:17
+#: modules/dynamic-visibility/CoursePartOfSpecificGroups.php:25
 msgid "Course Part of Specific Groups"
 msgstr ""
 
-#: modules/dynamic-visibility/CoursePartOfSpecificGroups.php:111
+#: modules/dynamic-visibility/CoursePartOfSpecificGroups.php:66
 msgid "Select Groups"
 msgstr ""
 
-#: modules/dynamic-visibility/CoursePartOfSpecificGroups.php:118
+#: modules/dynamic-visibility/CoursePartOfSpecificGroups.php:73
 msgid "Group Name Contain"
 msgstr ""
 
-#: modules/dynamic-visibility/CoursePartOfSpecificGroups.php:121
+#: modules/dynamic-visibility/CoursePartOfSpecificGroups.php:76
 msgid "If both options are filled, the condition will evaluate using an OR relationship."
 msgstr ""
 
-#: modules/dynamic-visibility/CurrentMembershipExpired.php:24
+#: modules/Conditions/VisibilityRules.php:27
+#: modules/dynamic-visibility/CurrentMembershipExpired.php:25
 msgid "Current Membership Expired"
 msgstr ""
 
-#: modules/dynamic-visibility/IsFrontPage.php:24
+#: modules/Conditions/VisibilityRules.php:10
+#: modules/dynamic-visibility/IsFrontPage.php:25
 msgid "Is Front Page"
 msgstr ""
 
-#: modules/dynamic-visibility/LDCurrentUserPurchasedCurrentCourse.php:24
+#: modules/Conditions/VisibilityRules.php:18
+#: modules/dynamic-visibility/LDCurrentUserPurchasedCurrentCourse.php:25
 msgid "Course Enrolled"
 msgstr ""
 
-#: modules/dynamic-visibility/LDNotHaveEnoughPoints.php:24
+#: modules/Conditions/VisibilityRules.php:19
+#: modules/dynamic-visibility/LDNotHaveEnoughPoints.php:25
 msgid "Not Have Enough Points"
 msgstr ""
 
-#: modules/dynamic-visibility/LDStudentLimitReached.php:24
+#: modules/Conditions/VisibilityRules.php:22
+#: modules/dynamic-visibility/LDStudentLimitReached.php:25
 msgid "Course Reached Student Limit"
 msgstr ""
 
-#: modules/dynamic-visibility/LDUserCompletedCurrentCourse.php:24
+#: modules/Conditions/VisibilityRules.php:23
+#: modules/dynamic-visibility/LDUserCompletedCurrentCourse.php:25
 msgid "Course Completed"
 msgstr ""
 
-#: modules/dynamic-visibility/LDUserCurrentCourseNotStarted.php:28
+#: modules/Conditions/VisibilityRules.php:24
+#: modules/dynamic-visibility/LDUserCurrentCourseNotStarted.php:29
 msgid "Course Not Started"
 msgstr ""
 
-#: modules/dynamic-visibility/MPAccessMemberships.php:23
+#: modules/Conditions/VisibilityRules.php:32
+#: modules/dynamic-visibility/MPAccessMemberships.php:24
 msgid "MemberPress Access Memberships"
 msgstr ""
 
-#: modules/dynamic-visibility/MPAccessMemberships.php:97
-#: modules/dynamic-visibility/WCAccessMemberships.php:105
+#: modules/dynamic-visibility/MPAccessMemberships.php:67
+#: modules/dynamic-visibility/WCAccessMemberships.php:68
 msgid "Select Memberships"
 msgstr ""
 
-#: modules/dynamic-visibility/ProductTabEmpty.php:14
+#: modules/dynamic-visibility/ProductTabEmpty.php:15
 msgid "Product Tab Empty"
 msgstr ""
 
-#: modules/dynamic-visibility/ProductTabEmpty.php:24
+#: modules/dynamic-visibility/ProductTabEmpty.php:25
 msgid "Select Tab"
 msgstr ""
 
-#: modules/dynamic-visibility/UserMembershipAccessCanView.php:24
+#: modules/Conditions/VisibilityRules.php:28
+#: modules/dynamic-visibility/UserMembershipAccessCanView.php:25
 msgid "User Membership Access Can View"
 msgstr ""
 
-#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:13
+#: modules/Conditions/VisibilityRules.php:11
+#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:14
 msgid "User Registration Time Elapsed"
 msgstr ""
 
-#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:57
+#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:28
 msgid "Time Unit"
 msgstr ""
 
-#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:60
+#: modules/Conditions/VisibilityControls.php:27
+#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:31
 msgid "Hours"
 msgstr ""
 
-#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:61
+#: modules/Conditions/VisibilityControls.php:27
+#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:32
 msgid "Days"
 msgstr ""
 
-#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:62
+#: modules/Conditions/VisibilityControls.php:28
+#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:33
 msgid "Months"
 msgstr ""
 
-#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:63
+#: modules/Conditions/VisibilityControls.php:28
+#: modules/dynamic-visibility/UserRegisteredDateVisibility.php:34
 msgid "Years"
 msgstr ""
 
-#: modules/dynamic-visibility/WCAccessMemberships.php:23
+#: modules/Conditions/VisibilityRules.php:29
+#: modules/dynamic-visibility/WCAccessMemberships.php:24
 msgid "Access Memberships"
 msgstr ""
 
-#: modules/dynamic-visibility/WCAccessMemberships.php:94
+#: modules/dynamic-visibility/WCAccessMemberships.php:57
 msgid "Any Membership"
 msgstr ""
 
-#: modules/dynamic-visibility/WCProductReviewed.php:23
+#: modules/Conditions/VisibilityRules.php:36
+#: modules/dynamic-visibility/WCProductReviewed.php:24
 msgid "User Reviewed Product"
 msgstr ""
 
-#: modules/dynamic-visibility/WooSubscriptionsActive.php:24
+#: modules/Conditions/VisibilityRules.php:41
+#: modules/dynamic-visibility/WooSubscriptionsActive.php:25
 msgid "Has Active Subscriptions With Selected Statuses"
 msgstr ""
 
-#: modules/dynamic-visibility/WooSubscriptionsActive.php:53
+#: modules/dynamic-visibility/WooSubscriptionsActive.php:54
 msgid "Select Subscription Statuses"
 msgstr ""
 
@@ -2300,14 +2332,17 @@ msgid "Only Students"
 msgstr ""
 
 #: modules/theme-conditions/IsProductOutOfStock.php:34
+#: modules/Conditions/ThemeRules.php:26
 msgid "Is Product Out Of Stock"
 msgstr ""
 
 #: modules/theme-conditions/LoggedIn.php:13
+#: modules/Conditions/ThemeRules.php:13
 msgid "Logged In"
 msgstr ""
 
 #: modules/theme-conditions/LoggedOut.php:14
+#: modules/Conditions/ThemeRules.php:14
 msgid "Logged Out"
 msgstr ""
 
@@ -2316,46 +2351,57 @@ msgid "Current User Not Have Active Subscriptions"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsBundle.php:34
+#: modules/Conditions/ThemeRules.php:37
 msgid "Is Product Bundle"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsDigital.php:34
+#: modules/Conditions/ThemeRules.php:23
 msgid "Is Product Virtual"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsDownloadable.php:34
+#: modules/Conditions/ThemeRules.php:24
 msgid "Is Product Downloadable"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsExternal.php:34
+#: modules/Conditions/ThemeRules.php:29
 msgid "Is Product External"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsFeatured.php:34
+#: modules/Conditions/ThemeRules.php:25
 msgid "Is Product Featured"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsIndividuallySold.php:33
+#: modules/Conditions/ThemeRules.php:31
 msgid "Is Product Individually Sold"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsNameYourPrice.php:18
+#: modules/Conditions/ThemeRules.php:40
 msgid "Is Name Your Price"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsOnSale.php:34
+#: modules/Conditions/ThemeRules.php:27
 msgid "Is Product On Sale"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsPurchasedUser.php:33
+#: modules/Conditions/ThemeRules.php:30
 msgid "Is Purchased By User"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsSubscriptions.php:17
+#: modules/Conditions/ThemeRules.php:34
 msgid "Is Product Subscription"
 msgstr ""
 
 #: modules/theme-conditions/ProductIsVariable.php:34
+#: modules/Conditions/ThemeRules.php:28
 msgid "Is Product Variable"
 msgstr ""
 
@@ -3085,7 +3131,7 @@ msgid "No products."
 msgstr ""
 
 #: plugin.php:150
-#: app/Loader.php:98
+#: app/Loader.php:117
 msgid "Settings"
 msgstr ""
 
@@ -3100,31 +3146,31 @@ msgid "Dynamic Elementor extension requires Elementor plugin to be activated. Pl
 msgstr ""
 
 #: plugin.php:274
-#: app/Loader.php:202
+#: app/Loader.php:227
 #, php-format
 msgid "Dynamic Elementor extension requires WordPress version %s or greater. Please update WordPress to use this plugin."
 msgstr ""
 
 #: plugin.php:295
-#: app/Loader.php:216
+#: app/Loader.php:241
 #, php-format
 msgid "Dynamic Elementor extension requires PHP version %s or greater. Please update PHP to use this plugin."
 msgstr ""
 
 #: plugin.php:316
-#: app/Loader.php:230
+#: app/Loader.php:255
 #, php-format
 msgid "Dynamic Elementor extension requires Elementor version %s or greater. Please update Elementor to use this plugin."
 msgstr ""
 
+#: modules/Tags/CrocoProvider.php:15
 #: modules/DynamicSettings.php:52
 #: modules/DynamicSettings.php:53
-#: modules/Tags/CrocoProvider.php:15
 msgid "Dynamic Elements"
 msgstr ""
 
-#: modules/DynamicSettings.php:74
 #: assets/settings.js:247
+#: modules/DynamicSettings.php:74
 msgid "Loading settings…"
 msgstr ""
 
@@ -3883,7 +3929,8 @@ msgstr ""
 msgid "Retry"
 msgstr ""
 
-#: modules/dynamic-visibility/WCAccessMemberships.php:116
+#: modules/Conditions/VisibilityControls.php:44
+#: modules/dynamic-visibility/WCAccessMemberships.php:75
 msgid "Include Free Trial memberships"
 msgstr ""
 
@@ -3975,28 +4022,20 @@ msgstr ""
 msgid "A PHP library for typed WordPress REST APIs, with routing, middleware, OpenAPI export and dedicated AI agent skills."
 msgstr ""
 
-#: app/Loader.php:108
+#: app/Loader.php:127
 msgid "New Documentation"
 msgstr ""
 
-#: app/Loader.php:110
+#: app/Loader.php:129
 msgid "Feature Requests / Issues"
 msgstr ""
 
-#: app/Loader.php:190
+#: app/Loader.php:215
 msgid "Enable the Elementor plugin to use the Elementor integration, or turn off Enable Elementor in Dynamic Elements."
 msgstr ""
 
 #: dynamic-tags/woo-tags/ProductTabs.php:61
 msgid "Tab Manager tab ID"
-msgstr ""
-
-#: modules/DynamicSettings.php:102
-msgid "Dynamic tag integrations"
-msgstr ""
-
-#: modules/DynamicSettings.php:103
-msgid "Choose which builders receive your enabled dynamic tags."
 msgstr ""
 
 #: modules/DynamicSettings.php:403
@@ -4043,4 +4082,157 @@ msgstr ""
 
 #: templates/admin-resources.php:229
 msgid "The Resources tab now groups documentation and related projects."
+msgstr ""
+
+#: modules/Conditions/ThemeElementCondition.php:21
+msgid "Dynamic Elements · WooCommerce"
+msgstr ""
+
+#: modules/Conditions/ThemeElementCondition.php:22
+msgid "Dynamic Elements · User"
+msgstr ""
+
+#: modules/Conditions/ThemeElementCondition.php:32
+msgid "Role"
+msgstr ""
+
+#: modules/Conditions/ThemePlacementCondition.php:34
+msgid "Select roles"
+msgstr ""
+
+#: modules/Conditions/ThemeRules.php:15
+msgid "Current user role"
+msgstr ""
+
+#: modules/Conditions/ThemeRules.php:18
+msgid "Current user has no active subscriptions"
+msgstr ""
+
+#. translators: %s is the integration name, for example LearnDash.
+#: modules/Conditions/VisibilityCondition.php:31
+#, php-format
+msgid "Dynamic Elements · %s"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:13
+msgid "Enter one or more IDs separated by commas."
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:19
+msgid "URL fragments, separated by commas"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:21
+msgid "Product tab key"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:22
+msgid "Use a WooCommerce tab key such as description, or tm_ followed by a published Tab Manager tab ID."
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:25
+msgid "Elapsed time"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:26
+msgid "Time unit"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:31
+msgid "Course access type"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:36
+msgid "Subscription statuses"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:38
+msgid "Any membership"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:43
+msgid "Membership plans (all selected)"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:48
+msgid "MemberPress membership IDs"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:50
+msgid "Product IDs"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:52
+msgid "Subscription product IDs"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:54
+msgid "Lesson IDs"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:56
+msgid "Quiz IDs"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:59
+msgid "Group IDs"
+msgstr ""
+
+#: modules/Conditions/VisibilityControls.php:60
+msgid "Or group name contains"
+msgstr ""
+
+#: modules/Conditions/VisibilityRules.php:20
+#: modules/dynamic-visibility/LDSelectedLessonsCompleted.php:15
+msgid "Lessons Completed"
+msgstr ""
+
+#: modules/Conditions/VisibilityRules.php:21
+#: modules/dynamic-visibility/LDSelectedQuizzesCompleted.php:15
+msgid "Quizzes Completed"
+msgstr ""
+
+#: modules/Conditions/VisibilityRules.php:35
+msgid "Product Tab Has Content"
+msgstr ""
+
+#: modules/Conditions/VisibilityRules.php:40
+#: modules/dynamic-visibility/WCSelectedSubscriptionsActive.php:25
+msgid "Has Selected Subscription Active"
+msgstr ""
+
+#: modules/dynamic-visibility/LDSelectedLessonsCompleted.php:29
+msgid "Select Lessons"
+msgstr ""
+
+#: modules/dynamic-visibility/LDSelectedQuizzesCompleted.php:29
+msgid "Select Quizzes"
+msgstr ""
+
+#: modules/dynamic-visibility/WCPurchasedProducts.php:55
+msgid "Select Products"
+msgstr ""
+
+#: modules/dynamic-visibility/WCPurchasedProducts.php:56
+msgid "If multiple products are selected, the condition uses OR logic — at least one must have been purchased."
+msgstr ""
+
+#: modules/dynamic-visibility/WCSelectedSubscriptionsActive.php:56
+msgid "Select Subscription Products"
+msgstr ""
+
+#: modules/dynamic-visibility/WCSelectedSubscriptionsActive.php:57
+msgid "If multiple products are selected, the condition uses OR logic — at least one must have an active subscription."
+msgstr ""
+
+#: modules/DynamicSettings.php:102
+msgid "Builder integrations"
+msgstr ""
+
+#: modules/DynamicSettings.php:103
+msgid "Choose which builders receive your enabled dynamic tags. CrocoBuilder also adds element visibility and Theme Builder conditions."
+msgstr ""
+
+#: modules/Conditions/ThemeRules.php:105
+msgid "Invalid Dynamic Elements template condition."
 msgstr ""

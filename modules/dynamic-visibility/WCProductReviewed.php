@@ -1,6 +1,7 @@
 <?php
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\CommerceVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class WCProductReviewed extends Base {
@@ -39,29 +40,7 @@ class WCProductReviewed extends Base {
      * @return bool True if condition is met, false otherwise
      */
     public function check($args = array()) {
-        $user_id = get_current_user_id();
-        $product_id = get_the_ID(); 
-
-        // Return false if user is not logged in or product ID is not available
-        if (!$user_id || !$product_id) {
-            return false;
-        }
-
-        // Retrieve approved reviews from the current user for the specific product
-        $comments = get_comments(array(
-            'user_id' => $user_id,
-            'post_id' => $product_id,
-            'type'    => 'review', // Only fetch review-type comments
-            'status'  => 'approve', // Only consider approved reviews
-            'count'   => true // Count the reviews instead of fetching all details
-        ));
-
-        // Determine if the user has reviewed the product (more than 0 reviews)
-        $has_reviewed = $comments > 0; 
-
-        // Toggle visibility based on the 'show' or 'hide' setting in condition arguments
-        $type = isset($args['type']) ? $args['type'] : 'show';
-        return ('hide' === $type) ? !$has_reviewed : $has_reviewed;
+        return CommerceVisibility::wc_product_reviewed($args, get_post());
     }
 
     /**

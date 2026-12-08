@@ -1,6 +1,7 @@
 <?php
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\CommerceVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class WCAccessMemberships extends \Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base {
@@ -39,49 +40,7 @@ class WCAccessMemberships extends \Jet_Engine\Modules\Dynamic_Visibility\Conditi
      * @return bool True if the condition is met, false otherwise
      */
     public function check( $args = array() ) {
-        // Retrieve current user ID; return false if not logged in
-        $user_id = get_current_user_id();
-        if ( !$user_id ) {
-            return false;
-        }
-
-        // Retrieve selected memberships from condition settings
-        $selected_memberships = isset( $args['condition_settings']['selected_memberships'] ) 
-                                ? $args['condition_settings']['selected_memberships'] 
-                                : array();
-
-        $statuses = array( 'active' );
-        if ( filter_var( $args['condition_settings']['dee_wc_include_free_trial'] ?? false, FILTER_VALIDATE_BOOLEAN ) ) {
-            $statuses[] = 'free_trial';
-        }
-        $user_memberships = wc_memberships_get_user_memberships( $user_id, array( 'status' => $statuses ) );
-
-        // Loop through selected memberships and determine if user has all required memberships
-        $has_membership = true;
-        foreach ( $selected_memberships as $selected_membership ) {
-            $has_this_membership = false;
-            
-            // Check if the user has any active membership
-            if ( $selected_membership == 'any_membership' ) {
-                $has_this_membership = !empty( $user_memberships );
-            } else {
-                // Verify specific membership plan
-                foreach ( $user_memberships as $membership ) {
-                    $plan = $membership->get_plan();
-                    if ( $plan && $plan->get_slug() === (string) $selected_membership ) {
-                        $has_this_membership = true;
-                        break;
-                    }
-                }
-            }
-            
-            // Update main condition status to ensure user meets all specified memberships
-            $has_membership = $has_membership && $has_this_membership;
-        }
-
-        // Determine if we need to show or hide based on membership status
-        $type = isset( $args['type'] ) ? $args['type'] : 'show';
-        return ( 'hide' === $type ) ? !$has_membership : $has_membership;
+        return CommerceVisibility::wc_access_memberships($args);
     }
 
     /**

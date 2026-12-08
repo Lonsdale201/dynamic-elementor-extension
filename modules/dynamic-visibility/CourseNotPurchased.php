@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\LearningVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class CourseNotPurchased extends Base {
@@ -40,21 +41,7 @@ class CourseNotPurchased extends Base {
      * @return bool True if the condition meets the requirement to show/hide.
      */
     public function check($args = array()) {
-        $user_id = get_current_user_id();
-        global $post;
-        $course_id = $post->ID;
-
-        // Verify if the current post is a LearnDash course
-        if ('sfwd-courses' != get_post_type($course_id)) {
-            return false;
-        }
-
-        // Check if the user has access to the course
-        $has_access = sfwd_lms_has_access($course_id, $user_id);
-
-        // Determine condition behavior based on the specified 'show' or 'hide' type
-        $type = isset($args['type']) ? $args['type'] : 'show';
-        return ('hide' === $type) ? $has_access : !$has_access;
+        return LearningVisibility::course_not_purchased($args, get_post());
     }
 
     /**

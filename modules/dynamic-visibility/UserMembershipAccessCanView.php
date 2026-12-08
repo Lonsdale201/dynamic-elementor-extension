@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\CommerceVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class UserMembershipAccessCanView extends Base {
@@ -40,22 +41,7 @@ class UserMembershipAccessCanView extends Base {
      * @return bool True if the condition is met, false otherwise
      */
     public function check( $args = array() ) {
-        // Retrieve the current user ID and the current post ID
-        $user_id = get_current_user_id();
-        $post_id = get_the_ID();
-        $post_type = get_post_type($post_id);
-
-        // If user is not logged in or post is invalid, return false
-        if (!$user_id || !$post_id) {
-            return false;
-        }
-
-        // Check if the user has view access for the current post based on their membership level
-        $can_view = wc_memberships_user_can( $user_id, 'view', array( $post_type => $post_id ) );
-
-        // Determine whether to show or hide based on the 'type' argument ('show' by default)
-        $type = isset( $args['type'] ) ? $args['type'] : 'show';
-        return ( 'hide' === $type ) ? !$can_view : $can_view;
+        return CommerceVisibility::user_membership_access_can_view($args, get_post());
     }
 
     /**

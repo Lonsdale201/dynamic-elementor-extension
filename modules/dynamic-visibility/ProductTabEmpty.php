@@ -1,6 +1,7 @@
 <?php
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\CommerceVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 use DynamicElementorExtension\Modules\Helpers\Dependencies;
 
@@ -30,21 +31,7 @@ class ProductTabEmpty extends Base {
     }
 
     public function check( $args = [] ) {
-        $product_id = get_the_ID();
-        if ( ! $product_id ) {
-            return false;
-        }
-
-        $tab_id = $args['condition_settings']['tab_to_check'] ?? '';
-        if ( empty( $tab_id ) ) {
-            return false;
-        }
-
-        $tab_content = $this->get_tab_content( $tab_id );
-        $has_content = ! empty( trim( $tab_content ) );
-
-        $type = $args['type'] ?? 'show';
-        return ( 'hide' === $type ) ? ! $has_content : $has_content;
+        return CommerceVisibility::product_tab_empty($args, get_post());
     }
 
     public function is_for_fields() {
@@ -109,52 +96,5 @@ class ProductTabEmpty extends Base {
         return $options;
     }
 
-    /**
-     * Get the rendered content for a specific tab (default or Tab Manager).
-     *
-     * @param string $selected_tab
-     * @return string
-     */
-    private function get_tab_content( $selected_tab ) {
-        $product_id = get_the_ID();
-        if ( ! $product_id ) {
-            return '';
-        }
 
-        // Tab Manager tab logic
-        if ( str_starts_with( $selected_tab, 'tm_' ) ) {
-            $tab_id   = str_replace( 'tm_', '', $selected_tab );
-            $tab_post = get_post( $tab_id );
-            if ( $tab_post && 'wc_product_tab' === $tab_post->post_type ) {
-                return $tab_post->post_content;
-            }
-            return '';
-        }
-
-        global $product, $post;
-        $backup_product = $product;
-        $backup_post    = $post;
-
-        $post    = get_post( $product_id );
-        $product = wc_get_product( $product_id );
-        if ( ! $product ) {
-            $product = $backup_product;
-            $post    = $backup_post;
-            return '';
-        }
-
-        $tabs    = apply_filters( 'woocommerce_product_tabs', [] );
-        $content = '';
-
-        if ( isset( $tabs[ $selected_tab ] ) && is_callable( $tabs[ $selected_tab ]['callback'] ) ) {
-            ob_start();
-            call_user_func( $tabs[ $selected_tab ]['callback'], $selected_tab, $tabs[ $selected_tab ] );
-            $content = ob_get_clean();
-        }
-
-        $product = $backup_product;
-        $post    = $backup_post;
-
-        return $content;
-    }
 }

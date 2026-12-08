@@ -2,8 +2,8 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\CommerceVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
-use ElementorPro\Modules\QueryControl\Module as QueryModule;
 
 class WCSelectedSubscriptionsActive extends Base {
 
@@ -42,42 +42,7 @@ class WCSelectedSubscriptionsActive extends Base {
      * @return bool
      */
     public function check($args = []) {
-        $user_id = get_current_user_id();
-
-        if (!$user_id || !function_exists('wcs_get_users_subscriptions')) {
-            return false;
-        }
-
-        $selected = isset($args['condition_settings']['selected_subscription_products']) ? (array) $args['condition_settings']['selected_subscription_products'] : [];
-        $selected = array_filter(array_map('absint', $selected));
-
-        if (empty($selected)) {
-            return false;
-        }
-
-        $subscriptions = wcs_get_users_subscriptions($user_id);
-        $has_active = false;
-
-        foreach ($subscriptions as $subscription) {
-            $status = $subscription->get_status();
-
-            if (!in_array($status, ['active', 'pending-cancel'], true)) {
-                continue;
-            }
-
-            foreach ($subscription->get_items() as $item) {
-                $product_id = $item->get_product_id();
-
-                if (in_array($product_id, $selected, true)) {
-                    $has_active = true;
-                    break 2;
-                }
-            }
-        }
-
-        $type = isset($args['type']) ? $args['type'] : 'show';
-
-        return ('hide' === $type) ? !$has_active : $has_active;
+        return CommerceVisibility::wc_selected_subscriptions_active($args);
     }
 
     /**
@@ -87,20 +52,10 @@ class WCSelectedSubscriptionsActive extends Base {
      */
     public function get_custom_controls() {
         return [
-            'selected_subscription_products' => [
-                'label'       => __('Select Subscription Products', 'hw-ele-woo-dynamic'),
-                'description' => __('If multiple products are selected, the condition uses OR logic — at least one must have an active subscription.', 'hw-ele-woo-dynamic'),
-                'type'        => QueryModule::QUERY_CONTROL_ID,
-                'label_block' => true,
-                'multiple'    => true,
-                'options'     => [],
-                'autocomplete' => [
-                    'object' => QueryModule::QUERY_OBJECT_POST,
-                    'query'  => [
-                        'post_type' => 'product',
-                    ],
-                ],
-            ],
+            'selected_subscription_products' => ProductSelector::control(
+                __('Select Subscription Products', 'hw-ele-woo-dynamic'),
+                __('If multiple products are selected, the condition uses OR logic — at least one must have an active subscription.', 'hw-ele-woo-dynamic')
+            ),
         ];
     }
 

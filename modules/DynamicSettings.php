@@ -99,8 +99,8 @@ class DynamicSettings {
     private function get_sections() {
         return [
             'builders' => [
-                'title' => __( 'Dynamic tag integrations', 'hw-ele-woo-dynamic' ),
-                'description' => __( 'Choose which builders receive your enabled dynamic tags.', 'hw-ele-woo-dynamic' ),
+                'title' => __( 'Builder integrations', 'hw-ele-woo-dynamic' ),
+                'description' => __( 'Choose which builders receive your enabled dynamic tags. CrocoBuilder also adds element visibility and Theme Builder conditions.', 'hw-ele-woo-dynamic' ),
             ],
             'widgets' => [
                 'title'       => __( 'Elementor widgets', 'hw-ele-woo-dynamic' ),

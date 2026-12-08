@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\LearningVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class CoursePartOfGroup extends Base {
@@ -40,19 +41,7 @@ class CoursePartOfGroup extends Base {
      * @return bool True if the course is part of any group, false otherwise.
      */
     public function check($args = []) {
-        global $post;
-        $course_id = $post->ID;
-
-        // Verify if the current post type is a LearnDash course
-        if ('sfwd-courses' !== get_post_type($course_id)) {
-            return false;
-        }
-
-        // Retrieve groups associated with the course
-        $course_groups = learndash_get_course_groups($course_id);
-
-        // Return true if the course is part of any group, false otherwise
-        return !empty($course_groups);
+        return LearningVisibility::course_part_of_group($args, get_post());
     }
 
     /**

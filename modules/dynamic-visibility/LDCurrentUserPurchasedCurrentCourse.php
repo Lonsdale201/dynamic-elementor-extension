@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\LearningVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class LDCurrentUserPurchasedCurrentCourse extends Base {
@@ -40,28 +41,7 @@ class LDCurrentUserPurchasedCurrentCourse extends Base {
      * @return bool True if the user has enrolled in the course and condition is set to 'show', false otherwise.
      */
     public function check($args = array()) {
-        $user_id = get_current_user_id();
-
-        // Validate that a user is logged in
-        if (!$user_id) {
-            return false;
-        }
-
-        global $post;
-        $course_id = $post->ID;
-
-        // Verify the current post type is a LearnDash course
-        if ('sfwd-courses' != get_post_type($course_id)) {
-            return false;
-        }
-
-        // Retrieve the list of courses the user is enrolled in
-        $user_courses = ld_get_mycourses($user_id);
-        $has_purchased = in_array($course_id, $user_courses);
-
-        // Determine condition type ('show' or 'hide') and return result accordingly
-        $type = isset($args['type']) ? $args['type'] : 'show';
-        return ('hide' === $type) ? !$has_purchased : $has_purchased;
+        return LearningVisibility::ld_current_user_purchased_current_course($args, get_post());
     }
 
     /**

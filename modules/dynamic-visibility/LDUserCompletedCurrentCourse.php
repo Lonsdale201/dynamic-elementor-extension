@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\LearningVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class LDUserCompletedCurrentCourse extends Base {
@@ -40,27 +41,7 @@ class LDUserCompletedCurrentCourse extends Base {
      * @return bool
      */
     public function check( $args = array() ) {
-        $user_id = get_current_user_id();
-
-        // If user is not logged in, return false
-        if ( !$user_id ) {
-            return false;
-        }
-
-        global $post;
-        $course_id = isset($post->ID) ? $post->ID : 0;
-
-        // Verify if the current post is a LearnDash course
-        if ( 'sfwd-courses' !== get_post_type( $course_id ) ) {
-            return false;
-        }
-
-        // Check if the user has completed the course
-        $completed = learndash_course_completed( $user_id, $course_id );
-
-        // Determine if we need to show or hide based on completion
-        $type = isset( $args['type'] ) ? $args['type'] : 'show';
-        return ('hide' === $type) ? !$completed : $completed;
+        return LearningVisibility::ld_user_completed_current_course($args, get_post());
     }
 
     /**

@@ -1,6 +1,7 @@
 <?php
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\CommerceVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class MPAccessMemberships extends Base {
@@ -39,38 +40,7 @@ class MPAccessMemberships extends Base {
      * @return bool True if the condition is met, false otherwise
      */
     public function check( $args = array() ) {
-        $user_id = get_current_user_id();
-        if ( !$user_id ) {
-            return false;
-        }
-    
-        // Retrieve selected memberships from condition settings
-        $selected_memberships = isset( $args['condition_settings']['selected_memberships'] ) 
-                                ? $args['condition_settings']['selected_memberships'] 
-                                : array();
-    
-        // Get user's active memberships correctly
-        $user = new \MeprUser($user_id);
-        $user_memberships = $user->active_product_subscriptions();
-    
-        if ( empty( $user_memberships ) ) {
-            return false;
-        }
-    
-        // Convert memberships to array of IDs
-        $user_membership_ids = array_map('strval', $user_memberships); 
-
-        $has_membership = false;
-        foreach ( $selected_memberships as $selected_membership ) {
-            if ( in_array( $selected_membership, $user_membership_ids ) ) {
-                $has_membership = true;
-                break;
-            }
-        }
-    
-        // Determine if we need to show or hide based on membership status
-        $type = isset( $args['type'] ) ? $args['type'] : 'show';
-        return ( 'hide' === $type ) ? !$has_membership : $has_membership;
+        return CommerceVisibility::mp_access_memberships($args);
     }
     
 

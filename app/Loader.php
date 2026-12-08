@@ -31,6 +31,10 @@ final class Loader
 
         add_action('init', [$this, 'on_init']);
         add_action('crocoblocks/register_dynamic_tokens', [$this, 'register_croco_tokens']);
+        add_action('crocoblocks/conditions/register_conditions', [$this, 'register_croco_visibility']);
+        add_action('crocoblocks/theme_builder/conditions/register', [$this, 'register_croco_theme_conditions']);
+        add_filter('crocoblocks/theme_builder/conditions/availability', [Modules\Conditions\ThemeRules::class, 'availability'], 10, 3);
+        add_filter('crocoblocks/theme_builder/conditions/validate', [Modules\Conditions\ThemeRules::class, 'validate'], 10, 4);
         add_action('plugins_loaded', [$this, 'on_plugins_loaded']);
         add_action('plugins_loaded', [$this, 'init_updater'], 1);
         add_filter('plugin_action_links_' . plugin_basename(HW_ELE_DYNAMIC_FILE), [$this, 'add_plugin_action_links']);
@@ -77,6 +81,21 @@ final class Loader
             if (Dependencies::is_woocommerce_active() && array_intersect_key(array_filter((array) ($options['enabled_tags'] ?? [])), Modules\Tags\FormattedToken::CART_TAGS)) {
                 CartAjaxRefresh::init();
             }
+        }
+    }
+
+    public function register_croco_visibility($registry): void
+    {
+        if (Modules\SettingsStore::builder_enabled('crocobuilder') && $registry instanceof \Crocoblocks\Conditions\Registry) {
+            Modules\Conditions\VisibilityRules::register_elements($registry);
+            Modules\Conditions\ThemeRules::register_elements($registry);
+        }
+    }
+
+    public function register_croco_theme_conditions($manager): void
+    {
+        if (Modules\SettingsStore::builder_enabled('crocobuilder') && $manager instanceof \Crocoblocks\Theme_Builder\Conditions\Manager) {
+            Modules\Conditions\ThemeRules::register_templates($manager);
         }
     }
 

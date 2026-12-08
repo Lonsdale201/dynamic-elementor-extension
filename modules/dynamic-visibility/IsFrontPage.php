@@ -2,6 +2,7 @@
 
 namespace DynamicElementorExtension\Modules\DynamicVisibility;
 
+use DynamicElementorExtension\Modules\Conditions\GeneralVisibility;
 use Jet_Engine\Modules\Dynamic_Visibility\Conditions\Base;
 
 class IsFrontPage extends Base {
@@ -40,13 +41,7 @@ class IsFrontPage extends Base {
      * @return bool True if the current page is the front page and the condition is set to "show", false otherwise.
      */
     public function check($args = []) {
-        $front_page_id = get_option('page_on_front');
-        $current_page_id = get_the_ID();
-        $is_front_page = ($front_page_id == $current_page_id);
-
-        $type = isset($args['type']) ? $args['type'] : 'show';
-
-        return ('hide' === $type) ? !$is_front_page : $is_front_page;
+        return GeneralVisibility::is_front_page($args, get_post());
     }
 
     /**
